@@ -1284,7 +1284,7 @@ async function endLiveStream(saveVideo) {
 
         console.log("Live stream ended successfully.");
 
-        window.location.href = "index.html";
+        window.location.href = "stream.html";
 
     } catch (error) {
         console.error("End live failed:", error);
