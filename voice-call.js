@@ -47,6 +47,13 @@ const muteBtn =
 const endCallBtn =
     document.getElementById("endCallBtn");
 
+const answerCallBtn =
+    document.getElementById("answerCallBtn");
+
+const declineCallBtn =
+    document.getElementById("declineCallBtn");
+
+
 const backBtn =
     document.getElementById("backBtn");
 
@@ -934,38 +941,29 @@ async function createCall() {
 // LISTEN CALL STATUS
 // =====================================================
 
+
 function listenForCallStatus() {
 
     if (!callId) {
-
         return;
-
     }
 
+    // PREVENT DUPLICATE CALL STATUS LISTENERS
+    if (unsubscribeCall) {
+        return;
+    }
 
     unsubscribeCall =
         onSnapshot(
-
-            doc(
-                db,
-                "calls",
-                callId
-            ),
+            doc(db, "calls", callId),
 
             snapshot => {
 
-                if (
-                    !snapshot.exists()
-                ) {
-
+                if (!snapshot.exists()) {
                     return;
-
                 }
 
-
-                const data =
-                    snapshot.data();
-
+                const data = snapshot.data();
 
                 console.log(
                     "📞 CALL STATUS:",
@@ -973,35 +971,39 @@ function listenForCallStatus() {
                 );
 
                 console.log(
-    "📞 FIRESTORE CALL STATUS RECEIVED:",
-    data.status
-);
+                    "📞 FIRESTORE CALL STATUS RECEIVED:",
+                    data.status
+                );
 
-                if (
-    data.status ===
-    "ended"
-) {
+                if (data.status === "declined") {
 
-    console.log(
-        "📞 REMOTE USER ENDED THE CALL"
-    );
+                    console.log(
+                        "📵 RECEIVER DECLINED THE CALL"
+                    );
 
-    cleanupCall(true);
+                    setCallStatus("Call declined");
 
-    return;
+                    cleanupCall(true);
 
+                    return;
                 }
 
+                if (data.status === "ended") {
 
-                if (
-                    data.status ===
-                    "connected"
-                ) {
+                    console.log(
+                        "📞 REMOTE USER ENDED THE CALL"
+                    );
+
+                    cleanupCall(true);
+
+                    return;
+                }
+
+                if (data.status === "connected") {
 
                     if (
                         peerConnection &&
-                        peerConnection.connectionState !==
-                        "connected"
+                        peerConnection.connectionState !== "connected"
                     ) {
 
                         console.log(
@@ -1022,7 +1024,6 @@ function listenForCallStatus() {
                 );
 
             }
-
         );
 
 }
@@ -1471,6 +1472,148 @@ async function startReceiverCall() {
 
 }
 
+
+// =====================================================
+// ANSWER INCOMING CALL
+// =====================================================
+
+async function answerIncomingCall() {
+
+    if (!callId || callEnded) {
+        return;
+    }
+
+    try {
+
+        answerCallBtn.disabled = true;
+        declineCallBtn.disabled = true;
+
+        setCallStatus("Answering call...");
+
+        // Hide incoming call buttons
+        answerCallBtn.style.display = "none";
+        declineCallBtn.style.display = "none";
+
+        // Show active call controls
+        muteBtn.style.display = "flex";
+        endCallBtn.style.display = "flex";
+
+        // Start receiver WebRTC connection
+        await startReceiverCall();
+
+    } catch (error) {
+
+        console.error(
+            "❌ ANSWER CALL ERROR:",
+            error
+        );
+
+        setCallStatus("Unable to answer call");
+
+        answerCallBtn.disabled = false;
+        declineCallBtn.disabled = false;
+
+        answerCallBtn.style.display = "flex";
+        declineCallBtn.style.display = "flex";
+
+        muteBtn.style.display = "none";
+        endCallBtn.style.display = "none";
+
+    }
+
+}
+
+
+// =====================================================
+// DECLINE INCOMING CALL
+// =====================================================
+
+async function declineIncomingCall() {
+
+    if (!callId || callEnded) {
+        return;
+    }
+
+    try {
+
+        answerCallBtn.disabled = true;
+        declineCallBtn.disabled = true;
+
+        setCallStatus("Declining call...");
+
+        await setDoc(
+
+            doc(
+                db,
+                "calls",
+                callId
+            ),
+
+            {
+
+                status: "declined",
+
+                declinedBy: currentUser.uid,
+
+                endedAt: serverTimestamp()
+
+            },
+
+            {
+                merge: true
+            }
+
+        );
+
+        console.log(
+            "📵 INCOMING CALL DECLINED"
+        );
+
+        cleanupCall(true);
+
+    } catch (error) {
+
+        console.error(
+            "❌ DECLINE CALL ERROR:",
+            error
+        );
+
+        setCallStatus("Could not decline call");
+
+        answerCallBtn.disabled = false;
+        declineCallBtn.disabled = false;
+
+    }
+
+}
+
+
+// =====================================================
+// ANSWER BUTTON EVENT
+// =====================================================
+
+if (answerCallBtn) {
+
+    answerCallBtn.addEventListener(
+        "click",
+        answerIncomingCall
+    );
+
+}
+
+
+// =====================================================
+// DECLINE BUTTON EVENT
+// =====================================================
+
+if (declineCallBtn) {
+
+    declineCallBtn.addEventListener(
+        "click",
+        declineIncomingCall
+    );
+
+}
 
 // =====================================================
 // END CALL
@@ -2029,17 +2172,15 @@ onAuthStateChanged(
                 }
 
 
-                if (
-                    callData.status ===
-                    "ended"
-                ) {
+               if (
+    callData.status !== "ringing"
+) {
 
-                    throw new Error(
-                        "Call already ended"
-                    );
+    throw new Error(
+        "This call is no longer available"
+    );
 
-                }
-
+}
 
                 // =================================================
                 // IMPORTANT:
@@ -2052,19 +2193,37 @@ onAuthStateChanged(
                 );
 
 
-                remoteUserId =
+     
+remoteUserId =
     callData.callerId;
-                
-                callId =
-                    incomingCallId;
+
+callId =
+    incomingCallId;
 
 
-                await startReceiverCall();
+// =================================================
+// WAIT FOR RECEIVER TO ANSWER
+// =================================================
 
+setCallStatus("Incoming voice call");
 
-                return;
+// Show Answer and Decline buttons
+answerCallBtn.style.display = "flex";
+declineCallBtn.style.display = "flex";
 
-            }
+// Hide active call controls until accepted
+muteBtn.style.display = "none";
+endCallBtn.style.display = "none";
+
+// Listen for caller ending the call
+listenForCallStatus();
+
+console.log(
+    "📲 WAITING FOR RECEIVER TO ANSWER"
+);
+
+return;
+} // END INCOMING CALL
 
 
             // =================================================
