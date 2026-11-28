@@ -91,6 +91,7 @@ let unsubscribeViewers = null;
 let unsubscribeMessages = null;
 let unsubscribeLikes = null;
 let unsubscribeCoHostInvitations = null;
+let unsubscribeLikeEvents = null;
 
 let coHostPeerConnection = null;
 let coHostMediaStream = new MediaStream();
@@ -101,6 +102,7 @@ let coHostRelayStarted = false;
 let unsubscribeCoHostCandidates = null;
 let unsubscribeCoHostViewerOffers = null;
 let unsubscribeCoHostInvitationStatus = null;
+
 
 const coHostViewerConnections = new Map();
 const coHostViewerCandidateListeners = new Map();
@@ -416,9 +418,9 @@ function startHostListeners() {
     listenForViewerCount();
     listenForChatMessages();
     listenForLikes();
+    listenForFloatingLikes();
     listenForCoHostInvitations();
 }
-
 // =====================================================
 // VIEWER CONNECTIONS — HOST TO VIEWERS
 // =====================================================
@@ -1100,8 +1102,101 @@ if (chatInput) {
 }
 
 // =====================================================
-// LIKES
+// LIKES AND FLOATING HEARTS — HOST
 // =====================================================
+
+function createHostFloatingLike() {
+    let container = document.getElementById("floatingLikesContainer");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "floatingLikesContainer";
+
+        container.style.cssText = `
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 100px;
+            height: 65vh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999999;
+        `;
+
+        document.body.appendChild(container);
+    }
+
+    const heart = document.createElement("div");
+    const hearts = ["❤️", "💗", "💖", "💕", "💓"];
+
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.cssText = `
+        position: absolute;
+        bottom: 0;
+        right: ${Math.floor(Math.random() * 65)}px;
+        font-size: ${24 + Math.floor(Math.random() * 20)}px;
+        animation: alqlicFloatingHeart 2.5s ease-out forwards;
+    `;
+
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 2600);
+}
+
+function addHostFloatingHeartAnimation() {
+    if (document.getElementById("alqlicFloatingHeartStyle")) return;
+
+    const style = document.createElement("style");
+    style.id = "alqlicFloatingHeartStyle";
+
+    style.textContent = `
+        @keyframes alqlicFloatingHeart {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-420px) scale(1.5);
+                opacity: 0;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+}
+
+function listenForFloatingLikes() {
+    addHostFloatingHeartAnimation();
+
+    const likesRef = collection(
+        db,
+        "liveStreams",
+        streamId,
+        "likeEvents"
+    );
+
+    let firstSnapshot = true;
+
+    unsubscribeLikeEvents = onSnapshot(
+        query(likesRef, orderBy("createdAt", "desc"), limit(50)),
+        snapshot => {
+            if (firstSnapshot) {
+                firstSnapshot = false;
+                return;
+            }
+
+            snapshot.docChanges().forEach(change => {
+                if (change.type === "added") {
+                    createHostFloatingLike();
+                }
+            });
+        },
+        error => {
+            console.error("Host floating likes listener failed:", error);
+        }
+    );
+}
 
 function listenForLikes() {
     const streamRef = doc(db, "liveStreams", streamId);
@@ -1114,30 +1209,32 @@ function listenForLikes() {
 }
 
 async function sendHostLike() {
-    if (!currentUser || !streamId) {
-        console.error("Cannot like: user or stream ID is missing.");
-        return;
-    }
-
-    if (!hostLikeBtn) {
-        console.error("Like button was not found.");
-        return;
-    }
+    if (!currentUser || !streamId || !hostLikeBtn) return;
 
     hostLikeBtn.disabled = true;
 
     try {
-        const streamRef = doc(db, "liveStreams", streamId);
+        await addDoc(
+            collection(db, "liveStreams", streamId, "likeEvents"),
+            {
+                userId: currentUser.uid,
+                username: currentUser.displayName || "Host",
+                createdAt: serverTimestamp()
+            }
+        );
 
-        await updateDoc(streamRef, {
-            likes: increment(1)
-        });
+        await updateDoc(
+            doc(db, "liveStreams", streamId),
+            {
+                likes: increment(1)
+            }
+        );
 
-        console.log("Host like added successfully.");
+        console.log("Host floating like sent.");
 
     } catch (error) {
         console.error("Host like failed:", error);
-        alert("Could not send your like. Check the browser console for details.");
+        alert("Could not send your like. Check the browser console.");
 
     } finally {
         hostLikeBtn.disabled = false;
@@ -1154,16 +1251,16 @@ if (hostLikeBtn) {
 // =====================================================
 
 function stopLiveListeners() {
-    const unsubscribers = [
-        unsubscribeOffers,
-        unsubscribeViewers,
-        unsubscribeMessages,
-        unsubscribeLikes,
-        unsubscribeCoHostInvitations,
-        unsubscribeCoHostCandidates,
-        unsubscribeCoHostViewerOffers
-    ];
-
+   const unsubscribers = [
+    unsubscribeOffers,
+    unsubscribeViewers,
+    unsubscribeMessages,
+    unsubscribeLikes,
+    unsubscribeLikeEvents,
+    unsubscribeCoHostInvitations,
+    unsubscribeCoHostCandidates,
+    unsubscribeCoHostViewerOffers
+];
     unsubscribers.forEach(unsubscribe => {
         if (unsubscribe) {
             try {
@@ -1176,9 +1273,11 @@ function stopLiveListeners() {
     unsubscribeViewers = null;
     unsubscribeMessages = null;
     unsubscribeLikes = null;
+    unsubscribeLikeEvents = null;
     unsubscribeCoHostInvitations = null;
     unsubscribeCoHostCandidates = null;
     unsubscribeCoHostViewerOffers = null;
+    
 
     for (const sessionId of [...viewerConnections.keys()]) {
         removeViewerConnection(sessionId);
