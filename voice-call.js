@@ -1728,19 +1728,29 @@ if (callEnded === false) {
     );
 
 
-        // =================================================
-    // RETURN TO CHAT
-    // =================================================
+  // =================================================
+// RETURN TO CHAT
+// =================================================
 
-    if (goBack) {
+if (goBack) {
 
-        setTimeout(() => {
+    setTimeout(() => {
 
-            window.location.href = "chat.html";
+        if (remoteUserId) {
 
-        }, 700);
+            window.location.href =
+                "chat.html?uid=" +
+                encodeURIComponent(remoteUserId);
 
-    }
+        } else {
+
+            window.location.href = "chats.html";
+
+        }
+
+    }, 700);
+
+}
 
 }
 // =====================================================
