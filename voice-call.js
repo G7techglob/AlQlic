@@ -1738,9 +1738,10 @@ if (goBack) {
 
         if (remoteUserId) {
 
-            window.location.href =
-                "chat.html?uid=" +
-                encodeURIComponent(remoteUserId);
+           window.location.replace(
+    "chat.html?uid=" +
+    encodeURIComponent(remoteUserId)
+);
 
         } else {
 
