@@ -1245,28 +1245,20 @@ async function endLiveStream(saveVideo) {
             });
         }
 
-        // Download the recording to the host's device.
-        if (saveVideo && recordedVideoBlob) {
-            const videoURL = URL.createObjectURL(recordedVideoBlob);
-            const downloadLink = document.createElement("a");
+        // Save the recording inside AlQlic.
+if (saveVideo) {
+    if (!recordedVideoBlob) {
+        throw new Error("No recorded video is available to save.");
+    }
 
-            downloadLink.href = videoURL;
-            downloadLink.download = `AlQlic-live-${streamId}.webm`;
+    const saved = await uploadRecording();
 
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            downloadLink.remove();
+    if (!saved) {
+        throw new Error("Your live video could not be saved.");
+    }
 
-            setTimeout(() => {
-                URL.revokeObjectURL(videoURL);
-            }, 60000);
-
-            alert("Your live video download has started.");
-        }
-
-        if (saveVideo && !recordedVideoBlob) {
-            alert("No recorded video is available to download.");
-        }
+    alert("Your live video has been saved successfully inside AlQlic.");
+}
 
         // Clear temporary recording data.
         recordedChunks.length = 0;
