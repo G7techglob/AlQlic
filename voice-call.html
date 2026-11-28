@@ -115,41 +115,54 @@
          VOICE CALL CONTROLS
     ====================================================== -->
 
-    <div class="call-controls">
+   
+<div class="call-controls">
 
+    <!-- ANSWER CALL -->
+    <button
+        id="answerCallBtn"
+        class="call-control answer-call-btn"
+        type="button"
+        title="Answer call"
+        style="display: none;"
+    >
+        <i class="fa-solid fa-phone"></i>
+        <span>Answer</span>
+    </button>
 
-        <!-- MICROPHONE -->
+    <!-- DECLINE CALL -->
+    <button
+        id="declineCallBtn"
+        class="end-call-btn decline-call-btn"
+        type="button"
+        title="Decline call"
+        style="display: none;"
+    >
+        <i class="fa-solid fa-phone-slash"></i>
+        <span>Decline</span>
+    </button>
 
-        <button
-            id="muteBtn"
-            class="call-control"
-            type="button"
-            title="Mute microphone"
-        >
+    <!-- MICROPHONE -->
+    <button
+        id="muteBtn"
+        class="call-control"
+        type="button"
+        title="Mute microphone"
+    >
+        <i class="fa-solid fa-microphone"></i>
+    </button>
 
-            <i class="fa-solid fa-microphone"></i>
+    <!-- END CALL -->
+    <button
+        id="endCallBtn"
+        class="end-call-btn"
+        type="button"
+        title="End call"
+    >
+        <i class="fa-solid fa-phone-slash"></i>
+    </button>
 
-        </button>
-
-
-
-        <!-- END CALL -->
-
-        <button
-            id="endCallBtn"
-            class="end-call-btn"
-            type="button"
-            title="End call"
-        >
-
-            <i class="fa-solid fa-phone-slash"></i>
-
-        </button>
-
-
-    </div>
-
-
+</div>
 
     <!-- =====================================================
          JAVASCRIPT
