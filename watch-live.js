@@ -916,7 +916,7 @@ async function leaveLiveStream() {
 if (backBtn) {
     backBtn.addEventListener("click", async () => {
         await leaveLiveStream();
-        window.location.href = "index.html";
+        window.location.href = "stream.html";
     });
 }
 
