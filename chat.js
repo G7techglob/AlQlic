@@ -691,8 +691,9 @@ if (callBtn) {
             return;
         }
 
-        window.location.href =
-            `voice-call.html?receiverId=${encodeURIComponent(receiverUid)}`;
+        window.location.replace(
+            `voice-call.html?receiverId=${encodeURIComponent(receiverUid)}`
+        );
 
     });
 
