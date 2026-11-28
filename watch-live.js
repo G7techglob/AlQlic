@@ -758,6 +758,7 @@ async function leaveLiveStream() {
     if (chatListener) chatListener();
     if (streamListener) streamListener();
     if (viewerCountListener) viewerCountListener();
+    if (likeEventsListener) likeEventsListener();
 
     hostAnswerListener = null;
     hostCandidatesListener = null;
@@ -765,6 +766,7 @@ async function leaveLiveStream() {
     chatListener = null;
     streamListener = null;
     viewerCountListener = null;
+    likeEventsListener = null;
 
     closePeerConnection(hostPeerConnection);
     hostPeerConnection = null;
