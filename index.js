@@ -81,8 +81,6 @@ async function loadCreatePost() {
 
 // Start Create Post
 
-loadCreatePost();
-
 
 // =====================================================
 // CHECK LOGIN AND EMAIL VERIFICATION
