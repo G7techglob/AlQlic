@@ -1217,9 +1217,10 @@ async function sendHostLike() {
         await addDoc(
             collection(db, "liveStreams", streamId, "likeEvents"),
             {
-                userId: currentUser.uid,
-                username: currentUser.displayName || "Host",
-                createdAt: serverTimestamp()
+              userId: currentUser.uid,
+username: currentUser.displayName || "Host",
+emoji: "❤️",
+createdAt: serverTimestamp()
             }
         );
 
