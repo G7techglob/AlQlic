@@ -55,9 +55,14 @@ const switchCameraBtn =
 const endCallBtn =
     document.getElementById("endCallBtn");
 
+const answerCallBtn =
+    document.getElementById("answerCallBtn");
+
+const declineCallBtn =
+    document.getElementById("declineCallBtn");
+
 const backBtn =
     document.getElementById("backBtn");
-
 
 // =====================================================
 // URL PARAMETERS
@@ -71,6 +76,8 @@ const params =
 const receiverId =
     params.get("receiverId");
 
+const incomingCallId =
+    params.get("callId");
 
 // =====================================================
 // VARIABLES
@@ -790,7 +797,12 @@ function listenForCallStatus() {
 
     }
 
+    // Prevent duplicate call-status listeners
+    if (unsubscribeCall) {
 
+        return;
+
+    }
     unsubscribeCall =
         onSnapshot(
             doc(
@@ -814,14 +826,28 @@ function listenForCallStatus() {
 
 
                 if (
-                    data.status ===
-                    "ended"
-                ) {
+    data.status === "declined"
+) {
 
-                    cleanupCall();
+    if (callStatus) {
+        callStatus.textContent =
+            "Call declined";
+    }
 
-                }
+    cleanupCall();
 
+    return;
+
+}
+
+
+if (
+    data.status === "ended"
+) {
+
+    cleanupCall();
+
+}
             }
         );
 
@@ -1165,6 +1191,145 @@ async function startReceiverCall() {
 
 }
 
+
+// =====================================================
+// ANSWER INCOMING VIDEO CALL
+// =====================================================
+async function answerIncomingCall() {
+
+    if (!callId || callEnded) {
+        return;
+    }
+
+    try {
+
+        answerCallBtn.disabled = true;
+        declineCallBtn.disabled = true;
+
+        callStatus.textContent =
+            "Answering video call...";
+
+        answerCallBtn.style.display =
+            "none";
+
+        declineCallBtn.style.display =
+            "none";
+
+        await startReceiverCall();
+
+        muteBtn.style.display =
+            "flex";
+
+        cameraBtn.style.display =
+            "flex";
+
+        switchCameraBtn.style.display =
+            "flex";
+
+        endCallBtn.style.display =
+            "flex";
+
+    } catch (error) {
+
+        console.error(
+            "❌ Answer video call error:",
+            error
+        );
+
+        if (localStream) {
+
+            localStream
+                .getTracks()
+                .forEach(track => track.stop());
+
+            localStream = null;
+
+        }
+
+        if (peerConnection) {
+
+            peerConnection.close();
+
+            peerConnection = null;
+
+        }
+
+        callStatus.textContent =
+            "Unable to access camera or microphone.";
+
+        answerCallBtn.style.display =
+            "flex";
+
+        declineCallBtn.style.display =
+            "flex";
+
+        answerCallBtn.disabled = false;
+        declineCallBtn.disabled = false;
+
+        muteBtn.style.display =
+            "none";
+
+        cameraBtn.style.display =
+            "none";
+
+        switchCameraBtn.style.display =
+            "none";
+
+        endCallBtn.style.display =
+            "none";
+
+    }
+
+}
+
+// =====================================================
+// DECLINE INCOMING VIDEO CALL
+// =====================================================
+
+async function declineIncomingCall() {
+
+    if (!callId || callEnded) {
+        return;
+    }
+
+    try {
+
+        answerCallBtn.disabled = true;
+        declineCallBtn.disabled = true;
+
+        callStatus.textContent =
+            "Declining video call...";
+
+        await setDoc(
+            doc(db, "calls", callId),
+            {
+                status: "declined",
+                declinedBy: currentUser.uid,
+                endedAt: serverTimestamp()
+            },
+            {
+                merge: true
+            }
+        );
+
+        cleanupCall();
+
+    } catch (error) {
+
+        console.error(
+            "❌ Decline video call error:",
+            error
+        );
+
+        callStatus.textContent =
+            "Unable to decline call.";
+
+        answerCallBtn.disabled = false;
+        declineCallBtn.disabled = false;
+
+    }
+
+}
 
 // =====================================================
 // MUTE MICROPHONE
@@ -1625,6 +1790,32 @@ function cleanupCall() {
 
 
 // =====================================================
+// ANSWER BUTTON
+// =====================================================
+
+if (answerCallBtn) {
+
+    answerCallBtn.addEventListener(
+        "click",
+        answerIncomingCall
+    );
+
+}
+
+
+// =====================================================
+// DECLINE BUTTON
+// =====================================================
+
+if (declineCallBtn) {
+
+    declineCallBtn.addEventListener(
+        "click",
+        declineIncomingCall
+    );
+
+}
+// =====================================================
 // END BUTTON
 // =====================================================
 
@@ -1674,17 +1865,111 @@ onAuthStateChanged(
             user;
 
 
-        if (!receiverId) {
+        // =================================================
+// HANDLE INCOMING VIDEO CALL
+// =================================================
 
-            alert(
-                "No user selected."
+if (incomingCallId) {
+
+    try {
+
+        const incomingCallSnapshot =
+            await getDoc(
+                doc(
+                    db,
+                    "calls",
+                    incomingCallId
+                )
             );
 
-            window.history.back();
+        if (!incomingCallSnapshot.exists()) {
 
-            return;
+            throw new Error(
+                "Incoming call not found"
+            );
 
         }
+
+        const callData =
+            incomingCallSnapshot.data();
+
+        if (
+            callData.receiverId !== currentUser.uid ||
+            callData.type !== "video" ||
+            callData.status !== "ringing"
+        ) {
+
+            throw new Error(
+                "This video call is no longer available"
+            );
+
+        }
+
+        callId = incomingCallId;
+
+        await loadRemoteUser(
+            callData.callerId
+        );
+
+        callStatus.textContent =
+            "Incoming video call";
+
+        answerCallBtn.style.display =
+            "flex";
+
+        declineCallBtn.style.display =
+            "flex";
+
+        muteBtn.style.display =
+            "none";
+
+        cameraBtn.style.display =
+            "none";
+
+        switchCameraBtn.style.display =
+            "none";
+
+        endCallBtn.style.display =
+            "none";
+
+        listenForCallStatus();
+
+        console.log(
+            "📲 WAITING FOR VIDEO CALL ANSWER"
+        );
+
+        return;
+
+    } catch (error) {
+
+        console.error(
+            "❌ Incoming video call error:",
+            error
+        );
+
+        alert(error.message);
+
+        window.location.href =
+            "chats.html";
+
+        return;
+
+    }
+
+}
+
+
+if (!receiverId) {
+
+    alert(
+        "No user selected."
+    );
+
+    window.history.back();
+
+    return;
+
+}
 
 
         if (
