@@ -75,6 +75,7 @@ let coHostInvitationListener = null;
 let chatListener = null;
 let streamListener = null;
 let viewerCountListener = null;
+let likeEventsListener = null;
 
 let currentCoHostInvitationId = null;
 let currentCoHostViewerRef = null;
@@ -122,11 +123,11 @@ onAuthStateChanged(auth, async user => {
     try {
         await loadLiveStream();
         await createHostConnection();
-        listenForStreamUpdates();
-        listenForViewerCount();
-        listenForChatMessages();
-        listenForCoHostInvitation();
-
+       listenForStreamUpdates();
+listenForViewerCount();
+listenForChatMessages();
+listenForFloatingLikes();
+listenForCoHostInvitation();
     } catch (error) {
         console.error("Unable to join live stream:", error);
         alert("Unable to join this live stream. Please try again.");
@@ -641,21 +642,136 @@ if (chatInput) {
 }
 
 // =====================================================
-// LIKES
+// FLOATING LIKES — VIEWER
 // =====================================================
 
+function createFloatingLike() {
+    let container = document.getElementById("floatingLikesContainer");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "floatingLikesContainer";
+
+        container.style.cssText = `
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            width: 100px;
+            height: 65vh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999999;
+        `;
+
+        document.body.appendChild(container);
+    }
+
+    const heart = document.createElement("div");
+
+    heart.textContent = ["❤️", "💗", "💖", "💕", "💓"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.cssText = `
+        position: absolute;
+        bottom: 0;
+        right: ${Math.floor(Math.random() * 65)}px;
+        font-size: ${24 + Math.floor(Math.random() * 20)}px;
+        animation: alqlicFloatingHeart 2.5s ease-out forwards;
+        opacity: 1;
+    `;
+
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 2600);
+}
+
+function listenForFloatingLikes() {
+    const likesRef = collection(
+        db,
+        "liveStreams",
+        streamId,
+        "likeEvents"
+    );
+
+    let firstSnapshot = true;
+
+    likeEventsListener = onSnapshot(
+        query(likesRef, orderBy("createdAt", "desc"), limit(50)),
+        snapshot => {
+            if (firstSnapshot) {
+                firstSnapshot = false;
+                return;
+            }
+
+            snapshot.docChanges().forEach(change => {
+                if (change.type === "added") {
+                    createFloatingLike();
+                }
+            });
+        },
+        error => {
+            console.error("Floating likes listener failed:", error);
+        }
+    );
+}
+
+// Floating heart animation
+if (!document.getElementById("alqlicFloatingHeartStyle")) {
+    const style = document.createElement("style");
+    style.id = "alqlicFloatingHeartStyle";
+
+    style.textContent = `
+        @keyframes alqlicFloatingHeart {
+            0% {
+                transform: translateY(0) scale(0.7);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-420px) scale(1.5);
+                opacity: 0;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+}
+
+// Send a like
 if (likeBtn) {
     likeBtn.addEventListener("click", async () => {
+        if (!currentUser || !streamId) return;
+
         try {
-            await updateDoc(doc(db, "liveStreams", streamId), {
-                likes: increment(1)
-            });
+            await addDoc(
+                collection(
+                    db,
+                    "liveStreams",
+                    streamId,
+                    "likeEvents"
+                ),
+                {
+                    userId: currentUser.uid,
+                    username: currentUser.displayName || "Viewer",
+                    createdAt: serverTimestamp()
+                }
+            );
+
+            await updateDoc(
+                doc(db, "liveStreams", streamId),
+                {
+                    likes: increment(1)
+                }
+            );
+
         } catch (error) {
-            console.error("Like failed:", error);
+            console.error("Viewer like failed:", error);
         }
     });
 }
-
 // =====================================================
 // GIFTS
 // =====================================================
@@ -810,6 +926,7 @@ window.addEventListener("pagehide", () => {
     if (chatListener) chatListener();
     if (streamListener) streamListener();
     if (viewerCountListener) viewerCountListener();
+    if (likeEventsListener) likeEventsListener();
 
     closePeerConnection(hostPeerConnection);
     closePeerConnection(coHostPeerConnection);
