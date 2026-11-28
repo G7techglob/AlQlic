@@ -1728,37 +1728,21 @@ if (callEnded === false) {
     );
 
 
-    // =================================================
+        // =================================================
     // RETURN TO CHATS
     // =================================================
-if (goBack) {
 
-    setTimeout(
-        () => {
+    if (goBack) {
 
-            if (remoteUserId) {
+        setTimeout(() => {
 
-                window.location.href =
-                    "chat.html?uid=" +
-                    encodeURIComponent(remoteUserId);
+            window.location.href = "chats.html";
 
-            } else {
+        }, 700);
 
-                console.error(
-                    "❌ NO REMOTE USER ID FOR CHAT RETURN"
-                );
-
-                window.location.href =
-                    "chats.html";
-
-            }
-
-        },
-        700
-    );
+    }
 
 }
- }
 // =====================================================
 // MUTE
 // =====================================================
