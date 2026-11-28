@@ -756,6 +756,7 @@ if (likeBtn) {
                 {
                     userId: currentUser.uid,
                     username: currentUser.displayName || "Viewer",
+                    emoji: "❤️",
                     createdAt: serverTimestamp()
                 }
             );
