@@ -1729,14 +1729,14 @@ if (callEnded === false) {
 
 
         // =================================================
-    // RETURN TO CHATS
+    // RETURN TO CHAT
     // =================================================
 
     if (goBack) {
 
         setTimeout(() => {
 
-            window.location.href = "chats.html";
+            window.location.href = "chat.html";
 
         }, 700);
 
