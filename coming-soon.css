@@ -1,0 +1,149 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #0b0b0b;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.coming-soon-container {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: #171717;
+
+    border: 1px solid #292929;
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    color: #ff4d6d;
+
+    margin-bottom: 30px;
+}
+
+.rocket {
+    font-size: 75px;
+    margin-bottom: 20px;
+
+    animation: floatRocket 2.5s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #ff4d6d;
+}
+
+.description {
+    color: #bdbdbd;
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+.coming-badge {
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    border-radius: 50px;
+
+    background: rgba(255, 77, 109, 0.12);
+    border: 1px solid rgba(255, 77, 109, 0.35);
+
+    color: #ff4d6d;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    margin-bottom: 25px;
+}
+
+.back-btn {
+    display: block;
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #ff4d6d;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #e83b5b;
+    transform: translateY(-2px);
+}
+
+.footer {
+    margin-top: 25px;
+
+    font-size: 12px;
+    color: #777777;
+}
+
+@keyframes floatRocket {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@media (max-width: 480px) {
+    .coming-soon-container {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .rocket {
+        font-size: 65px;
+    }
+}
