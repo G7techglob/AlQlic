@@ -143,15 +143,83 @@ body {
     cursor: not-allowed;
 }
 
-/* SMALL PHONES */
 
-@media (max-width: 360px) {
+
+/* =====================================
+   ALQLIC CREATE LIVE - MOBILE ONLY
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    .create-live-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    #cameraPreview {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .create-live-container header {
+        height: 55px;
+        padding: 0 10px;
+    }
+
+    .create-live-container header button {
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .create-live-container header h2 {
+        font-size: 17px;
+        margin-right: 40px;
+    }
+
+    #liveTitle {
+        left: 5%;
+        bottom: 100px;
+        width: 90%;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 16px;
+    }
+
+    .start-live-btn {
+        left: 5%;
+        bottom: max(20px, env(safe-area-inset-bottom));
+        width: 90%;
+        height: 48px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+
+}
+
+@media screen and (max-width: 360px) {
+
     #liveTitle {
         bottom: 90px;
     }
 
     .start-live-btn {
-        bottom: 18px;
-        height: 40px;
+        height: 44px;
     }
+
 }
