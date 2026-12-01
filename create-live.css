@@ -201,17 +201,15 @@ body {
         font-size: 16px;
     }
 
-    .start-live-btn {
-        left: 5%;
-        bottom: 75px;
-        width: 90%;
-        height: 48px;
-        font-size: 15px;
-        border-radius: 10px;
-    }
-
+ .start-live-btn {
+    left: auto;
+    right: 5%;
+    bottom: 100px;
+    width: 25%;
+    height: 44px;
+    font-size: 12px;
+    border-radius: 10px;
 }
-
 @media screen and (max-width: 360px) {
 
     #liveTitle {
