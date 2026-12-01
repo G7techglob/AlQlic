@@ -203,7 +203,7 @@ body {
 
     .start-live-btn {
         left: 5%;
-        bottom: max(20px, env(safe-area-inset-bottom));
+        bottom: 75px;
         width: 90%;
         height: 48px;
         font-size: 15px;
