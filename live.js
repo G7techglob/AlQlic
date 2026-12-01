@@ -1376,7 +1376,7 @@ if (saveVideo) {
 
         console.log("Live stream ended successfully.");
 
-        window.location.href = "stream.html";
+     window.location.replace("stream.html");
 
     } catch (error) {
         console.error("End live failed:", error);
