@@ -210,6 +210,7 @@ body {
     font-size: 12px;
     border-radius: 10px;
 }
+   }
 @media screen and (max-width: 360px) {
 
     #liveTitle {
