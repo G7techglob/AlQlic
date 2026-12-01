@@ -192,14 +192,14 @@ body {
         margin-right: 40px;
     }
 
-    #liveTitle {
-        left: 5%;
-        bottom: 100px;
-        width: 90%;
-        height: 44px;
-        padding: 0 12px;
-        font-size: 16px;
-    }
+   #liveTitle {
+    left: 5%;
+    bottom: 100px;
+    width: 58%;
+    height: 38px;
+    padding: 0 8px;
+    font-size: 13px;
+}
 
  .start-live-btn {
     left: auto;
