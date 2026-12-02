@@ -1,5 +1,11 @@
+import { auth } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
 // =====================================================
-// MATCHCONNECT HUB
+// aqlic HUB
 // =====================================================
 
 console.log("✅ MatchConnect Hub Loaded");
@@ -106,3 +112,34 @@ setInterval(() => {
     loadAd();
 
 }, 10000);
+
+
+// =====================================================
+// BACK TO CURRENT USER PROFILE
+// =====================================================
+
+const connectBackBtn =
+    document.getElementById("connectBackBtn");
+
+if (connectBackBtn) {
+
+    connectBackBtn.addEventListener("click", () => {
+
+        onAuthStateChanged(auth, (user) => {
+
+            if (user) {
+
+                window.location.href =
+                    `profile.html?uid=${encodeURIComponent(user.uid)}`;
+
+            } else {
+
+                window.location.href = "login.html";
+
+            }
+
+        });
+
+    });
+
+}
