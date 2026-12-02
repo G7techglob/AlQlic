@@ -33,8 +33,11 @@ const noLiveStreams = document.getElementById("noLiveStreams");
 const liveTab = document.getElementById("liveTab");
 const videoTab = document.getElementById("videoTab");
 
+
 const liveSection = document.getElementById("liveSection");
 const videoSection = document.getElementById("videoSection");
+const liveNowHeader =
+    document.querySelector(".live-now-header");
 
 const videoFeed = document.getElementById("videoFeed");
 
@@ -781,6 +784,10 @@ if (liveTab) {
 
         liveSection.style.display = "block";
 
+        if (liveNowHeader) {
+    liveNowHeader.textContent = "Live Now";
+}
+
         videoSection.style.display = "none";
 
         if (streamSearch) {
@@ -815,6 +822,9 @@ if (videoTab) {
         liveSection.style.display = "none";
 
         videoSection.style.display = "block";
+        if (liveNowHeader) {
+    liveNowHeader.textContent = "Saved Videos";
+}
 
         if (streamSearch) {
 
