@@ -106,21 +106,23 @@ body {
 .stream-tabs {
     display: flex;
     flex-direction: row;
+    justify-content: flex-start;
     gap: 8px;
-    width: 100%;
-    margin: 8px auto 12px;
+    width: auto;
+    margin: 8px 0 12px;
 }
 
 .stream-tab {
-    flex: 1;
+    flex: 0 0 90px;
     border: none;
     background: #e8e8e8;
-    padding: 6px 10px;
+    padding: 6px 8px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 12px;
     min-height: 30px;
 }
+
 .stream-tab.active {
     background: #1877f2;
     color: white;
