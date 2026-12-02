@@ -526,23 +526,48 @@ function listenForCoHostCandidates() {
 // =====================================================
 
 function listenForStreamUpdates() {
+
     streamListener = onSnapshot(
         doc(db, "liveStreams", streamId),
+
         snapshot => {
-            if (!snapshot.exists()) return;
+
+            if (!snapshot.exists()) {
+                return;
+            }
 
             const data = snapshot.data();
 
             setText(likeCountElement, data.likes || 0);
 
-            if (data.status === "ended") {
-                alert("This live stream has ended.");
-                leaveLiveStream();
+            if (
+                data.status === "ended" &&
+                !isLeaving
+            ) {
+
+                console.log(
+                    "Host ended the live stream. Leaving automatically."
+                );
+
+                leaveLiveStream().then(() => {
+
+                    window.location.replace("stream.html");
+
+                });
+
             }
+
+        },
+
+        error => {
+            console.error(
+                "Stream update listener failed:",
+                error
+            );
         }
     );
-}
 
+}
 // =====================================================
 // VIEWER COUNT
 // =====================================================
