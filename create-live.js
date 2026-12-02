@@ -298,15 +298,15 @@ startLiveBtn.addEventListener(
                 );
 
 
-            if (returnToLive) {
+         if (returnToLive) {
 
-                window.location.href =
-                    `live.html?streamId=${encodeURIComponent(
-                        existingStreamId
-                    )}`;
+    window.location.replace(
+        `live.html?streamId=${encodeURIComponent(
+            existingStreamId
+        )}`
+    );
 
-            }
-
+}
 
             return;
 
@@ -439,11 +439,11 @@ startLiveBtn.addEventListener(
                GO TO LIVE PAGE
             ================================================= */
 
-            window.location.href =
-                `live.html?streamId=${encodeURIComponent(
-                    streamRef.id
-                )}`;
-
+           window.location.replace(
+    `live.html?streamId=${encodeURIComponent(
+        streamRef.id
+    )}`
+);
 
         } catch (error) {
 
