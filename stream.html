@@ -16,6 +16,7 @@
 </head>
 
 <body>
+
 <header class="stream-header">
 
     <div class="stream-header-top">
@@ -65,23 +66,18 @@
 
     </div>
 
-    <h3 class="live-now-header">Live Now</h3>
-
-</header>
-
-
-<main class="stream-container">
+    <!-- LIVE AND VIDEOS TABS INSIDE HEADER -->
 
     <section class="stream-tabs">
 
-        <button class="stream-tab active" id="liveTab">
+        <button class="stream-tab active" id="liveTab" type="button">
 
             <i class="fa-solid fa-tower-broadcast"></i>
             Live
 
         </button>
 
-        <button class="stream-tab" id="videoTab">
+        <button class="stream-tab" id="videoTab" type="button">
 
             <i class="fa-solid fa-play"></i>
             Videos
@@ -90,14 +86,18 @@
 
     </section>
 
+    <h3 class="live-now-header">Live Now</h3>
+
+</header>
+
+
+<main class="stream-container">
 
     <!-- LIVE STREAMS -->
 
     <section id="liveSection">
 
-       
-
-       <div id="liveStreams" class="live-stream-feed"></div>
+        <div id="liveStreams" class="live-stream-feed"></div>
 
         <p id="noLiveStreams" class="empty-message">
             Nobody is live right now.
@@ -109,8 +109,6 @@
     <!-- SAVED VIDEOS -->
 
     <section id="videoSection" style="display:none;">
-
-        
 
         <div id="videoFeed" class="video-grid"></div>
 
