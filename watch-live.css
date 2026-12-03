@@ -487,7 +487,7 @@ body {
     /* COMPACT, TRANSPARENT CHAT - MOBILE ONLY */
 
 .live-screen .live-bottom-panel {
-    bottom: 0 !important;
+    bottom: 39px !important;
     min-height: auto !important;
     padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(0, 0, 0, 0.30) !important;
