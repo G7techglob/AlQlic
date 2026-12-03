@@ -360,6 +360,10 @@ body {
         height: 95px;
     }
 
+    .live-chat {
+    display: none !important;
+}
+
       /* TIKTOK-STYLE GIFT AND SHARE BUTTONS */
 
     .stream-actions {
