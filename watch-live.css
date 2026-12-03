@@ -336,8 +336,14 @@ body {
 
 @media (max-width: 600px) {
 
-   .live-comments-overlay {
-    display: none !important;
+  .live-comments-overlay {
+    position: absolute;
+    bottom: 195px;
+    left: 8px;
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
 }
 
     .live-gifts-overlay {
