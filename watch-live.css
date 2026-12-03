@@ -364,12 +364,34 @@ body {
         height: 95px;
     }
 
-  .chat-input {
-    display: none !important;
+    /* KEEP MOBILE CHAT VISIBLE */
+
+.live-chat {
+    display: block !important;
+    width: 100%;
 }
 
-#chatMessages {
-    display: none !important;
+.chat-messages {
+    display: block !important;
+    height: 95px;
+    overflow-y: auto;
+}
+
+.chat-input {
+    display: flex !important;
+    width: 100%;
+    gap: 7px;
+}
+
+.chat-input input {
+    display: block !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-input button {
+    display: block !important;
+    flex-shrink: 0;
 }
 
       /* TIKTOK-STYLE GIFT AND SHARE BUTTONS */
@@ -432,7 +454,7 @@ body {
     gap: 6px;
 }
 
-    }
+    
 .floating-like-count {
     color: #ffffff;
     font-size: 16px;
