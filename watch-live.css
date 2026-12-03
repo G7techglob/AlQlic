@@ -3,7 +3,6 @@
     box-sizing: border-box;
 }
 
-html,
 body {
     width: 100%;
     height: 100%;
@@ -485,7 +484,7 @@ body {
 }
   }  
 
-/* FORCE MOBILE CHAT INPUT AND SEND BUTTON TO SHOW */
+/* COMPACT, TRANSPARENT MOBILE CHAT */
 
 .live-screen .live-bottom-panel {
     display: block !important;
@@ -494,24 +493,31 @@ body {
     left: 0 !important;
     right: 0 !important;
     z-index: 999 !important;
-    min-height: 190px !important;
-    background: rgba(0, 0, 0, 0.95) !important;
+    min-height: auto !important;
+    padding: 7px 10px !important;
+    background: rgba(0, 0, 0, 0.30) !important;
+    border-radius: 14px 14px 0 0;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
 .live-screen .live-bottom-panel .live-chat {
     display: block !important;
-    width: 100% !important;
+    width: 78% !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
+.live-screen .live-bottom-panel .chat-messages {
+    height: 55px !important;
+    margin-bottom: 5px !important;
+}
+
 .live-screen .live-bottom-panel .chat-input {
     display: flex !important;
-    position: relative !important;
+    gap: 6px;
     width: 100% !important;
-    min-height: 45px !important;
+    min-height: 36px !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
@@ -521,19 +527,25 @@ body {
     flex: 1 !important;
     width: 70% !important;
     min-width: 0 !important;
-    min-height: 42px !important;
-    background: #ffffff !important;
-    color: #000000 !important;
+    min-height: 36px !important;
+    padding: 7px 11px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: white !important;
+    font-size: 13px;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
 .live-screen .live-bottom-panel .chat-input button {
     display: block !important;
-    min-width: 65px !important;
-    min-height: 42px !important;
-    background: #ff4d6d !important;
-    color: #ffffff !important;
+    min-width: 55px !important;
+    min-height: 36px !important;
+    padding: 6px 10px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 77, 109, 0.85) !important;
+    color: white !important;
+    font-size: 12px;
     visibility: visible !important;
     opacity: 1 !important;
 }
