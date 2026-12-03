@@ -336,11 +336,9 @@ body {
 
 @media (max-width: 600px) {
 
-    .live-comments-overlay {
-        bottom: 195px;
-        left: 8px;
-        width: 75%;
-    }
+   .live-comments-overlay {
+    display: none !important;
+}
 
     .live-gifts-overlay {
         bottom: 200px;
@@ -360,7 +358,11 @@ body {
         height: 95px;
     }
 
-    .live-chat {
+  .chat-input {
+    display: none !important;
+}
+
+#chatMessages {
     display: none !important;
 }
 
