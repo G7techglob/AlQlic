@@ -490,7 +490,7 @@ body {
 .live-screen .live-bottom-panel {
     display: block !important;
     position: absolute !important;
-    bottom: 0 !important;
+    bottom: 30 !important;
     left: 0 !important;
     right: 0 !important;
     z-index: 999 !important;
