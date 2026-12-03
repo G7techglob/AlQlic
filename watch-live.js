@@ -605,33 +605,69 @@ function listenForChatMessages() {
         "messages"
     );
 
+    const commentsOverlay = document.getElementById(
+        "liveCommentsOverlay"
+    );
+
     chatListener = onSnapshot(
         query(messagesRef, orderBy("createdAt", "asc"), limit(100)),
         snapshot => {
-            if (!chatMessages) return;
 
-            chatMessages.innerHTML = "";
+            if (chatMessages) {
+                chatMessages.innerHTML = "";
+            }
+
+            if (commentsOverlay) {
+                commentsOverlay.innerHTML = "";
+            }
 
             snapshot.forEach(messageDoc => {
                 const data = messageDoc.data();
 
-                const item = document.createElement("div");
-                item.className = "live-chat-message";
+                // BOTTOM CHAT MESSAGES
 
-                const name = document.createElement("strong");
-                name.textContent = `${data.username || "User"}: `;
+                if (chatMessages) {
+                    const item = document.createElement("div");
+                    item.className = "live-chat-message";
 
-                const message = document.createElement("span");
-                message.textContent = data.text || "";
+                    const name = document.createElement("strong");
+                    name.textContent = `${data.username || "User"}: `;
 
-                item.append(name, message);
-                chatMessages.appendChild(item);
+                    const message = document.createElement("span");
+                    message.textContent = data.text || "";
+
+                    item.append(name, message);
+                    chatMessages.appendChild(item);
+                }
             });
 
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            // FLOATING COMMENTS OVER VIDEO
+
+            if (commentsOverlay) {
+                snapshot.docs.slice(-4).forEach(messageDoc => {
+                    const data = messageDoc.data();
+
+                    const comment = document.createElement("div");
+                    comment.className = "floating-live-comment";
+
+                    const name = document.createElement("strong");
+                    name.textContent = `${data.username || "User"}: `;
+
+                    const message = document.createElement("span");
+                    message.textContent = data.text || "";
+
+                    comment.append(name, message);
+                    commentsOverlay.appendChild(comment);
+                });
+            }
+
+            if (chatMessages) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
         }
     );
 }
+
 
 async function sendChatMessage() {
     const text = chatInput?.value?.trim();
