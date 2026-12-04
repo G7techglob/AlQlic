@@ -218,16 +218,12 @@ if (!user.emailVerified) {
     );
 
 
-    // ========================================
-    // LOGIN SUCCESS
-    // ========================================
+   // ========================================
+// LOGIN SUCCESS
+// ========================================
 
-    alert("Login successful!");
-
-
-    window.location.href =
-        "index.html";
-
+// Open dashboard immediately
+window.location.href = "index.html";
 
 } catch (error) {
 
