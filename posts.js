@@ -31,6 +31,11 @@ let followingIds = new Set();
 let unsubscribePosts = null;
 let unsubscribeFollowing = null;
 
+// Track rendered posts to prevent unnecessary feed rebuilding
+let postElements = new Map();
+let pendingPostIds = new Set();
+let eligiblePostIds = new Set();
+let feedGeneration = 0;
 
 // =====================================================
 // FEED TIME SETTINGS
@@ -90,6 +95,16 @@ function startPersonalizedFeed() {
     auth,
     (user) => {
 
+            // Start a new feed session
+      feedGeneration++;
+
+      postElements.clear();
+      pendingPostIds.clear();
+      eligiblePostIds.clear();
+
+            if (postsContainer) {
+        postsContainer.innerHTML = "";
+      }
       // Stop previous listeners when
       // authentication changes.
       if (unsubscribePosts) {
@@ -270,183 +285,113 @@ function listenToPosts() {
 }
 
 
-// =====================================================
-// BUILD PERSONALIZED FEED
-// =====================================================
+ // =====================================================
+ // BUILD PERSONALIZED FEED
+ // =====================================================
 
 function renderPersonalizedFeed() {
 
-  const currentUser =
-    auth.currentUser;
+  const currentUser = auth.currentUser;
 
-
-  if (
-    !currentUser ||
-    !postsContainer
-  ) {
-
+  if (!currentUser || !postsContainer) {
     return;
-
   }
 
+  const now = Date.now();
 
-  const now =
-    Date.now();
-
-
-  const ownPostLimit =
-    OWN_POST_DAYS *
-    DAY_IN_MS;
-
+  const ownPostLimit = OWN_POST_DAYS * DAY_IN_MS;
 
   const followingPostLimit =
-    FOLLOWING_POST_DAYS *
-    DAY_IN_MS;
+    FOLLOWING_POST_DAYS * DAY_IN_MS;
 
-
-  // ===================================================
   // FILTER POSTS
-  // ===================================================
+  const eligiblePosts = allPosts.filter((post) => {
 
-  const eligiblePosts =
-    allPosts.filter(
-      (post) => {
+    if (!post.createdAt || !post.createdAt.seconds) {
+      return false;
+    }
 
-        // A post must have a completed
-        // Firestore timestamp.
-        if (
-          !post.createdAt ||
-          !post.createdAt.seconds
-        ) {
+    const postTime = post.createdAt.seconds * 1000;
+    const postAge = now - postTime;
 
-          return false;
+    if (postAge < 0) {
+      return false;
+    }
 
-        }
+    if (post.userId === currentUser.uid) {
+      return postAge <= ownPostLimit;
+    }
 
+    if (followingIds.has(post.userId)) {
+      return postAge <= followingPostLimit;
+    }
 
-        const postTime =
-          post.createdAt.seconds *
-          1000;
+    return false;
+  });
 
+  // KEEP YOUR EXISTING RANDOM SHUFFLE
+  const shuffledPosts = shufflePosts([...eligiblePosts]);
 
-        const postAge =
-          now -
-          postTime;
+  // Track eligible post IDs
+  eligiblePostIds = new Set(
+    shuffledPosts.map(post => post.id)
+  );
 
+  // Remove only posts that are no longer eligible
+  for (const [postId, element] of postElements) {
 
-        // Ignore invalid future dates.
-        if (
-          postAge < 0
-        ) {
-
-          return false;
-
-        }
-
-
-        // -----------------------------------------------
-        // USER'S OWN POSTS
-        // Show for up to 5 days.
-        // -----------------------------------------------
-
-        if (
-          post.userId ===
-          currentUser.uid
-        ) {
-
-          return (
-            postAge <=
-            ownPostLimit
-          );
-
-        }
-
-
-        // -----------------------------------------------
-        // FOLLOWED USERS' POSTS
-        // Show for up to 3 days.
-        // -----------------------------------------------
-
-        if (
-          followingIds.has(
-            post.userId
-          )
-        ) {
-
-          return (
-            postAge <=
-            followingPostLimit
-          );
-
-        }
-
-
-        // Do not show ordinary posts
-        // from users who are not followed.
-        return false;
-
-      }
-    );
-
-
-  // ===================================================
-  // SHUFFLE THE FEED
-  // ===================================================
-
-  const shuffledPosts =
-    shufflePosts(
-      [...eligiblePosts]
-    );
-
-
-  postsContainer.innerHTML =
-    "";
-
-
-  // ===================================================
-  // EMPTY FEED
-  // ===================================================
-
-  if (
-    shuffledPosts.length === 0
-  ) {
-
-    postsContainer.innerHTML = `
-      <div class="empty-feed">
-        <p>
-          No recent posts yet.
-          Follow people or create a post
-          to build your feed.
-        </p>
-      </div>
-    `;
-
-    return;
+    if (!eligiblePostIds.has(postId)) {
+      element.remove();
+      postElements.delete(postId);
+    }
 
   }
 
+  // Remove empty message when posts exist
+  const emptyMessage =
+    postsContainer.querySelector(".empty-feed");
 
-  // ===================================================
-  // RENDER POSTS
-  // ===================================================
+  if (shuffledPosts.length > 0 && emptyMessage) {
+    emptyMessage.remove();
+  }
 
-  shuffledPosts.forEach(
-    (post) => {
+  // Show empty message
+  if (shuffledPosts.length === 0) {
 
-      renderPost(
-        post
-      );
-
+    if (!emptyMessage) {
+      postsContainer.innerHTML = `
+        <div class="empty-feed">
+          <p>
+            No recent posts yet.
+            Follow people or create a post
+            to build your feed.
+          </p>
+        </div>
+      `;
     }
-  );
 
+    return;
+  }
+
+  // Render only posts that are not already displayed
+  shuffledPosts.forEach((post) => {
+
+    if (
+      !postElements.has(post.id) &&
+      !pendingPostIds.has(post.id)
+    ) {
+      renderPost(post);
+    }
+
+  });
 
   console.log(
-    "✅ Personalized feed displayed:",
+    "✅ Personalized feed updated:",
     shuffledPosts.length
   );
 
 }
+
 
 
 // =====================================================
@@ -492,11 +437,24 @@ function shufflePosts(posts) {
 
 async function renderPost(post) {
 
+  // Prevent duplicate rendering
+  if (
+    postElements.has(post.id) ||
+    pendingPostIds.has(post.id)
+  ) {
+    return;
+  }
+
+  // Mark this post as currently loading
+  pendingPostIds.add(post.id);
+
+  // Remember the current feed session
+  const currentGeneration = feedGeneration;
+
   let profileName =
     post.username ||
     "User";
-
-
+  
   let profilePhoto =
     post.photoURL ||
     "images/default-avatar.png";
@@ -745,18 +703,28 @@ ${mediaHTML}
 `;
 
 
-  // Prevent an old asynchronous profile
-  // lookup from adding a post after
-  // the feed has already refreshed.
+  // Check whether this post still belongs
+  // to the current feed session.
   if (
-    postsContainer
+    currentGeneration !== feedGeneration ||
+    !eligiblePostIds.has(post.id)
   ) {
+    pendingPostIds.delete(post.id);
+    return;
+  }
 
-    postsContainer.appendChild(
-      div
-    );
+  // Prevent duplicate post insertion
+  if (!postElements.has(post.id)) {
+
+    postsContainer.appendChild(div);
+
+    // Remember this rendered post
+    postElements.set(post.id, div);
 
   }
+
+  // Remove loading status
+  pendingPostIds.delete(post.id);
 
 }
 
@@ -810,36 +778,33 @@ document.addEventListener(
   "click",
   async (e) => {
 
-    if (
-      !e.target.classList.contains(
-        "like-btn"
-      )
-    ) {
+    const likeButton =
+      e.target.closest(".like-btn");
 
+    if (!likeButton) {
       return;
-
     }
 
+    // Prevent multiple clicks while saving
+    if (likeButton.disabled) {
+      return;
+    }
 
-    const user =
-      auth.currentUser;
-
+    const user = auth.currentUser;
 
     if (!user) {
-
-      alert(
-        "Please login first"
-      );
-
+      alert("Please login first");
       return;
-
     }
-
+    likeButton.disabled = true;
 
     const postId =
-      e.target.dataset.id;
+      likeButton.dataset.id;
 
-
+    if (!postId) {
+      likeButton.disabled = false;
+      return;
+    }
     const likeRef =
       doc(
         db,
@@ -849,103 +814,66 @@ document.addEventListener(
         user.uid
       );
 
-
     try {
 
       const existingLike =
-        await getDoc(
-          likeRef
-        );
+        await getDoc(likeRef);
 
+      let change = 0;
 
-      if (
-        existingLike.exists()
-      ) {
+      if (existingLike.exists()) {
 
-        await deleteDoc(
-          likeRef
-        );
-
+        await deleteDoc(likeRef);
 
         await updateDoc(
-          doc(
-            db,
-            "posts",
-            postId
-          ),
+          doc(db, "posts", postId),
           {
-            likes:
-              increment(-1)
+            likes: increment(-1)
           }
         );
+
+        change = -1;
 
       } else {
 
         await setDoc(
           likeRef,
           {
-            userId:
-              user.uid,
-            createdAt:
-              Date.now()
+            userId: user.uid,
+            createdAt: Date.now()
           }
         );
-
 
         await updateDoc(
-          doc(
-            db,
-            "posts",
-            postId
-          ),
+          doc(db, "posts", postId),
           {
-            likes:
-              increment(1)
+            likes: increment(1)
           }
         );
 
+        change = 1;
 
         const postDocSnap =
           await getDoc(
-            doc(
-              db,
-              "posts",
-              postId
-            )
+            doc(db, "posts", postId)
           );
 
-
-        if (
-          postDocSnap.exists()
-        ) {
+        if (postDocSnap.exists()) {
 
           const postData =
             postDocSnap.data();
 
-
-          if (
-            postData.userId !==
-            user.uid
-          ) {
+          if (postData.userId !== user.uid) {
 
             await addDoc(
-              collection(
-                db,
-                "notifications"
-              ),
+              collection(db, "notifications"),
               {
-                userId:
-                  postData.userId,
-                senderId:
-                  user.uid,
-                type:
-                  "like",
-                postId:
-                  postId,
-                createdAt:
-                  serverTimestamp(),
-                read:
-                  false
+                userId: postData.userId,
+                senderId: user.uid,
+                type: "like",
+                postId: postId,
+                createdAt: serverTimestamp(),
+                read: false
               }
             );
 
@@ -955,12 +883,36 @@ document.addEventListener(
 
       }
 
+      // Update the like count locally
+      const postData =
+        allPosts.find(post => post.id === postId);
+
+      if (postData) {
+
+        const currentLikes =
+          Number(postData.likes || 0);
+
+        const newLikes =
+          Math.max(0, currentLikes + change);
+
+        postData.likes = newLikes;
+
+        likeButton.textContent =
+          `❤️ ${newLikes}`;
+
+      }
+
     } catch (error) {
 
       console.error(
         "Like error:",
         error
       );
+
+    } finally {
+
+      // Allow the user to click Like again
+      likeButton.disabled = false;
 
     }
 
