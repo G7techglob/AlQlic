@@ -274,22 +274,23 @@ async function loadWallet() {
 
     }
 
-    catch (error) {
+ catch (error) {
 
-        console.error(
-            "Error loading wallet:",
-            error
-        );
+    console.error(
+        "WALLET LOADING FAILED",
+        {
+            code: error.code,
+            message: error.message,
+            error: error
+        }
+    );
 
-
-        showToast(
-            "Unable to load wallet"
-        );
-
-    }
+    showToast(
+        "Unable to load wallet: " +
+        (error.code || "unknown error")
+    );
 
 }
-
 /* =====================================================
    LOAD TRANSACTIONS FROM FIRESTORE
 ===================================================== */
