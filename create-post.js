@@ -280,13 +280,10 @@ function initializeCreatePost() {
 
 
                 // =====================================================
-                // SUCCESS
-                // =====================================================
+// SUCCESS
+// =====================================================
 
-                alert(
-                    "Post published successfully!"
-                );
-
+console.log("Post published successfully!");
 
             } catch (error) {
 
