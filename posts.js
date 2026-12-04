@@ -12,7 +12,8 @@ import {
   increment,
   deleteDoc,
   setDoc,
-  getDoc
+  getDoc,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 import {
@@ -769,7 +770,6 @@ document.addEventListener(
   }
 );
 
-
 // =====================================================
 // LIKE POST
 // =====================================================
@@ -781,12 +781,7 @@ document.addEventListener(
     const likeButton =
       e.target.closest(".like-btn");
 
-    if (!likeButton) {
-      return;
-    }
-
-    // Prevent multiple clicks while saving
-    if (likeButton.disabled) {
+    if (!likeButton || likeButton.disabled) {
       return;
     }
 
@@ -796,122 +791,128 @@ document.addEventListener(
       alert("Please login first");
       return;
     }
-    likeButton.disabled = true;
 
-    const postId =
-      likeButton.dataset.id;
+    const postId = likeButton.dataset.id;
 
     if (!postId) {
-      likeButton.disabled = false;
       return;
     }
-    const likeRef =
-      doc(
-        db,
-        "posts",
-        postId,
-        "likes",
-        user.uid
-      );
+
+    likeButton.disabled = true;
+
+    const likeRef = doc(
+      db,
+      "posts",
+      postId,
+      "likes",
+      user.uid
+    );
+
+    const postRef = doc(
+      db,
+      "posts",
+      postId
+    );
 
     try {
 
-      const existingLike =
-        await getDoc(likeRef);
+      const result = await runTransaction(
+        db,
+        async (transaction) => {
 
-      let change = 0;
+          const likeSnap =
+            await transaction.get(likeRef);
 
-      if (existingLike.exists()) {
+          const postSnap =
+            await transaction.get(postRef);
 
-        await deleteDoc(likeRef);
-
-        await updateDoc(
-          doc(db, "posts", postId),
-          {
-            likes: increment(-1)
+          if (!postSnap.exists()) {
+            throw new Error("Post does not exist.");
           }
-        );
 
-        change = -1;
+          const postData = postSnap.data();
 
-      } else {
-
-        await setDoc(
-          likeRef,
-          {
-            userId: user.uid,
-            createdAt: Date.now()
-          }
-        );
-
-        await updateDoc(
-          doc(db, "posts", postId),
-          {
-            likes: increment(1)
-          }
-        );
-
-        change = 1;
-
-        const postDocSnap =
-          await getDoc(
-            doc(db, "posts", postId)
+          const currentLikes = Math.max(
+            0,
+            Number(postData.likes || 0)
           );
 
-        if (postDocSnap.exists()) {
+          let newLikes;
+          let liked;
 
-          const postData =
-            postDocSnap.data();
+          if (likeSnap.exists()) {
 
-          if (postData.userId !== user.uid) {
+            transaction.delete(likeRef);
 
-            await addDoc(
-              collection(db, "notifications"),
-              {
-                userId: postData.userId,
-                senderId: user.uid,
-                type: "like",
-                postId: postId,
-                createdAt: serverTimestamp(),
-                read: false
-              }
+            newLikes = Math.max(
+              0,
+              currentLikes - 1
             );
+
+            liked = false;
+
+          } else {
+
+            transaction.set(likeRef, {
+              userId: user.uid,
+              createdAt: Date.now()
+            });
+
+            newLikes = currentLikes + 1;
+
+            liked = true;
 
           }
 
+          transaction.update(postRef, {
+            likes: newLikes
+          });
+
+          return {
+            liked,
+            newLikes,
+            postOwner: postData.userId
+          };
+
         }
+      );
 
-      }
-
-      // Update the like count locally
-      const postData =
-        allPosts.find(post => post.id === postId);
+      const postData = allPosts.find(
+        post => post.id === postId
+      );
 
       if (postData) {
+        postData.likes = result.newLikes;
+      }
 
-        const currentLikes =
-          Number(postData.likes || 0);
+      likeButton.textContent =
+        `❤️ ${result.newLikes}`;
 
-        const newLikes =
-          Math.max(0, currentLikes + change);
+      if (
+        result.liked &&
+        result.postOwner !== user.uid
+      ) {
 
-        postData.likes = newLikes;
-
-        likeButton.textContent =
-          `❤️ ${newLikes}`;
+        await addDoc(
+          collection(db, "notifications"),
+          {
+            userId: result.postOwner,
+            senderId: user.uid,
+            type: "like",
+            postId: postId,
+            createdAt: serverTimestamp(),
+            read: false
+          }
+        );
 
       }
 
     } catch (error) {
 
-      console.error(
-        "Like error:",
-        error
-      );
+      console.error("Like error:", error);
 
     } finally {
 
-      // Allow the user to click Like again
       likeButton.disabled = false;
 
     }
