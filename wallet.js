@@ -274,21 +274,19 @@ async function loadWallet() {
 
     }
 
- catch (error) {
+catch (error) {
 
-    console.error(
-        "WALLET LOADING FAILED",
-        {
-            code: error.code,
-            message: error.message,
-            error: error
-        }
-    );
+        console.error(
+            "Error loading wallet:",
+            error
+        );
 
-    showToast(
-        "Unable to load wallet: " +
-        (error.code || "unknown error")
-    );
+
+        showToast(
+            "Unable to load wallet"
+        );
+
+    }
 
 }
 /* =====================================================
