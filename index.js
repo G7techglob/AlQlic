@@ -10,73 +10,46 @@ import {
 // LOAD CREATE POST COMPONENT
 // =====================================================
 
+let createPostLoaded = false;
+
 async function loadCreatePost() {
 
-  try {
+    if (createPostLoaded) return;
 
-    const container =
-      document.getElementById("create-post-container");
+    try {
 
-    if (!container) {
+        const container = document.getElementById("create-post-container");
 
-      console.error(
-        "❌ Create Post container not found."
-      );
+        if (!container) {
+            console.error("Create Post container not found.");
+            return;
+        }
 
-      return;
+        const response = await fetch("./create-post.html");
+
+        if (!response.ok) {
+            throw new Error(`Failed to load create-post.html: ${response.status}`);
+        }
+
+        const html = await response.text();
+
+        container.innerHTML = html;
+        createPostLoaded = true;
+
+        console.log("Create Post HTML loaded.");
+
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = "./create-post.js";
+
+        document.body.appendChild(script);
+
+    } catch (error) {
+        console.error("Failed to load Create Post:", error);
     }
-
-
-    const response =
-      await fetch("./create-post.html");
-
-
-    if (!response.ok) {
-
-      throw new Error(
-        `Failed to load create-post.html: ${response.status}`
-      );
-
-    }
-
-
-    const html =
-      await response.text();
-
-
-    container.innerHTML = html;
-
-
-    console.log(
-      "✅ Create Post HTML loaded."
-    );
-
-
-    // =====================================================
-    // LOAD CREATE POST JAVASCRIPT
-    // =====================================================
-
-    const script =
-      document.createElement("script");
-
-    script.type = "module";
-
-    script.src = "./create-post.js";
-
-
-    document.body.appendChild(script);
-
-
-  } catch (error) {
-
-    console.error(
-      "❌ Failed to load Create Post:",
-      error
-    );
-
-  }
-
 }
+
+  
 
 
 // Start Create Post
