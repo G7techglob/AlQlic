@@ -42,6 +42,44 @@ const hostInfo = $("hostInfo");
 const chatMessages = $("chatMessages");
 const chatInput = $("chatInput");
 const sendChatBtn = $("sendChatBtn");
+// =====================================================
+// MOBILE CHAT — FOLLOW PHONE KEYBOARD
+// =====================================================
+
+const liveBottomPanel = document.querySelector(".live-bottom-panel");
+const mobileViewport = window.visualViewport;
+
+if (chatInput && liveBottomPanel && mobileViewport) {
+
+    function adjustChatForKeyboard() {
+
+        const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+        let keyboardHeight = 0;
+
+        if (isMobile && document.activeElement === chatInput) {
+            keyboardHeight = Math.max(
+                0,
+                window.innerHeight -
+                mobileViewport.height -
+                mobileViewport.offsetTop
+            );
+        }
+
+        liveBottomPanel.style.setProperty(
+            "--keyboard-height",
+            `${keyboardHeight}px`
+        );
+    }
+
+    chatInput.addEventListener("focus", adjustChatForKeyboard);
+    chatInput.addEventListener("blur", adjustChatForKeyboard);
+
+    mobileViewport.addEventListener("resize", adjustChatForKeyboard);
+    mobileViewport.addEventListener("scroll", adjustChatForKeyboard);
+
+    window.addEventListener("resize", adjustChatForKeyboard);
+}
 
 const likeBtn = $("likeBtn");
 const likeCountElement = $("likeCount");
