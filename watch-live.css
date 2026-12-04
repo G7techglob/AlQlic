@@ -483,11 +483,10 @@ body {
     cursor: pointer;
     
 }
-
-    /* COMPACT, TRANSPARENT CHAT - MOBILE ONLY */
+/* COMPACT, TRANSPARENT CHAT - MOBILE ONLY */
 
 .live-screen .live-bottom-panel {
-    bottom: 45px !important;
+    bottom: calc(45px + var(--keyboard-height, 0px)) !important;
     min-height: auto !important;
     padding: 7px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
     background: rgba(0, 0, 0, 0.30) !important;
