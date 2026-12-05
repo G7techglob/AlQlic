@@ -489,9 +489,10 @@ if (post.userId !== displayedProfileUid) return;
     <div class="post-actions">
 
       <button
-        class="like-btn"
-        data-id="${postDoc.id}"
-      >
+  type="button"
+  class="like-btn"
+  data-id="${postDoc.id}"
+>
         ❤️
         <span class="like-count">
           ${post.likes || 0}
