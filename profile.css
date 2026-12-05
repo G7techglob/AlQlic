@@ -102,7 +102,7 @@ a:hover {
 
 button:disabled {
   background-color: #ccc;
-  cursor: not-allowed;
+  cursor: pointer;
 }
 
 #myPosts {
