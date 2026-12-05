@@ -16,7 +16,8 @@ import {
   deleteDoc,
   setDoc,
   query,
-  where
+  where,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 
@@ -600,43 +601,160 @@ function handleSharePost(postId) {
     `share-post.html?id=${encodeURIComponent(postId)}`;
 
 }
+
 /**
  * Handle like post action
  */
 async function handleLikePost(postId) {
+
   const user = auth.currentUser;
+
   if (!user) {
     showNotification("Please login", true);
     return;
   }
 
-  const likeRef = doc(db, "posts", postId, "likes", user.uid);
+  const likeRef = doc(
+    db,
+    "posts",
+    postId,
+    "likes",
+    user.uid
+  );
+
+  const postRef = doc(
+    db,
+    "posts",
+    postId
+  );
+
+  const postElement = document.querySelector(
+    `.post-container[data-post-id="${postId}"]`
+  );
+
+  const likeButton =
+    postElement?.querySelector(".like-btn");
+
+  if (likeButton?.disabled) {
+    return;
+  }
+
+  if (likeButton) {
+    likeButton.disabled = true;
+  }
 
   try {
-    const existingLike = await getDoc(likeRef);
 
-    if (existingLike.exists()) {
-      // Unlike
-      await deleteDoc(likeRef);
-      await updateDoc(doc(db, "posts", postId), {
-        likes: increment(-1)
-      });
-    } else {
-      // Like
-      await setDoc(likeRef, {
-        userId: user.uid
-      });
-      await updateDoc(doc(db, "posts", postId), {
-        likes: increment(1)
-      });
+    const result = await runTransaction(
+      db,
+      async (transaction) => {
+
+        const likeSnap =
+          await transaction.get(likeRef);
+
+        const postSnap =
+          await transaction.get(postRef);
+
+        if (!postSnap.exists()) {
+          throw new Error("Post does not exist.");
+        }
+
+        const postData = postSnap.data();
+
+        const currentLikes = Math.max(
+          0,
+          Number(postData.likes || 0)
+        );
+
+        let newLikes;
+        let liked;
+
+        if (likeSnap.exists()) {
+
+          transaction.delete(likeRef);
+
+          newLikes = Math.max(
+            0,
+            currentLikes - 1
+          );
+
+          liked = false;
+
+        } else {
+
+          transaction.set(likeRef, {
+            userId: user.uid,
+            createdAt: Date.now()
+          });
+
+          newLikes = currentLikes + 1;
+
+          liked = true;
+
+        }
+
+        transaction.update(postRef, {
+          likes: newLikes
+        });
+
+        return {
+          liked,
+          newLikes,
+          postOwner: postData.userId
+        };
+
+      }
+    );
+
+    const countElement =
+      likeButton?.querySelector(".like-count");
+
+    if (countElement) {
+      countElement.textContent =
+        String(result.newLikes);
     }
 
-    await loadMyPosts(user);
+    if (
+      result.liked &&
+      result.postOwner !== user.uid
+    ) {
+
+      await addDoc(
+        collection(db, "notifications"),
+        {
+          userId: result.postOwner,
+          senderId: user.uid,
+          type: "like",
+          postId: postId,
+          createdAt: serverTimestamp(),
+          read: false
+        }
+      );
+
+    }
+
   } catch (error) {
-    console.error("Error toggling like:", error);
-    showNotification("Error toggling like: " + error.message, true);
+
+    console.error(
+      "Error toggling like:",
+      error
+    );
+
+    showNotification(
+      "Error toggling like: " + error.message,
+      true
+    );
+
+  } finally {
+
+    if (likeButton) {
+      likeButton.disabled = false;
+    }
+
   }
+
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const settingsBtn = document.getElementById("settingsBtn");
