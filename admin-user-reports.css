@@ -243,3 +243,109 @@ body {
         align-items: stretch;
     }
 }
+
+
+/* =====================================
+   ADMIN SEND WARNING MODAL
+===================================== */
+
+.warning-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.warning-modal[hidden] {
+    display: none;
+}
+
+.warning-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.warning-modal-content h2 {
+    margin: 0 0 15px;
+    color: #222;
+}
+
+#warningUserInfo {
+    font-size: 13px;
+    color: #666;
+    overflow-wrap: anywhere;
+    margin-bottom: 20px;
+}
+
+.warning-modal-content label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+#warningReason,
+#warningMessage {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#warningMessage {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.warning-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.warning-modal-actions button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#cancelWarningBtn {
+    background: #eee;
+    color: #333;
+}
+
+#sendWarningBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#sendWarningBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .warning-modal-content {
+        padding: 18px;
+    }
+
+    .warning-modal-actions {
+        flex-direction: column;
+    }
+
+    .warning-modal-actions button {
+        width: 100%;
+    }
+}
