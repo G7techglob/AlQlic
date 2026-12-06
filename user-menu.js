@@ -7,10 +7,6 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -59,15 +55,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            // Wait for Firebase authentication
-            const currentUser = await new Promise((resolve) => {
-
-                const unsubscribe = onAuthStateChanged(auth, (user) => {
-                    unsubscribe();
-                    resolve(user);
-                });
-
-            });
+        // Wait for Firebase authentication
+await auth.authStateReady();
+const currentUser = auth.currentUser;
 
             if (!currentUser) {
                 alert("Please log in before reporting a user.");
