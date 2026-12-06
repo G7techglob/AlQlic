@@ -42,10 +42,19 @@ const actionTakenReports = document.getElementById("actionTakenReports");
 
 const backBtn = document.getElementById("backBtn");
 
+// WARNING FORM ELEMENTS
+const warningModal = document.getElementById("warningModal");
+const warningUserInfo = document.getElementById("warningUserInfo");
+const warningReason = document.getElementById("warningReason");
+const warningMessage = document.getElementById("warningMessage");
+const cancelWarningBtn = document.getElementById("cancelWarningBtn");
+const sendWarningBtn = document.getElementById("sendWarningBtn");
+
+let selectedReport = null;
+
 let allReports = [];
 
 let reportsUnsubscribe = null;
-
 
 // ==========================================
 // BACK BUTTON
@@ -57,6 +66,87 @@ if (backBtn) {
     });
 }
 
+
+// ==========================================
+// CLOSE WARNING FORM
+// ==========================================
+
+if (cancelWarningBtn) {
+    cancelWarningBtn.addEventListener("click", () => {
+        warningModal.hidden = true;
+        selectedReport = null;
+        warningMessage.value = "";
+    });
+}
+
+
+// ==========================================
+// SAVE AND SEND ACCOUNT WARNING
+// ==========================================
+
+if (sendWarningBtn) {
+
+    sendWarningBtn.addEventListener("click", async () => {
+
+        if (!selectedReport || !selectedReport.reportedUserId) {
+            alert("No reported account selected.");
+            return;
+        }
+
+        const message = warningMessage.value.trim();
+        const reason = warningReason.value;
+
+        if (!message) {
+            alert("Please write a warning message.");
+            warningMessage.focus();
+            return;
+        }
+
+        sendWarningBtn.disabled = true;
+        sendWarningBtn.textContent = "Sending...";
+
+        try {
+
+            await addDoc(collection(db, "userWarnings"), {
+
+                userId: selectedReport.reportedUserId,
+
+                reportId: selectedReport.id,
+
+                reason: reason,
+
+                message: message,
+
+                issuedBy: auth.currentUser.uid,
+
+                createdAt: serverTimestamp(),
+
+                read: false
+
+            });
+
+            alert("Warning saved successfully.");
+
+            warningModal.hidden = true;
+            warningMessage.value = "";
+            selectedReport = null;
+
+        } catch (error) {
+
+            console.error("Error sending warning:", error);
+
+            alert("Unable to send warning. Please check Firestore permissions.");
+
+        } finally {
+
+            sendWarningBtn.disabled = false;
+            sendWarningBtn.textContent = "Send Warning";
+
+        }
+
+    });
+
+}
 
 // ==========================================
 // ADMIN AUTHENTICATION
@@ -343,7 +433,40 @@ function displayReports() {
         });
 
 
-        actions.appendChild(statusSelect);
+       // ==========================================
+// SEND WARNING BUTTON
+// ==========================================
+
+const warningBtn = document.createElement("button");
+
+warningBtn.type = "button";
+warningBtn.className = "send-warning-btn";
+warningBtn.textContent = "Send Warning";
+
+warningBtn.addEventListener("click", () => {
+
+    if (!report.reportedUserId) {
+        alert("The reported user's UID is unavailable.");
+        return;
+    }
+
+    selectedReport = report;
+
+    warningUserInfo.textContent =
+        "Reported Account UID: " + report.reportedUserId;
+
+    warningReason.value = report.reason || "Other";
+
+    warningMessage.value = "";
+
+    warningModal.hidden = false;
+
+});
+
+actions.append(
+    statusSelect,
+    warningBtn
+);
 
         card.append(
             heading,
