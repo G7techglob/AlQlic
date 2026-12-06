@@ -497,3 +497,9 @@ body {
     height: 1px;
     background: #dbdbdb;
 }
+
+#userPosts {
+  border-top: 1px solid #dbdbdb;
+  margin-top: 5px;
+  padding-top: 5px;
+}
