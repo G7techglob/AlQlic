@@ -594,7 +594,18 @@ document.addEventListener(
         );
       }
 
-      location.reload();
+     const postContainer = likeBtn.closest(".post-container");
+const likeCount = postContainer?.querySelector(".like-count");
+
+if (likeCount) {
+    const currentCount = Number(likeCount.textContent) || 0;
+
+    if (existingLike.exists()) {
+        likeCount.textContent = Math.max(0, currentCount - 1);
+    } else {
+        likeCount.textContent = currentCount + 1;
+    }
+}
 
     } catch (error) {
 
