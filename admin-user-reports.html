@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlQlic Admin - User Reports</title>
+
+    <link rel="stylesheet" href="admin-user-reports.css">
+</head>
+
+<body>
+
+    <header class="reports-header">
+        <div>
+            <h1>AlQlic User Reports</h1>
+            <p>Review and manage reports submitted by users.</p>
+        </div>
+
+        <button id="backBtn" type="button" class="back-btn">
+            ← Back
+        </button>
+    </header>
+
+    <main class="reports-container">
+
+        <!-- REPORT SUMMARY -->
+
+        <section class="reports-summary">
+
+            <div class="summary-card">
+                <span id="totalReports">0</span>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="openReports">0</span>
+                <p>Open</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="reviewedReports">0</span>
+                <p>Reviewed</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="dismissedReports">0</span>
+                <p>Dismissed</p>
+            </div>
+
+            <div class="summary-card">
+                <span id="actionTakenReports">0</span>
+                <p>Action Taken</p>
+            </div>
+
+        </section>
+
+        <!-- USER REPORTS -->
+
+        <section class="reports-section">
+
+            <div class="section-header">
+                <h2>Submitted Reports</h2>
+
+                <select
+                    id="statusFilter"
+                    aria-label="Filter user reports"
+                >
+                    <option value="all">All Reports</option>
+                    <option value="open">Open</option>
+                    <option value="reviewed">Reviewed</option>
+                    <option value="dismissed">Dismissed</option>
+                    <option value="action-taken">Action Taken</option>
+                </select>
+            </div>
+
+            <div id="reportsList" class="reports-list">
+                <p class="loading-message">
+                    Loading user reports...
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="admin-user-reports.js"></script>
+
+</body>
+</html>
