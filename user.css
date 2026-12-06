@@ -418,7 +418,7 @@ body {
     justify-content: space-between;
    margin: 5px 0 0;
     padding: 0;
-    border-bottom: 1px solid #ddd;
+    border-bottom: none;
 }
 
 .user-page .profile-tabs button {
