@@ -236,3 +236,17 @@ body.dark-mode textarea::placeholder {
     color: var(--secondary-text);
 
 }
+
+/* ==============================
+   DARK MODE NOTIFICATION BUTTON
+============================== */
+
+body.dark-mode .notification-btn {
+    background: var(--surface-color) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .notification-btn i {
+    color: var(--text-color) !important;
+}
