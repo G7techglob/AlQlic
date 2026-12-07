@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share User Profile - AlQlic</title>
+    <link rel="stylesheet" href="share-users-profile.css">
+</head>
+<body>
+
+    <main class="share-container">
+
+        <button id="backBtn" class="back-btn">← Back</button>
+
+        <div class="share-card">
+
+            <div class="share-icon">🔗</div>
+
+            <h1>Share Profile</h1>
+
+            <div id="userInfo">
+                <p>Loading profile...</p>
+            </div>
+
+            <p class="share-description">
+                Share this AlQlic profile with friends and invite them to connect.
+            </p>
+
+            <div class="link-container">
+                <input
+                    type="text"
+                    id="profileLink"
+                    readonly
+                    placeholder="Loading profile link..."
+                >
+
+                <button id="copyLinkBtn" disabled>Copy</button>
+            </div>
+
+            <button id="shareBtn" disabled>
+                Share Profile
+            </button>
+
+            <p id="statusMessage"></p>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="share-users-profile.js"></script>
+
+</body>
+</html>
