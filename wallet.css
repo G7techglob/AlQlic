@@ -651,3 +651,152 @@ body {
     }
 
 }
+
+
+/* =========================================
+   ALQLIC WALLET - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* HEADER */
+body.dark-mode .header {
+    background: linear-gradient(135deg, #164f91, #103b70) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .back-btn,
+body.dark-mode .history-btn {
+    color: #ffffff !important;
+}
+
+/* MAIN CONTAINER */
+body.dark-mode .container {
+    background: #121212 !important;
+}
+
+/* BALANCE CARD */
+body.dark-mode .balance-card {
+    background: linear-gradient(135deg, #164f91, #103b70) !important;
+    color: #ffffff !important;
+}
+
+/* ACTION CARDS */
+body.dark-mode .action-card {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+body.dark-mode .action-card strong {
+    color: #ffffff !important;
+}
+
+body.dark-mode .action-card small {
+    color: #aaaaaa !important;
+}
+
+/* SECTIONS */
+body.dark-mode .section-header h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .section-header button {
+    color: #64a5ff !important;
+}
+
+/* QUICK PAYMENT */
+body.dark-mode .payment-grid button {
+    background: #1e1e1e !important;
+    border-color: #383838 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .payment-grid i {
+    color: #64a5ff !important;
+}
+
+/* TRANSACTIONS */
+body.dark-mode .transaction {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .transaction-info strong {
+    color: #ffffff !important;
+}
+
+body.dark-mode .transaction-info small {
+    color: #aaaaaa !important;
+}
+
+/* EMPTY TRANSACTIONS */
+body.dark-mode .empty-state {
+    background: #1e1e1e !important;
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .empty-state h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .empty-state i {
+    color: #777777 !important;
+}
+
+/* SECURITY CARD */
+body.dark-mode .security-card {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .security-card h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .security-card p {
+    color: #aaaaaa !important;
+}
+
+/* PAYMENT MODAL */
+body.dark-mode .modal-content {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .modal-title,
+body.dark-mode .modal-content h2,
+body.dark-mode .modal-content h3,
+body.dark-mode .modal-content label {
+    color: #ffffff !important;
+}
+
+body.dark-mode .modal-close {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select {
+    background: #292929 !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .form-group input::placeholder {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .form-group select option {
+    background: #292929;
+    color: #ffffff;
+}
+
+/* TOAST */
+body.dark-mode .toast {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
