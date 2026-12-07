@@ -725,3 +725,74 @@ button#postBtn:hover{
 .post-options-btn:hover{
     opacity:0.7;
 }
+
+
+/* ==================================
+   ALQLIC DASHBOARD DARK MODE FIXES
+================================== */
+
+/* App name */
+body.dark-mode .app-name {
+    color: #ffffff !important;
+}
+
+/* Notification and menu icons */
+body.dark-mode .notification-btn,
+body.dark-mode #menuBtn {
+    color: #ffffff !important;
+}
+
+/* Post content */
+body.dark-mode .post,
+body.dark-mode .post-header,
+body.dark-mode .post-actions,
+body.dark-mode .comment-section {
+    color: #ffffff !important;
+}
+
+/* Like, comment and share buttons */
+body.dark-mode .post-actions button,
+body.dark-mode .like-btn,
+body.dark-mode .comment-btn,
+body.dark-mode .share-btn {
+    color: #ffffff !important;
+}
+
+/* Like count and comment count */
+body.dark-mode .post-actions span,
+body.dark-mode .post-actions i {
+    color: #ffffff !important;
+}
+
+/* Post options (three dots) */
+body.dark-mode .post-options-btn {
+    color: #ffffff !important;
+}
+
+/* Comment usernames and text */
+body.dark-mode .comment-username,
+body.dark-mode .comment-text {
+    color: #ffffff !important;
+}
+
+/* Comment action buttons */
+body.dark-mode .comment-actions button {
+    color: #cccccc !important;
+}
+
+/* Post description and username */
+body.dark-mode .post p,
+body.dark-mode .post-user,
+body.dark-mode .post-time {
+    color: #ffffff !important;
+}
+
+/* Create post area */
+body.dark-mode #createPostForm {
+    color: #ffffff !important;
+}
+
+body.dark-mode #createPostForm label,
+body.dark-mode #createPostForm span {
+    color: #ffffff !important;
+}
