@@ -305,3 +305,46 @@ body.dark-mode .logout-btn{
         flex-basis: 130px;
     }
 }
+
+
+/* ================================
+   SETTINGS HEADER - DARK MODE FIX
+================================ */
+
+body.dark-mode .settings-header {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .settings-header h2 {
+    color: #ffffff;
+}
+
+/* Back and Search buttons */
+body.dark-mode .settings-header .icon-btn {
+    background: transparent;
+    color: #ffffff;
+    border: none;
+}
+
+/* Button icons */
+body.dark-mode .settings-header .icon-btn i {
+    color: #ffffff !important;
+}
+
+/* Button hover */
+body.dark-mode .settings-header .icon-btn:hover {
+    background: #333333;
+}
+
+/* Search input */
+body.dark-mode .settings-search-box input {
+    background: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+}
+
+body.dark-mode .settings-search-box input::placeholder {
+    color: #aaaaaa;
+}
+
