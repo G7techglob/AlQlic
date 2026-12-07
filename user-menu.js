@@ -75,7 +75,7 @@ if (shareBtn) {
         }
 
         window.location.href =
-            `share-profile.html?uid=${encodeURIComponent(userId)}`;
+            `share-users-profile.html?uid=${encodeURIComponent(userId)}`;
 
     });
 
