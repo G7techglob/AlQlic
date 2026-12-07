@@ -1,40 +1,51 @@
- <!DOCTYPE html>
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search </title>
-  <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  
-  <link rel="stylesheet" href="search.css">
- <link rel="stylesheet" href="navbar.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search - AlQlic</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- GLOBAL THEME -->
+    <link rel="stylesheet" href="theme/theme.css">
+
+    <!-- PAGE STYLES -->
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="navbar.css">
+
 </head>
 
 <body>
 
-<h2>Search </h2>
+    <h2>Search</h2>
 
-<div class="search-box">
+    <div class="search-box">
 
-    <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-magnifying-glass"></i>
 
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search users or posts..."
-    >
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search users or posts..."
+        >
 
-</div>
+    </div>
 
-<div id="searchResults"></div>
+    <div id="searchResults"></div>
 
-  <div id="navbar-container"></div>
+    <div id="navbar-container"></div>
 
-<script type="module" src="search.js"></script>
+    <script type="module" src="navbar.js"></script>
 
-  <script src="navbar.js"></script>
-  
+    <script type="module" src="search.js"></script>
+
+    <!-- GLOBAL THEME SCRIPT -->
+    <script src="theme.js"></script>
+
 </body>
-
 </html>
