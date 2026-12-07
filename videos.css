@@ -218,3 +218,34 @@ body.dark-mode .video-search-box input::placeholder {
 body.dark-mode .live-btn {
     color: #ffffff !important;
 }
+
+
+/* =====================================
+   VIDEO FEED - DARK MODE
+===================================== */
+
+body.dark-mode #videoFeed {
+    background: #121212 !important;
+    color: #ffffff !important;
+    min-height: 100vh;
+}
+
+body.dark-mode .video-post {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+body.dark-mode .video-post video {
+    background: #000000 !important;
+}
+
+body.dark-mode .video-post p {
+    color: #ffffff !important;
+}
+
+/* VIDEO FEED EMPTY BACKGROUND */
+body.dark-mode #videoFeed:empty {
+    background: #121212 !important;
+}
