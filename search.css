@@ -372,3 +372,101 @@ h2 {
     margin-top: 0;
     margin-bottom: 20px;
 }
+
+
+/* =================================
+   ALQLIC SEARCH PAGE - DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* Page heading */
+body.dark-mode h2 {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* Search box */
+body.dark-mode .search-box {
+    background: #1e1e1e;
+    border: 1px solid #444;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.3);
+}
+
+/* Search icon */
+body.dark-mode .search-box i {
+    color: #ffffff;
+}
+
+/* Search input */
+body.dark-mode #searchInput {
+    color: #ffffff;
+    background: transparent;
+}
+
+body.dark-mode #searchInput::placeholder {
+    color: #aaaaaa;
+}
+
+/* Section headings */
+body.dark-mode .search-section-title {
+    color: #ffffff;
+}
+
+/* User result cards */
+body.dark-mode .search-user-result {
+    background: #1e1e1e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .search-user-info strong {
+    color: #ffffff;
+}
+
+body.dark-mode .search-user-info small {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-user-photo {
+    border-color: #444;
+    background: #333;
+}
+
+/* Post result cards */
+body.dark-mode .search-post-result {
+    background: #1e1e1e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .search-post-icon {
+    background: #333;
+    color: #ffffff;
+}
+
+body.dark-mode .search-post-info p {
+    color: #ffffff;
+}
+
+body.dark-mode .search-post-info small {
+    color: #aaaaaa;
+}
+
+/* Search messages */
+body.dark-mode .search-message {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-message i {
+    color: #cccccc;
+}
+
+/* Result hover and active states */
+body.dark-mode .search-user-result:active,
+body.dark-mode .search-post-result:active {
+    background: #333333;
+}
