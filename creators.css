@@ -145,3 +145,84 @@ body {
     }
 
 }
+
+
+/* =================================
+   ALQLIC CREATORS - DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* HEADER */
+body.dark-mode .creator-header {
+    background: #164f91 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-header h2,
+body.dark-mode .creator-header a {
+    color: #ffffff !important;
+}
+
+/* INTRODUCTION */
+body.dark-mode .creator-intro {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-intro h1 {
+    color: #64a5ff !important;
+}
+
+body.dark-mode .creator-intro p {
+    color: #cccccc !important;
+}
+
+/* BENEFITS */
+body.dark-mode .creator-benefits {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-benefits h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .benefit {
+    background: #292929 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .benefit h3 {
+    color: #64a5ff !important;
+}
+
+body.dark-mode .benefit p {
+    color: #cccccc !important;
+}
+
+/* APPLICATION */
+body.dark-mode .creator-application {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-application h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-application p {
+    color: #cccccc !important;
+}
+
+body.dark-mode .creator-application button {
+    background: #1877f2 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .creator-application button:hover {
+    background: #0d5bd7 !important;
+}
