@@ -1,24 +1,53 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Followers</title>
-  <link rel="stylesheet" href="followers.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Followers - AlQlic</title>
+
+    <link rel="stylesheet" href="followers.css">
 </head>
 
 <body>
 
-<h3>
-  Followers:
-  <span id="followersTotal">0</span>
-</h3>
+    <main class="followers-page">
 
-<div id="followersList"></div>
+        <header class="followers-header">
 
-<script type="module" src="followers.js"></script>
+            <button id="backBtn" class="header-btn" aria-label="Go back">
+                ←
+            </button>
+
+            <div class="header-title">
+                <h2>Followers</h2>
+                <span>
+                    <span id="followersTotal">0</span> followers
+                </span>
+            </div>
+
+            <button id="searchToggleBtn" class="header-btn" aria-label="Search followers">
+                🔍
+            </button>
+
+        </header>
+
+        <div id="searchContainer" class="search-container">
+            <input
+                type="search"
+                id="followersSearch"
+                placeholder="Search followers..."
+                autocomplete="off"
+            >
+        </div>
+
+        <section id="followersList" class="followers-list"></section>
+
+    </main>
+
+    <script type="module" src="followers.js"></script>
 
 </body>
-
 </html>
