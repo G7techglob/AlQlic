@@ -724,3 +724,208 @@ hr {
     overflow-wrap: anywhere;
     line-height: 1.5;
 }
+
+
+/* =====================================
+   ALQLIC PROFILE PAGE - DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* Main profile */
+body.dark-mode .profile-box {
+    background: transparent;
+    color: #ffffff;
+}
+
+/* Profile header */
+body.dark-mode .profile-header {
+    color: #ffffff;
+}
+
+body.dark-mode .connect-icon i {
+    color: #ffffff !important;
+}
+
+body.dark-mode .connect-icon:hover i {
+    color: #ff4d6d !important;
+}
+
+/* Edit profile */
+body.dark-mode .edit-profile-btn {
+    color: #ffffff !important;
+}
+
+body.dark-mode .edit-profile-btn:hover {
+    color: #ff4d6d !important;
+}
+
+/* Profile photo */
+body.dark-mode #profilePhoto {
+    border-color: #444444;
+}
+
+/* Profile details */
+body.dark-mode .profile-details h2,
+body.dark-mode .profile-details p {
+    color: #ffffff;
+}
+
+/* Followers and following */
+body.dark-mode #followersLink,
+body.dark-mode #followingLink,
+body.dark-mode .follow-side a {
+    color: #64b5f6 !important;
+}
+
+/* Profile statistics */
+body.dark-mode #profileStats {
+    color: #ffffff;
+}
+
+body.dark-mode #profileStats p,
+body.dark-mode #profileStats span {
+    color: #ffffff;
+}
+
+/* Profile tabs */
+body.dark-mode .profile-tabs {
+    border-bottom-color: #444444;
+}
+
+body.dark-mode .profile-tabs button {
+    color: #ffffff;
+}
+
+body.dark-mode .profile-tabs button:hover,
+body.dark-mode .profile-tabs button.active {
+    color: #ff4d6d;
+}
+
+/* My posts */
+body.dark-mode .my-posts,
+body.dark-mode #myPosts {
+    color: #ffffff;
+}
+
+body.dark-mode .my-posts h3 {
+    color: #ffffff;
+}
+
+body.dark-mode #myPosts {
+    border-top-color: #444444;
+}
+
+/* Post containers */
+body.dark-mode .post-container {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-bottom-color: #444444;
+}
+
+/* Post text */
+body.dark-mode .post-user,
+body.dark-mode .post-content,
+body.dark-mode .post-content p {
+    color: #ffffff;
+}
+
+body.dark-mode .post-time {
+    color: #aaaaaa;
+}
+
+/* Post action buttons */
+body.dark-mode .post-actions button {
+    color: #dddddd !important;
+}
+
+body.dark-mode .post-actions button:hover {
+    color: #64b5f6 !important;
+}
+
+/* Post options */
+body.dark-mode .post-options-btn {
+    color: #ffffff !important;
+}
+
+body.dark-mode .post-options-btn:hover {
+    color: #ff4d6d !important;
+}
+
+/* Comments */
+body.dark-mode .comment-section {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .comment,
+body.dark-mode .comment-content,
+body.dark-mode .comment-content strong {
+    color: #ffffff;
+}
+
+body.dark-mode .comment-actions button {
+    color: #cccccc;
+}
+
+/* Comment and reply inputs */
+body.dark-mode .comment-input,
+body.dark-mode .reply-input {
+    background: #2b2b2b;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+body.dark-mode .comment-input::placeholder,
+body.dark-mode .reply-input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .send-comment-btn {
+    color: #64b5f6;
+}
+
+/* Replies */
+body.dark-mode .replies-list {
+    border-left-color: #555555;
+}
+
+/* Profile menu */
+body.dark-mode .profile-menu {
+    background: #252525;
+    color: #ffffff;
+}
+
+body.dark-mode .profile-menu button {
+    background: #252525;
+    color: #ffffff;
+}
+
+body.dark-mode .profile-menu button:hover {
+    background: #383838;
+}
+
+/* User cards */
+body.dark-mode .user-card {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+/* General separators */
+body.dark-mode hr {
+    border-top-color: #444444;
+}
+
+/* Loading messages */
+body.dark-mode .loading {
+    color: #bbbbbb;
+}
+
+/* Disabled buttons */
+body.dark-mode button:disabled {
+    background: #444444;
+    color: #aaaaaa;
+}
