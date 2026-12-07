@@ -157,3 +157,82 @@ hr {
     0 2px 8px var(--shadow-color);
 
 }
+
+/* ==================================
+   ALQLIC DASHBOARD DARK MODE
+================================== */
+
+body.dark-mode {
+
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+
+}
+
+/* Dashboard header */
+
+body.dark-mode .top-bar,
+body.dark-mode .header-container {
+
+    background: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+
+}
+
+/* Dashboard navigation */
+
+body.dark-mode #bottomNavbar {
+
+    background: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+
+}
+
+body.dark-mode #bottomNavbar .nav-icon {
+
+    color: var(--text-color);
+
+}
+
+/* Dashboard content */
+
+body.dark-mode main,
+body.dark-mode .main-content,
+body.dark-mode .feed-container {
+
+    background: var(--bg-color);
+    color: var(--text-color);
+
+}
+
+/* Post cards */
+
+body.dark-mode .post,
+body.dark-mode .post-card,
+body.dark-mode .create-post-container {
+
+    background: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+
+}
+
+/* Search and post inputs */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+
+    background: var(--input-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+
+    color: var(--secondary-text);
+
+}
