@@ -273,3 +273,110 @@ body{
     margin-left:10px;
 
     }
+
+
+
+/* =====================================
+   ALQLIC CHATS PAGE - DARK MODE
+===================================== */
+
+/* Page background */
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* Chat header */
+body.dark-mode .chat-header {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .chat-header h1 {
+    color: #ffffff;
+}
+
+/* Back button */
+body.dark-mode .back-btn {
+    color: #64b5f6 !important;
+}
+
+/* Header icons */
+body.dark-mode .header-icon,
+body.dark-mode #chatSettingsBtn {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+/* Search input */
+body.dark-mode #chatSearchInput {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #chatSearchInput::placeholder {
+    color: #aaaaaa;
+}
+
+/* Main content */
+body.dark-mode .chat-page {
+    background: #121212;
+}
+
+/* Chat list items */
+body.dark-mode .chat-item {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+/* Chat names */
+body.dark-mode .chat-name {
+    color: #ffffff !important;
+}
+
+/* Last message */
+body.dark-mode .chat-message {
+    color: #bbbbbb !important;
+}
+
+/* Chat time */
+body.dark-mode .chat-time {
+    color: #999999 !important;
+}
+
+/* Unread badge */
+body.dark-mode .badge {
+    background: #1877f2;
+    color: #ffffff;
+}
+
+/* Empty state */
+body.dark-mode .empty-state {
+    color: #aaaaaa;
+}
+
+/* Groups */
+body.dark-mode .groups-section h3 {
+    color: #ffffff;
+}
+
+/* Chat menu */
+body.dark-mode .chat-menu {
+    background: #252525 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .chat-menu button {
+    background: #252525 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .chat-menu button:hover {
+    background: #383838 !important;
+}
+
+/* Search and menu icons */
+body.dark-mode .chat-menu button i {
+    color: #ffffff;
+}
