@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block User - AlQlic</title>
+    <link rel="stylesheet" href="block-user.css">
+</head>
+<body>
+
+    <main class="block-container">
+
+        <button id="backBtn" class="back-btn">← Back</button>
+
+        <div class="block-card">
+
+            <div class="block-icon">🚫</div>
+
+            <h1>Block User</h1>
+
+            <div id="userInfo">
+                <p>Loading profile...</p>
+            </div>
+
+            <p class="warning-text">
+                Blocking this user will prevent them from interacting
+                with you on AlQlic.
+            </p>
+
+            <button id="confirmBlockBtn" disabled>
+                Block User
+            </button>
+
+            <button id="cancelBtn" class="cancel-btn">
+                Cancel
+            </button>
+
+            <p id="statusMessage"></p>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="block-user.js"></script>
+
+</body>
+</html>
