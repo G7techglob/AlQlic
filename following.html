@@ -1,19 +1,55 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <title>Following</title>
-  <link rel="stylesheet" href="following.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Following - AlQlic</title>
+
+    <link rel="stylesheet" href="following.css">
 </head>
+
 <body>
 
-<h3>
-  Following:
-  <span id="followingTotal">0</span>
-</h3>
+    <main class="following-page">
 
-<div id="followingList"></div>
+        <header class="following-header">
 
-<script type="module" src="following.js"></script>
+            <button id="backBtn" class="header-btn" aria-label="Go back">
+                ←
+            </button>
+
+            <div class="header-title">
+                <h2>Following</h2>
+                <span>
+                    <span id="followingTotal">0</span> following
+                </span>
+            </div>
+
+            <button id="searchToggleBtn" class="header-btn" aria-label="Search following">
+                🔍
+            </button>
+
+        </header>
+
+        <div id="searchContainer" class="search-container">
+
+            <input
+                type="search"
+                id="followingSearch"
+                placeholder="Search following..."
+                autocomplete="off"
+            >
+
+        </div>
+
+        <section id="followingList" class="following-list"></section>
+
+    </main>
+
+    <script type="module" src="following.js"></script>
 
 </body>
 </html>
