@@ -682,27 +682,31 @@ ${mediaHTML}
   <button
     class="like-btn"
     data-id="${post.id}"
+    type="button"
   >
-    ❤️ ${post.likes || 0}
+    <span class="post-action-icon">❤️</span>
+    <span class="post-action-count">${post.likes || 0}</span>
   </button>
 
   <button
     class="comment-btn"
     data-id="${post.id}"
+    type="button"
   >
-    💬 ${post.comments || 0}
+    <span class="post-action-icon">💬</span>
+    <span class="post-action-count">${post.comments || 0}</span>
   </button>
 
   <button
     class="share-btn"
     data-id="${post.id}"
+    type="button"
   >
     🔄
   </button>
 
 </div>
 `;
-
 
   // Check whether this post still belongs
   // to the current feed session.
