@@ -1,105 +1,209 @@
+
 /* =========================
    FOLLOWING PAGE
 ========================= */
 
-body{
-    margin:0;
-    padding:20px;
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f5f5f5;
-    color:#222;
+* {
+    box-sizing: border-box;
 }
 
-
-/* TITLE */
-
-h3{
-    background:white;
-    padding:15px;
-    margin:0 0 15px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f7f9;
+    color: #222;
 }
 
+.following-page {
+    width: 100%;
+    max-width: 750px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #fff;
+}
+
+/* HEADER */
+
+.following-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.header-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f5;
+    color: #333;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.header-btn:hover {
+    background: #ffe5eb;
+    color: #ff4d6d;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.header-title span {
+    display: block;
+    margin-top: 4px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* SEARCH */
+
+.search-container {
+    display: none;
+    padding: 12px 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-container.show {
+    display: block;
+}
+
+#followingSearch {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+    background: #f8f8f8;
+}
+
+#followingSearch:focus {
+    border-color: #ff4d6d;
+    background: #fff;
+}
 
 /* FOLLOWING LIST */
 
-#followingList{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+#followingList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px;
 }
 
+/* FOLLOWING USER CARD */
 
-/* USER CARD */
-
-.following-card{
-    background:white;
-    display:flex;
-    align-items:center;
-    padding:12px;
-    border-radius:12px;
-    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+.following-card {
+    display: flex;
+    align-items: center;
+    padding: 13px 5px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fff;
+    cursor: pointer;
 }
 
+.following-card:hover {
+    background: #fafafa;
+}
 
 /* PROFILE IMAGE */
 
-.following-card img{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    object-fit:cover;
-    margin-right:12px;
+.following-card img {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 13px;
 }
-
 
 /* USER DETAILS */
 
-.following-info{
-    flex:1;
+.following-info {
+    flex: 1;
+    min-width: 0;
 }
 
-
-.following-info h3{
-    background:none;
-    box-shadow:none;
-    padding:0;
-    margin:0 0 5px;
-    text-align:left;
-    font-size:16px;
+.following-info h3 {
+    margin: 0 0 5px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-
-.following-info p{
-    margin:0;
-    color:#777;
-    font-size:13px;
+.following-info p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
 }
-
 
 /* UNFOLLOW BUTTON */
 
-.following-btn{
-    border:none;
-    background:#ddd;
-    color:#333;
-    padding:8px 15px;
-    border-radius:20px;
-    cursor:pointer;
+.following-btn {
+    border: none;
+    background: #f3f3f5;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
 }
 
-
-.following-btn:hover{
-    background:#ccc;
+.following-btn:hover {
+    background: #ffe5eb;
+    color: #ff4d6d;
 }
-
 
 /* EMPTY STATE */
 
-.empty-following{
-    text-align:center;
-    color:#777;
-    margin-top:40px;
+.empty-following {
+    text-align: center;
+    color: #888;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .following-page {
+        min-height: 100dvh;
+    }
+
+    .following-header {
+        padding: 12px;
+    }
+
+    #followingList {
+        padding: 5px 12px;
+    }
+
+    .following-card {
+        padding: 12px 3px;
+    }
+
+    .following-card img {
+        width: 48px;
+        height: 48px;
+    }
 }
