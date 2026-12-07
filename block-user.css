@@ -1,0 +1,110 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.block-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.back-btn {
+    border: none;
+    background: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #333;
+    padding: 10px;
+}
+
+.block-card {
+    width: 100%;
+    max-width: 430px;
+    margin: 70px auto;
+    padding: 30px 22px;
+    background: #fff;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.block-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.block-card h1 {
+    font-size: 25px;
+    margin: 10px 0 20px;
+}
+
+#userInfo {
+    margin: 20px 0;
+}
+
+#userInfo img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#userInfo h3 {
+    margin: 12px 0 5px;
+    font-size: 19px;
+}
+
+.warning-text {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 25px 0;
+}
+
+#confirmBlockBtn,
+.cancel-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#confirmBlockBtn {
+    background: #e53935;
+    color: white;
+}
+
+#confirmBlockBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.cancel-btn {
+    margin-top: 12px;
+    background: #eee;
+    color: #333;
+}
+
+#statusMessage {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .block-card {
+        margin: 45px auto;
+        padding: 25px 18px;
+    }
+}
