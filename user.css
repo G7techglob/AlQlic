@@ -504,3 +504,26 @@ body {
   margin-top: 5px;
   padding-top: 5px;
 }
+
+/* =========================
+   USER PROFILE BACK BUTTON
+========================= */
+
+.profile-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-back-btn:hover {
+    background: #e63e5d;
+}
