@@ -113,64 +113,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 
-    // BLOCK USER
-    if (blockBtn) {
+   // BLOCK USER
+if (blockBtn) {
 
-        blockBtn.addEventListener("click", async () => {
+    blockBtn.addEventListener("click", () => {
 
-            const currentUser = auth.currentUser;
-            const blockedUserId = getViewedUserId();
+        const blockedUserId = getViewedUserId();
 
-            if (!currentUser) {
-                alert("Please log in to block a user.");
-                return;
-            }
+        if (!auth.currentUser) {
+            alert("Please log in to block a user.");
+            return;
+        }
 
-            if (!blockedUserId) {
-                alert("Unable to identify this user.");
-                return;
-            }
+        if (!blockedUserId) {
+            alert("Unable to identify this user.");
+            return;
+        }
 
-            if (currentUser.uid === blockedUserId) {
-                alert("You cannot block yourself.");
-                return;
-            }
+        if (auth.currentUser.uid === blockedUserId) {
+            alert("You cannot block yourself.");
+            return;
+        }
 
-            const confirmed = confirm(
-                "Are you sure you want to block this user?"
-            );
+        window.location.href =
+            `block-user.html?uid=${encodeURIComponent(blockedUserId)}`;
 
-            if (!confirmed) return;
-
-            try {
-
-                const blockId =
-                    `${currentUser.uid}_${blockedUserId}`;
-
-                await setDoc(
-                    doc(db, "blockedUsers", blockId),
-                    {
-                        blockedBy: currentUser.uid,
-                        blockedUserId: blockedUserId,
-                        createdAt: serverTimestamp()
-                    }
-                );
-
-                alert("User blocked successfully!");
-
-                profileMenu.classList.remove("show");
-
-            } catch (error) {
-
-                console.error("Block user error:", error);
-
-                alert("Unable to block this user. Please try again.");
-
-            }
-
-        });
-    }
-
+    });
+}
 
     // REPORT USER
     if (reportBtn) {
