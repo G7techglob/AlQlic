@@ -5,6 +5,7 @@ import {
     doc,
     getDoc,
     setDoc,
+    deleteDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -26,6 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentUser = null;
     let profileLoaded = false;
+    let isBlocked = false;
+    let blockRef = null;
 
     const defaultPhoto = "images/default-avatar.png";
 
@@ -50,7 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!user) {
             userInfo.textContent = "Please log in to continue.";
-            statusMessage.textContent = "You must be logged in to block a user.";
+            statusMessage.textContent =
+                "You must be logged in to block a user.";
             return;
         }
 
@@ -60,6 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        confirmBlockBtn.disabled = true;
+
         try {
 
             const userRef = doc(db, "users", blockedUserId);
@@ -67,7 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!userSnap.exists()) {
                 userInfo.textContent = "This user does not exist.";
-                statusMessage.textContent = "The profile could not be found.";
+                statusMessage.textContent =
+                    "The profile could not be found.";
                 return;
             }
 
@@ -77,23 +84,41 @@ document.addEventListener("DOMContentLoaded", () => {
             const username = profile.username || "";
             const photo = profile.photoURL || defaultPhoto;
 
-            userInfo.innerHTML = `
-                <img src="${photo}" alt="Profile photo"
-                     onerror="this.src='${defaultPhoto}'">
-                <h3>${name}</h3>
-                <p>${username ? "@" + username : ""}</p>
-            `;
+            userInfo.innerHTML = "";
 
-            profileLoaded = true;
+            const image = document.createElement("img");
+            image.src = photo;
+            image.alt = "Profile photo";
+            image.onerror = () => {
+                image.src = defaultPhoto;
+            };
 
-            const blockId = `${currentUser.uid}_${blockedUserId}`;
-            const blockRef = doc(db, "blockedUsers", blockId);
+            const heading = document.createElement("h3");
+            heading.textContent = name;
+
+            const usernameText = document.createElement("p");
+            usernameText.textContent = username ? "@" + username : "";
+
+            userInfo.append(image, heading, usernameText);
+
+            blockRef = doc(
+                db,
+                "blockedUsers",
+                `${currentUser.uid}_${blockedUserId}`
+            );
+
             const blockSnap = await getDoc(blockRef);
 
-            if (blockSnap.exists()) {
-                statusMessage.textContent = "You have already blocked this user.";
-                confirmBlockBtn.disabled = true;
-                return;
+            isBlocked = blockSnap.exists();
+            profileLoaded = true;
+
+            if (isBlocked) {
+                confirmBlockBtn.textContent = "Unblock User";
+                statusMessage.textContent =
+                    "You have already blocked this user.";
+            } else {
+                confirmBlockBtn.textContent = "Block User";
+                statusMessage.textContent = "";
             }
 
             confirmBlockBtn.disabled = false;
@@ -103,7 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Profile loading error:", error);
 
             userInfo.textContent = "Unable to load this profile.";
-            statusMessage.textContent = "Please try again later.";
+            statusMessage.textContent =
+                "Please try again later.";
 
         }
 
@@ -112,40 +138,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
     confirmBlockBtn.addEventListener("click", async () => {
 
-        if (!currentUser || !profileLoaded || !blockedUserId) {
+        if (!currentUser || !profileLoaded || !blockRef) {
             return;
         }
 
         confirmBlockBtn.disabled = true;
-        confirmBlockBtn.textContent = "Blocking...";
 
         try {
 
-            const blockId = `${currentUser.uid}_${blockedUserId}`;
+            if (isBlocked) {
 
-            await setDoc(
-                doc(db, "blockedUsers", blockId),
-                {
+                confirmBlockBtn.textContent = "Unblocking...";
+
+                await deleteDoc(blockRef);
+
+                isBlocked = false;
+
+                confirmBlockBtn.textContent = "Block User";
+                statusMessage.textContent =
+                    "User unblocked successfully!";
+
+            } else {
+
+                confirmBlockBtn.textContent = "Blocking...";
+
+                await setDoc(blockRef, {
                     blockedBy: currentUser.uid,
                     blockedUserId: blockedUserId,
                     createdAt: serverTimestamp()
-                }
-            );
+                });
 
-            statusMessage.textContent = "User blocked successfully!";
-            confirmBlockBtn.textContent = "Blocked";
+                isBlocked = true;
+
+                confirmBlockBtn.textContent = "Unblock User";
+                statusMessage.textContent =
+                    "User blocked successfully!";
+
+            }
 
         } catch (error) {
 
-            console.error("Block user error:", error);
+            console.error("Block/unblock error:", error);
 
             statusMessage.textContent =
-                "Unable to block this user. Please try again.";
+                "Unable to complete this action. Please try again.";
 
-            confirmBlockBtn.disabled = false;
-            confirmBlockBtn.textContent = "Block User";
+            confirmBlockBtn.textContent =
+                isBlocked ? "Unblock User" : "Block User";
 
         }
+
+        confirmBlockBtn.disabled = false;
 
     });
 
