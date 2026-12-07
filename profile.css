@@ -929,3 +929,40 @@ body.dark-mode button:disabled {
     background: #444444;
     color: #aaaaaa;
 }
+
+
+/* =====================================
+   CREATE POST - DARK MODE
+===================================== */
+
+body.dark-mode #create-post-container {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode #create-post-container * {
+    color: #ffffff;
+}
+
+body.dark-mode #create-post-container input,
+body.dark-mode #create-post-container textarea {
+    background: #2b2b2b !important;
+    color: #ffffff !important;
+    border-color: #555555 !important;
+}
+
+body.dark-mode #create-post-container input::placeholder,
+body.dark-mode #create-post-container textarea::placeholder {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode #create-post-container button {
+    color: #ffffff;
+}
+
+body.dark-mode #create-post-container h2,
+body.dark-mode #create-post-container h3,
+body.dark-mode #create-post-container p,
+body.dark-mode #create-post-container label {
+    color: #ffffff !important;
+}
