@@ -62,56 +62,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 
-    // SHARE PROFILE
-    if (shareBtn) {
+   // SHARE PROFILE
+if (shareBtn) {
 
-        shareBtn.addEventListener("click", async () => {
+    shareBtn.addEventListener("click", () => {
 
-            const userId = getViewedUserId();
+        const userId = getViewedUserId();
 
-            if (!userId) {
-                alert("Unable to identify this profile.");
-                return;
-            }
+        if (!userId) {
+            alert("Unable to identify this profile.");
+            return;
+        }
 
-            const profileLink =
-                `${window.location.origin}${window.location.pathname}?uid=${encodeURIComponent(userId)}`;
+        window.location.href =
+            `share-profile.html?uid=${encodeURIComponent(userId)}`;
 
-            try {
+    });
 
-                if (navigator.share) {
-
-                    await navigator.share({
-                        title: "Join me on AlQlic",
-                        text: "Check out this profile on AlQlic!",
-                        url: profileLink
-                    });
-
-                } else if (navigator.clipboard && window.isSecureContext) {
-
-                    await navigator.clipboard.writeText(profileLink);
-
-                    alert("Profile link copied successfully!");
-
-                } else {
-
-                    window.prompt("Copy this profile link:", profileLink);
-
-                }
-
-            } catch (error) {
-
-                if (error.name !== "AbortError") {
-                    console.error("Share error:", error);
-                    window.prompt("Copy this profile link:", profileLink);
-                }
-            }
-
-            profileMenu.classList.remove("show");
-
-        });
-    }
-
+}
 
    // BLOCK USER
 if (blockBtn) {
