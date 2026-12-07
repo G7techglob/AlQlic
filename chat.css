@@ -552,3 +552,166 @@ body {
 
   z-index: 10;
 }
+
+
+/* =========================================
+   ALQLIC — CHAT DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* MAIN CHAT */
+
+body.dark-mode .chat-container {
+    background: #121212;
+}
+
+/* HEADER */
+
+body.dark-mode .chat-header {
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+    color: #f1f1f1;
+}
+
+body.dark-mode .chat-header button {
+    color: #f1f1f1;
+}
+
+body.dark-mode .user-info h2 {
+    color: #f1f1f1;
+}
+
+body.dark-mode .user-info small {
+    color: #aaa;
+}
+
+body.dark-mode #inboxSettingsBtn {
+    color: #f1f1f1;
+}
+
+/* MESSAGES AREA */
+
+body.dark-mode #messages {
+    background: #121212;
+}
+
+body.dark-mode .loading-spinner {
+    color: #aaa;
+}
+
+/* RECEIVED MESSAGES */
+
+body.dark-mode .received .bubble {
+    background: #292929;
+    color: #f1f1f1;
+}
+
+/* SENT MESSAGES */
+
+body.dark-mode .sent .bubble {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* MESSAGE DETAILS */
+
+body.dark-mode .message-name {
+    color: #f1f1f1;
+}
+
+/* CHAT FOOTER */
+
+body.dark-mode .chat-footer {
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+body.dark-mode .message-box {
+    background: #2a2a2a;
+}
+
+body.dark-mode .message-box input {
+    color: #fff;
+}
+
+body.dark-mode .message-box input::placeholder {
+    color: #aaa;
+}
+
+body.dark-mode .message-box button {
+    color: #60a5fa;
+}
+
+body.dark-mode #sendBtn {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* MESSAGE REACTION MENU */
+
+body.dark-mode .message-reaction-menu {
+    background: #252525;
+    color: #f1f1f1;
+    box-shadow: 0 6px 25px rgba(0,0,0,.5);
+}
+
+body.dark-mode .reaction-row button:hover {
+    background: #383838;
+}
+
+body.dark-mode .message-option-row {
+    border-top: 1px solid #444;
+}
+
+body.dark-mode .message-option-row button {
+    color: #f1f1f1;
+}
+
+body.dark-mode .message-option-row button:hover {
+    background: #383838;
+}
+
+body.dark-mode .message-option-row .delete-option {
+    color: #ff6b6b;
+}
+
+/* TYPING INDICATOR */
+
+body.dark-mode .typing-indicator {
+    color: #60a5fa;
+}
+
+/* AUDIO PREVIEW */
+
+body.dark-mode #audioPreview {
+    color-scheme: dark;
+}
+
+/* CALL SCREEN */
+
+body.dark-mode .call-screen {
+    background: #000;
+}
+
+/* SCROLLBAR */
+
+body.dark-mode #messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+body.dark-mode #messages::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
+/* SWIPE REPLY */
+
+body.dark-mode .swipe-reply-indicator {
+    background: #2563eb;
+    color: #fff;
+}
+
