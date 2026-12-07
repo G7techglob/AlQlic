@@ -781,3 +781,22 @@ userProfileTabs.forEach(({ button, type }) => {
 });
 
 showUserProfileTab("all");
+
+// ===============================
+// USER PROFILE BACK BUTTON
+// ===============================
+
+const userBackBtn =
+  document.getElementById("userBackBtn");
+
+if (userBackBtn) {
+  userBackBtn.addEventListener("click", () => {
+
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "index.html";
+    }
+
+  });
+}
