@@ -527,3 +527,185 @@ body {
 .profile-back-btn:hover {
     background: #e63e5d;
 }
+
+
+
+/* =========================================
+   ALQLIC — USER PROFILE DARK MODE
+========================================= */
+
+body.dark-mode.user-page {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* PROFILE BACKGROUND */
+
+body.dark-mode .profile-container,
+body.dark-mode .profile-info {
+    background: transparent;
+    color: #f1f1f1;
+}
+
+/* PROFILE PHOTO */
+
+body.dark-mode #userPhoto {
+    border-color: #444;
+}
+
+/* USERNAME AND PROFILE TEXT */
+
+body.dark-mode .profile-info h2,
+body.dark-mode .profile-info h3,
+body.dark-mode .profile-info p,
+body.dark-mode #profileStats p {
+    color: #f1f1f1;
+}
+
+/* FOLLOWERS AND FOLLOWING */
+
+body.dark-mode .follow-side a {
+    color: #60a5fa !important;
+}
+
+body.dark-mode .follow-side a:hover {
+    color: #93c5fd !important;
+}
+
+/* FOLLOW AND MESSAGE BUTTONS */
+
+body.dark-mode .user-action-buttons button {
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .user-action-buttons button:hover {
+    color: #ff8097 !important;
+}
+
+/* PROFILE TABS */
+
+body.dark-mode .profile-tabs {
+    background: #121212;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .profile-tabs button {
+    color: #f1f1f1;
+}
+
+body.dark-mode .profile-tabs button:hover {
+    color: #ff8097;
+}
+
+/* POSTS */
+
+body.dark-mode .post,
+body.dark-mode .user-page .post,
+body.dark-mode #userPosts .post-container {
+    background: #121212 !important;
+    color: #f1f1f1;
+}
+
+body.dark-mode .post-user {
+    color: #f1f1f1;
+}
+
+body.dark-mode .post-options-btn {
+    color: #ddd;
+}
+
+body.dark-mode .post-options-btn:hover {
+    color: #fff;
+}
+
+/* POST SEPARATORS */
+
+body.dark-mode #userPosts,
+body.dark-mode #userPosts .post,
+body.dark-mode #userPosts .post-container,
+body.dark-mode .user-page .post {
+    border-color: #333 !important;
+}
+
+body.dark-mode #userPosts .post-container::after {
+    background: #333;
+}
+
+/* COMMENTS */
+
+body.dark-mode .comment-section {
+    background: #121212 !important;
+    color: #f1f1f1;
+    border-color: #333;
+}
+
+body.dark-mode .comments-list p,
+body.dark-mode .comment-item,
+body.dark-mode .comment-text {
+    background: transparent;
+    color: #f1f1f1;
+}
+
+body.dark-mode .comment-username {
+    color: #60a5fa;
+}
+
+body.dark-mode .comment-input {
+    background: #292929;
+    color: #fff;
+    border-color: #444;
+}
+
+body.dark-mode .comment-input::placeholder {
+    color: #aaa;
+}
+
+body.dark-mode .send-comment-btn {
+    color: #60a5fa;
+}
+
+/* GENERAL LINKS */
+
+body.dark-mode a {
+    color: #60a5fa;
+}
+
+/* BACK BUTTON */
+
+body.dark-mode .profile-back-btn {
+    background: #ff4d6d;
+    color: #fff;
+}
+
+body.dark-mode .profile-back-btn:hover {
+    background: #e63e5d;
+}
+
+/* LOADING TEXT */
+
+body.dark-mode .loading {
+    color: #aaa;
+}
+
+/* DIVIDERS */
+
+body.dark-mode hr {
+    border-top-color: #333;
+}
+
+/* ERROR MESSAGE */
+
+body.dark-mode .error-message {
+    background: #442326;
+    color: #ffb4b4;
+    border-color: #71383e;
+}
+
+/* GENERAL INPUTS */
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background-color: #292929;
+    color: #fff;
+    border-color: #444;
+}
