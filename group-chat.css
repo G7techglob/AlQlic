@@ -212,3 +212,93 @@ body{
     border-radius:50%;
     object-fit:cover;
 }
+
+/* =========================================
+   ALQLIC GROUP CHAT — DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* Header */
+body.dark-mode .chat-header {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .chat-header h3 {
+    color: #f1f1f1;
+}
+
+body.dark-mode .group-info p {
+    color: #aaa;
+}
+
+/* Back button */
+body.dark-mode .back-btn {
+    color: #f1f1f1;
+}
+
+/* Messages area */
+body.dark-mode .messages {
+    background: #121212;
+}
+
+/* Other users' messages */
+body.dark-mode .message {
+    color: #f1f1f1;
+}
+
+body.dark-mode .message-content {
+    background: #262626;
+    color: #f1f1f1;
+}
+
+/* My messages */
+body.dark-mode .my-message .message-content {
+    background: #1877f2;
+    color: #fff;
+}
+
+/* Bottom input area */
+body.dark-mode .chat-input-area {
+    background: #1e1e1e;
+}
+
+body.dark-mode .message-box {
+    background: #2b2b2b;
+}
+
+body.dark-mode .message-box input {
+    color: #fff;
+}
+
+body.dark-mode .message-box input::placeholder {
+    color: #aaa;
+}
+
+/* Input buttons */
+body.dark-mode .message-box button {
+    color: #6da8ff;
+}
+
+/* Call and menu buttons */
+body.dark-mode #voiceCallBtn,
+body.dark-mode #videoCallBtn,
+body.dark-mode #groupMenuBtn {
+    color: #6da8ff;
+}
+
+/* Send button */
+body.dark-mode #sendBtn {
+    background: #1877f2;
+    color: #fff;
+}
+
+/* Form controls */
+body.dark-mode {
+    color-scheme: dark;
+}
