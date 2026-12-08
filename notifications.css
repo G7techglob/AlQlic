@@ -254,3 +254,100 @@ body {
     background: #f5f7fb;
     padding: 12px 0;
 }
+
+
+
+/* =========================================
+   ALQLIC NOTIFICATIONS — DARK MODE FIX
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* Notifications header */
+body.dark-mode .notifications-header {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .notifications-header h2 {
+    color: #ffffff;
+}
+
+/* Notification cards */
+body.dark-mode .notification-card {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Unread notifications */
+body.dark-mode .notification-card.unread {
+    background: #252d3a;
+    border-left-color: #6da8ff;
+}
+
+/* Notification text */
+body.dark-mode .notification-content h4 {
+    color: #ffffff;
+}
+
+body.dark-mode .notification-content p {
+    color: #dddddd;
+}
+
+body.dark-mode .notification-time {
+    color: #aaaaaa;
+}
+
+/* Empty notifications */
+body.dark-mode .empty-notifications {
+    color: #bbbbbb;
+}
+
+/* Search input */
+body.dark-mode .notification-search-box input {
+    background: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #444;
+}
+
+body.dark-mode .notification-search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+/* Header buttons */
+body.dark-mode .notification-back-btn,
+body.dark-mode .notification-settings-btn {
+    background: #292929;
+    color: #6da8ff;
+}
+
+body.dark-mode .notification-back-btn:hover,
+body.dark-mode .notification-settings-btn:hover {
+    background: #383838;
+}
+
+/* Search buttons */
+body.dark-mode .notification-search-btn,
+body.dark-mode .notification-close-search {
+    color: #ffffff;
+}
+
+/* Mark as read button */
+body.dark-mode .mark-read-btn {
+    background: #1877f2;
+    color: #ffffff;
+}
+
+body.dark-mode .mark-read-btn:hover {
+    background: #0862d1;
+}
+
+/* Dark mode browser controls */
+body.dark-mode {
+    color-scheme: dark;
+}
