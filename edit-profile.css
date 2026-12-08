@@ -134,3 +134,104 @@ form textarea{
 #copyProfileLinkBtn:hover {
     background: #0056b3;
 }
+
+
+/* =========================================
+   ALQLIC — EDIT PROFILE DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* HEADER */
+
+body.dark-mode .header {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .header h2 {
+    color: #f1f1f1;
+}
+
+/* PROFILE PHOTO */
+
+body.dark-mode .profile-photo {
+    color: #f1f1f1;
+}
+
+body.dark-mode .profile-photo img {
+    border-color: #60a5fa;
+}
+
+/* FORM */
+
+body.dark-mode form {
+    background: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode form label {
+    color: #f1f1f1;
+}
+
+body.dark-mode form input,
+body.dark-mode form textarea {
+    background: #292929;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+body.dark-mode form input::placeholder,
+body.dark-mode form textarea::placeholder {
+    color: #aaa;
+}
+
+body.dark-mode form input:focus,
+body.dark-mode form textarea:focus {
+    outline: none;
+    border-color: #60a5fa;
+}
+
+/* BUTTONS */
+
+body.dark-mode .back-btn,
+body.dark-mode .save-btn,
+body.dark-mode #copyProfileLinkBtn {
+    color: #fff;
+}
+
+/* SAVE CHANGES */
+
+body.dark-mode .save-profile {
+    background: #218838;
+    color: #fff;
+}
+
+/* HOVER EFFECTS */
+
+body.dark-mode .back-btn:hover,
+body.dark-mode .save-btn:hover,
+body.dark-mode #copyProfileLinkBtn:hover {
+    background: #0056b3;
+}
+
+body.dark-mode .save-profile:hover {
+    background: #176b2c;
+}
+
+/* FILE INPUT */
+
+body.dark-mode input[type="file"] {
+    color: #f1f1f1;
+}
+
+/* BROWSER FORM CONTROLS */
+
+body.dark-mode {
+    color-scheme: dark;
+}
+
