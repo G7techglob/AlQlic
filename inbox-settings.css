@@ -69,3 +69,68 @@ body{
 .danger i{
     color:#d32f2f;
 }
+
+
+
+/* =========================================
+   ALQLIC INBOX SETTINGS — DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* Header */
+body.dark-mode .header {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .header h2 {
+    color: #ffffff;
+}
+
+/* Back button */
+body.dark-mode #backBtn {
+    color: #ffffff;
+}
+
+/* Settings container */
+body.dark-mode .settings {
+    background: #1e1e1e;
+}
+
+/* Settings items */
+body.dark-mode .item {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .item:hover {
+    background: #292929;
+}
+
+/* Icons */
+body.dark-mode .item i {
+    color: #bbbbbb;
+}
+
+/* Item text */
+body.dark-mode .item span {
+    color: #f1f1f1;
+}
+
+/* Danger actions */
+body.dark-mode .danger,
+body.dark-mode .danger span,
+body.dark-mode .danger i {
+    color: #ff6b6b;
+}
+
+/* Browser controls */
+body.dark-mode {
+    color-scheme: dark;
+}
