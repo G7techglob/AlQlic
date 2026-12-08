@@ -108,3 +108,77 @@ body {
         padding: 25px 18px;
     }
 }
+
+
+
+/* =========================================
+   ALQLIC BLOCK USER — DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #f1f1f1;
+}
+
+/* Main container */
+body.dark-mode .block-container {
+    background: #121212;
+}
+
+/* Back button */
+body.dark-mode .back-btn {
+    color: #ffffff;
+}
+
+/* Block card */
+body.dark-mode .block-card {
+    background: #1e1e1e;
+    color: #f1f1f1;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Heading */
+body.dark-mode .block-card h1 {
+    color: #ffffff;
+}
+
+/* User information */
+body.dark-mode #userInfo {
+    color: #f1f1f1;
+}
+
+body.dark-mode #userInfo h3 {
+    color: #ffffff;
+}
+
+/* Warning text */
+body.dark-mode .warning-text {
+    color: #bbbbbb;
+}
+
+/* Confirm button */
+body.dark-mode #confirmBlockBtn {
+    background: #e53935;
+    color: #ffffff;
+}
+
+body.dark-mode #confirmBlockBtn:disabled {
+    background: #555555;
+    color: #cccccc;
+}
+
+/* Cancel button */
+body.dark-mode .cancel-btn {
+    background: #333333;
+    color: #ffffff;
+}
+
+/* Status message */
+body.dark-mode #statusMessage {
+    color: #f1f1f1;
+}
+
+/* Browser controls */
+body.dark-mode {
+    color-scheme: dark;
+}
