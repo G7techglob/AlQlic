@@ -1,0 +1,294 @@
+
+/* =====================================
+   ALQLIC CEO CONTROL CENTRE
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f5f9;
+    color: #262626;
+}
+
+/* HEADER */
+
+.super-admin-header {
+    background: #6d3cc8;
+    color: #ffffff;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.super-admin-header h1 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.super-admin-header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+#backToDashboard {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    background: #ffffff;
+    color: #6d3cc8;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MAIN CONTAINER */
+
+.super-admin-container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 30px auto;
+}
+
+/* CEO WELCOME */
+
+.ceo-welcome {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.ceo-welcome h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.ceo-welcome p {
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.ceo-badge {
+    display: inline-block;
+    background: #eee5ff;
+    color: #6d3cc8;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* SECTION HEADINGS */
+
+.admin-statistics,
+.hierarchy-section,
+.management-section {
+    margin-bottom: 35px;
+}
+
+.admin-statistics h2,
+.hierarchy-section h2,
+.management-section h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* STATISTICS */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 23px 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #6d3cc8;
+}
+
+/* ADMIN HIERARCHY */
+
+.hierarchy-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.hierarchy-level {
+    max-width: 600px;
+    margin: auto;
+    padding: 18px;
+    border-radius: 9px;
+    color: #ffffff;
+}
+
+.hierarchy-level h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.hierarchy-level p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ceo-level {
+    background: #6d3cc8;
+}
+
+.general-level {
+    background: #245e9b;
+}
+
+.manager-level {
+    background: #187d78;
+}
+
+.admin-level {
+    background: #555555;
+}
+
+.hierarchy-arrow {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 9px 0;
+    color: #888888;
+}
+
+/* MANAGEMENT CARDS */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.management-card {
+    background: #ffffff;
+    display: block;
+    text-decoration: none;
+    color: #262626;
+    padding: 24px;
+    border-radius: 11px;
+    border: 1px solid #eeeeee;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.management-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.management-card h3 {
+    color: #6d3cc8;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.management-card p {
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* STATUS MESSAGE */
+
+.status-message {
+    color: #187d78;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .super-admin-header h1 {
+        font-size: 19px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .super-admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .super-admin-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .ceo-welcome {
+        padding: 21px;
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px 13px;
+    }
+
+    .stat-card p {
+        font-size: 25px;
+    }
+
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .ceo-welcome,
+body.dark-mode .stat-card,
+body.dark-mode .hierarchy-card,
+body.dark-mode .management-card {
+    background: #1e1e1e;
+    border-color: #333333;
+}
+
+body.dark-mode .ceo-welcome p,
+body.dark-mode .stat-card h3,
+body.dark-mode .management-card p {
+    color: #cccccc;
+}
