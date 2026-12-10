@@ -799,18 +799,20 @@ body.dark-mode #createPostForm span {
 
 
 /* =========================================
-   SETTINGS GEAR — CLEAR WHITE IN DARK MODE
+   SETTINGS GEAR — WHITE ICON, DARK BUTTON
 ========================================= */
 
-body.dark-mode #settingsBtn,
-body.dark-mode #settingsBtn i {
-    color: #ffffff !important;
+body.dark-mode #settingsBtn {
+    background: #333333 !important;
+    border: 1px solid #666666 !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
     opacity: 1 !important;
-    visibility: visible !important;
-    filter: brightness(0) invert(1) !important;
+    filter: none !important;
 }
 
-body.dark-mode #settingsBtn {
-    background: #292929 !important;
-    border: 1px solid #555 !important;
+body.dark-mode #settingsBtn i {
+    color: #ffffff !important;
+    filter: none !important;
+    font-size: 22px !important;
 }
