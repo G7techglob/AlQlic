@@ -48,6 +48,7 @@ const searchToggleBtn = document.getElementById("searchToggleBtn");
 const searchContainer = document.getElementById("searchContainer");
 const searchInput = document.getElementById("followingSearch");
 
+
 /* =========================
    BACK BUTTON
 ========================= */
@@ -55,12 +56,23 @@ const searchInput = document.getElementById("followingSearch");
 if (backBtn) {
     backBtn.addEventListener("click", () => {
 
-        if (uid) {
-            window.location.href =
-                `user.html?uid=${encodeURIComponent(uid)}`;
-        } else {
-            window.location.href = "index.html";
+        const previousPage = document.referrer;
+
+        if (previousPage) {
+            const previousURL = new URL(previousPage);
+
+            if (
+                previousURL.origin === window.location.origin &&
+                !previousURL.pathname.endsWith("/login.html")
+            ) {
+                window.location.href = previousPage;
+                return;
+            }
         }
+
+        // Fallback if there is no valid previous page
+        window.location.href =
+            `profile.html?uid=${encodeURIComponent(uid)}`;
 
     });
 }
