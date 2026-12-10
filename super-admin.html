@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AlQlic CEO - Super Admin Control Centre</title>
+
+    <link rel="stylesheet" href="super-admin.css">
+</head>
+
+<body>
+
+    <header class="super-admin-header">
+
+        <div>
+            <h1>AlQlic CEO Control Centre</h1>
+            <p>Super Administrator Management</p>
+        </div>
+
+        <button id="backToDashboard">
+            Back to Dashboard
+        </button>
+
+    </header>
+
+    <main class="super-admin-container">
+
+        <section class="ceo-welcome">
+
+            <h2>Welcome, CEO</h2>
+
+            <p>
+                Manage, monitor and supervise every
+                administrator in AlQlic.
+            </p>
+
+            <span class="ceo-badge">
+                CEO / SUPER ADMIN
+            </span>
+
+        </section>
+
+        <!-- ADMIN STATISTICS -->
+
+        <section class="admin-statistics">
+
+            <h2>Administrator Overview</h2>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <h3>Total Administrators</h3>
+                    <p id="totalAdmins">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>General Managers</h3>
+                    <p id="totalGeneralManagers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Managers</h3>
+                    <p id="totalManagers">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Other Admins</h3>
+                    <p id="totalOrdinaryAdmins">0</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN HIERARCHY -->
+
+        <section class="hierarchy-section">
+
+            <h2>Administrator Hierarchy</h2>
+
+            <div class="hierarchy-card">
+
+                <div class="hierarchy-level ceo-level">
+                    <h3>CEO / Super Admin</h3>
+                    <p>Ultimate authority over AlQlic administration.</p>
+                </div>
+
+                <div class="hierarchy-arrow">↓</div>
+
+                <div class="hierarchy-level general-level">
+                    <h3>General Managers</h3>
+                    <p>Supervise and manage Managers.</p>
+                </div>
+
+                <div class="hierarchy-arrow">↓</div>
+
+                <div class="hierarchy-level manager-level">
+                    <h3>Managers</h3>
+                    <p>Supervise and manage ordinary administrators.</p>
+                </div>
+
+                <div class="hierarchy-arrow">↓</div>
+
+                <div class="hierarchy-level admin-level">
+                    <h3>Other Administrators</h3>
+                    <p>Perform assigned administrative duties.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMIN MANAGEMENT -->
+
+        <section class="management-section">
+
+            <h2>Administrator Management</h2>
+
+            <div class="management-grid">
+
+                <a href="admin-general-managers.html" class="management-card">
+                    <h3>Manage General Managers</h3>
+                    <p>Appoint, monitor and manage General Managers.</p>
+                </a>
+
+                <a href="admin-managers.html" class="management-card">
+                    <h3>Manage Managers</h3>
+                    <p>Appoint, monitor and manage Managers.</p>
+                </a>
+
+                <a href="admin-administrators.html" class="management-card">
+                    <h3>Manage Other Administrators</h3>
+                    <p>Appoint, monitor and manage ordinary administrators.</p>
+                </a>
+
+                <a href="admin-audit-logs.html" class="management-card">
+                    <h3>Administrator Activity Logs</h3>
+                    <p>Review actions performed by administrators.</p>
+                </a>
+
+                <a href="admin-applications.html" class="management-card">
+                    <h3>Potential Administrators</h3>
+                    <p>Review and manage administrator applications.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <p id="superAdminMessage" class="status-message"></p>
+
+    </main>
+
+    <script type="module" src="super-admin.js"></script>
+
+</body>
+</html>
