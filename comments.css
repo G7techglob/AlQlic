@@ -675,3 +675,122 @@ MOBILE REPLIES
     }
 
 }
+
+
+/* =================================
+   ALQLIC COMMENT SECTION - DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* HEADER */
+
+body.dark-mode .top-bar {
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode .top-bar h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .back-btn {
+    color: #ffffff;
+}
+
+/* SELECTED POST */
+
+body.dark-mode .post-container {
+    background: #1e1e1e;
+    border-bottom-color: #121212;
+}
+
+body.dark-mode .post-username,
+body.dark-mode .post-content {
+    color: #ffffff;
+}
+
+/* COMMENTS */
+
+body.dark-mode .comments-section {
+    background: #121212;
+}
+
+body.dark-mode .comment-username,
+body.dark-mode .comment-text {
+    color: #ffffff;
+}
+
+/* REPLIES */
+
+body.dark-mode .reply-username,
+body.dark-mode .reply-text {
+    color: #ffffff;
+}
+
+/* COMMENT AND REPLY ACTIONS */
+
+body.dark-mode .comment-actions button,
+body.dark-mode .reply-actions button {
+    color: #b0b3b8;
+}
+
+/* LOADING AND EMPTY MESSAGES */
+
+body.dark-mode .loading,
+body.dark-mode .no-comments {
+    color: #aaaaaa;
+}
+
+/* COMMENT INPUT AREA */
+
+body.dark-mode .comment-box {
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+body.dark-mode .comment-box input {
+    background: #2c2c2c;
+    color: #ffffff;
+}
+
+body.dark-mode .comment-box input::placeholder {
+    color: #aaaaaa;
+}
+
+/* REPLY INPUT */
+
+body.dark-mode .reply-input {
+    background: #2c2c2c;
+    border-color: #444;
+    color: #ffffff;
+}
+
+body.dark-mode .reply-input::placeholder {
+    color: #aaaaaa;
+}
+
+/* SEND BUTTONS */
+
+body.dark-mode .comment-box button,
+body.dark-mode .send-reply-btn {
+    background: #ff6b88;
+    color: #ffffff;
+}
+
+/* SCROLLBARS */
+
+body.dark-mode .comments-section::-webkit-scrollbar,
+body.dark-mode .post-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+body.dark-mode .comments-section::-webkit-scrollbar-thumb,
+body.dark-mode .post-container::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 10px;
+}
+
