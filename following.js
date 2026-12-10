@@ -48,7 +48,6 @@ const searchToggleBtn = document.getElementById("searchToggleBtn");
 const searchContainer = document.getElementById("searchContainer");
 const searchInput = document.getElementById("followingSearch");
 
-
 /* =========================
    BACK BUTTON
 ========================= */
@@ -56,11 +55,11 @@ const searchInput = document.getElementById("followingSearch");
 if (backBtn) {
     backBtn.addEventListener("click", () => {
 
-        if (window.history.length > 1) {
-            window.history.back();
-        } else {
+        if (uid) {
             window.location.href =
-                `profile.html?uid=${encodeURIComponent(uid)}`;
+                `user.html?uid=${encodeURIComponent(uid)}`;
+        } else {
+            window.location.href = "index.html";
         }
 
     });
