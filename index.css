@@ -796,3 +796,25 @@ body.dark-mode #createPostForm label,
 body.dark-mode #createPostForm span {
     color: #ffffff !important;
 }
+
+
+/* =========================================
+   SETTINGS BUTTON — DARK MODE VISIBILITY
+========================================= */
+
+body.dark-mode #settingsBtn.icon-btn {
+    color: #ff6b88 !important;
+    background: #292929 !important;
+    border: 1px solid #555 !important;
+    opacity: 1 !important;
+}
+
+body.dark-mode #settingsBtn.icon-btn i {
+    color: #ff6b88 !important;
+}
+
+body.dark-mode #settingsBtn.icon-btn:hover {
+    color: #ffffff !important;
+    background: #3a3a3a !important;
+}
+
