@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlQlic Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h1>AlQlic Administration</h1>
+            <p>Administrator Control Dashboard</p>
+        </div>
+
+        <button id="logoutBtn">Sign Out</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h2 id="welcomeTitle">Welcome</h2>
+            <p id="adminRole">Checking administrator permissions...</p>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Administration Tools</h2>
+
+            <div class="dashboard-grid">
+
+                <a href="admin-creators.html" class="dashboard-card">
+                    <h3>Creator Applications</h3>
+                    <p>Review and manage creator applications.</p>
+                </a>
+
+                <a href="admin-user-reports.html" class="dashboard-card">
+                    <h3>User Reports</h3>
+                    <p>Review reports and moderate user accounts.</p>
+                </a>
+
+                <a href="admin-support.html" class="dashboard-card">
+                    <h3>Support Requests</h3>
+                    <p>Manage user support requests.</p>
+                </a>
+
+                <a href="admin-audit-logs.html" class="dashboard-card manager-tools">
+                    <h3>Admin Activity Logs</h3>
+                    <p>Monitor administrative actions.</p>
+                </a>
+
+                <a href="admin-managers.html" class="dashboard-card general-manager-tools">
+                    <h3>Manager Management</h3>
+                    <p>Manage and monitor managers.</p>
+                </a>
+
+                <a href="admin-general-managers.html" class="dashboard-card super-admin-tools">
+                    <h3>General Manager Management</h3>
+                    <p>Appoint and manage General Managers.</p>
+                </a>
+
+                <a href="super-admin.html" class="dashboard-card super-admin-tools">
+                    <h3>CEO / Super Admin Control</h3>
+                    <p>Manage all administrator levels and permissions.</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="admin-dashboard.js"></script>
+
+</body>
+</html>
