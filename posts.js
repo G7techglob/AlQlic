@@ -734,45 +734,28 @@ ${mediaHTML}
 }
 
 
-// =====================================================
-// COMMENTS
-// =====================================================
 
-document.addEventListener(
-  "click",
-  (e) => {
+ // =====================================================
+ // COMMENTS
+ // =====================================================
 
-    if (
-      !e.target.classList.contains(
-        "comment-btn"
-      )
-    ) {
+document.addEventListener("click", (e) => {
 
-      return;
+    const commentBtn = e.target.closest(".comment-btn");
 
-    }
+    if (!commentBtn) return;
 
-
-    const postId =
-      e.target.dataset.id;
-
+    const postId = commentBtn.dataset.id;
 
     if (!postId) {
-
-      console.error(
-        "No post ID found for comment button"
-      );
-
-      return;
-
+        console.error("No post ID found for comment button.");
+        return;
     }
 
-
     window.location.href =
-      `comments.html?postId=${postId}`;
+        `comments.html?postId=${encodeURIComponent(postId)}`;
 
-  }
-);
+});
 
 // =====================================================
 // LIKE POST
