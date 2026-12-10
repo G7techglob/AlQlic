@@ -49,6 +49,7 @@ const searchContainer = document.getElementById("searchContainer");
 const searchInput = document.getElementById("followersSearch");
 
 
+
 /* =========================
    BACK BUTTON
 ========================= */
@@ -56,15 +57,27 @@ const searchInput = document.getElementById("followersSearch");
 if (backBtn) {
     backBtn.addEventListener("click", () => {
 
-        if (window.history.length > 1) {
-            window.history.back();
-        } else {
-            window.location.href =
-                `profile.html?uid=${encodeURIComponent(uid)}`;
+        const previousPage = document.referrer;
+
+        if (previousPage) {
+            const previousURL = new URL(previousPage);
+
+            if (
+                previousURL.origin === window.location.origin &&
+                !previousURL.pathname.endsWith("/login.html")
+            ) {
+                window.location.href = previousPage;
+                return;
+            }
         }
+
+        // Fallback if the page was opened directly
+        window.location.href =
+            `profile.html?uid=${encodeURIComponent(uid)}`;
 
     });
 }
+
 
 
 /* =========================
