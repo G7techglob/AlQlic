@@ -448,32 +448,29 @@ document.addEventListener(
 );
 
 
+
 // =====================================================
 // COMMENT BUTTON
 // =====================================================
 
-document.addEventListener(
-  "click",
-  (e) => {
+document.addEventListener("click", (e) => {
 
-    if (
-      !e.target.classList.contains(
-        "comment-btn"
-      )
-    ) return;
+    const commentBtn = e.target.closest(".comment-btn");
 
+    if (!commentBtn) return;
 
-    const postId =
-      e.target.dataset.id;
+    const postId = commentBtn.dataset.id;
 
+    if (!postId) {
+        console.error("No post ID found for comments.");
+        return;
+    }
 
     window.location.href =
-      `comments.html?postId=${encodeURIComponent(
-        postId
-      )}`;
+        `comments.html?postId=${encodeURIComponent(postId)}`;
 
-  }
-);
+});
+
 
 
 // =====================================================
