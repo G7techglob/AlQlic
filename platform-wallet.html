@@ -3,11 +3,8 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AlQlic Central Wallet</title>
 
@@ -16,7 +13,6 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
 </head>
 
 <body>
@@ -34,40 +30,24 @@
 
     </header>
 
-
     <main class="wallet-container">
 
-        <!-- =================================
-             CEO FINANCIAL DASHBOARD
-        ================================== -->
+        <!-- CEO FINANCIAL DASHBOARD -->
 
         <section id="ceoWalletView" hidden>
 
             <div class="wallet-welcome">
-
                 <h2>CEO Financial Dashboard</h2>
-
-                <p>
-                    Monitor and control AlQlic platform finances.
-                </p>
-
+                <p>Monitor and control AlQlic platform finances.</p>
             </div>
-
 
             <!-- WALLET BALANCE -->
 
             <div class="wallet-balance-card">
-
                 <span>Total Wallet Balance</span>
-
-                <h1 id="walletBalance">
-                    Loading...
-                </h1>
-
+                <h1 id="walletBalance">Loading...</h1>
                 <p>NGN - Nigerian Naira</p>
-
             </div>
-
 
             <!-- FINANCIAL STATISTICS -->
 
@@ -95,30 +75,47 @@
 
             </section>
 
-
             <!-- CEO FINANCIAL ACTIONS -->
 
             <section class="wallet-actions">
 
-                <h2>Financial Operations</h2>
+                <h2>CEO Financial Operations</h2>
 
-                <button id="loadMoneyBtn" type="button">
-                    <i class="fas fa-plus-circle"></i>
-                    Load Money
-                </button>
+                <div class="wallet-button-grid">
 
-                <button id="sendMoneyBtn" type="button">
-                    <i class="fas fa-paper-plane"></i>
-                    Send Money
-                </button>
+                    <button id="loadMoneyBtn" type="button">
+                        <i class="fas fa-circle-plus"></i>
+                        Load Money
+                    </button>
 
-                <button id="refundMoneyBtn" type="button">
-                    <i class="fas fa-rotate-left"></i>
-                    Manage Refunds
-                </button>
+                    <button id="sendMoneyBtn" type="button">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Money
+                    </button>
+
+                    <button id="withdrawMoneyBtn" type="button">
+                        <i class="fas fa-building-columns"></i>
+                        Withdraw Money
+                    </button>
+
+                    <button id="refundMoneyBtn" type="button">
+                        <i class="fas fa-rotate-left"></i>
+                        Manage Refunds
+                    </button>
+
+                    <button id="viewTransactionsBtn" type="button">
+                        <i class="fas fa-clock-rotate-left"></i>
+                        Transaction History
+                    </button>
+
+                    <button id="exportWalletReportBtn" type="button">
+                        <i class="fas fa-file-export"></i>
+                        Export Financial Report
+                    </button>
+
+                </div>
 
             </section>
-
 
             <!-- REVENUE SOURCES -->
 
@@ -127,13 +124,10 @@
                 <h2>Revenue Sources</h2>
 
                 <div id="revenueSources">
-
                     Loading revenue information...
-
                 </div>
 
             </section>
-
 
             <!-- ALL TRANSACTIONS -->
 
@@ -142,19 +136,14 @@
                 <h2>All Financial Transactions</h2>
 
                 <div id="ceoTransactions">
-
                     Loading transactions...
-
                 </div>
 
             </section>
 
         </section>
 
-
-        <!-- =================================
-             MANAGER PAYMENT DASHBOARD
-        ================================== -->
+        <!-- MANAGER PAYMENT DASHBOARD -->
 
         <section id="managerWalletView" hidden>
 
@@ -169,7 +158,6 @@
 
             </div>
 
-
             <!-- RESTRICTED FINANCIAL INFORMATION -->
 
             <div class="restricted-wallet-notice">
@@ -177,7 +165,6 @@
                 <i class="fas fa-lock"></i>
 
                 <div>
-
                     <h3>Financial Information Restricted</h3>
 
                     <p>
@@ -185,13 +172,38 @@
                         withdrawals and outgoing transfers are
                         accessible only to the CEO Admin.
                     </p>
-
                 </div>
 
             </div>
 
+            <!-- MANAGER PAYMENT CONTROLS -->
 
-            <!-- PAYMENT MANAGEMENT -->
+            <section class="wallet-actions">
+
+                <h2>Manager Payment Controls</h2>
+
+                <div class="wallet-button-grid">
+
+                    <button id="refreshPaymentsBtn" type="button">
+                        <i class="fas fa-rotate"></i>
+                        Refresh Payments
+                    </button>
+
+                    <button id="viewPaymentRecordsBtn" type="button">
+                        <i class="fas fa-receipt"></i>
+                        Payment Records
+                    </button>
+
+                    <button id="viewServiceRequestsBtn" type="button">
+                        <i class="fas fa-list-check"></i>
+                        Service Requests
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- PAYMENT TRANSACTIONS -->
 
             <section class="wallet-section">
 
@@ -203,13 +215,10 @@
                 </p>
 
                 <div id="managerTransactions">
-
                     Loading payment transactions...
-
                 </div>
 
             </section>
-
 
             <!-- SERVICE REQUESTS -->
 
@@ -218,19 +227,14 @@
                 <h2>Service Requests</h2>
 
                 <div id="managerServiceRequests">
-
                     Loading service requests...
-
                 </div>
 
             </section>
 
         </section>
 
-
-        <!-- =================================
-             ACCESS DENIED
-        ================================== -->
+        <!-- ACCESS DENIED -->
 
         <section id="walletAccessDenied" hidden>
 
@@ -249,16 +253,12 @@
 
         </section>
 
-
         <p id="walletMessage" class="wallet-message"></p>
 
     </main>
 
-
     <script src="theme/theme.js"></script>
-
     <script type="module" src="platform-wallet.js"></script>
 
 </body>
-
 </html>
