@@ -83,10 +83,52 @@
 
                 <div class="wallet-button-grid">
 
-                    <button id="loadMoneyBtn" type="button">
-                        <i class="fas fa-circle-plus"></i>
-                        Load Money
-                    </button>
+<button id="loadMoneyBtn" type="button">
+    <i class="fas fa-circle-plus"></i>
+    Deposit Money
+</button>
+<!-- LOAD MONEY FORM -->
+
+<div id="loadMoneyPanel" class="wallet-action-panel" hidden>
+
+    <h3>Load Money into Central Wallet</h3>
+
+    <label for="depositAmount">Deposit Amount (NGN)</label>
+
+    <input
+        type="number"
+        id="depositAmount"
+        min="1"
+        step="0.01"
+        placeholder="Enter amount"
+    >
+
+    <label for="depositReference">Deposit Reference</label>
+
+    <input
+        type="text"
+        id="depositReference"
+        maxlength="100"
+        placeholder="Enter bank transfer reference"
+    >
+
+    <p>
+        Deposits will remain pending until the actual funds
+        have been verified.
+    </p>
+
+    <button id="submitDepositBtn" type="button">
+        Submit Deposit Record
+    </button>
+
+    <button id="cancelDepositBtn" type="button">
+        Cancel
+    </button>
+
+    <p id="depositMessage"></p>
+
+</div>
+
 
                     <button id="sendMoneyBtn" type="button">
                         <i class="fas fa-paper-plane"></i>
