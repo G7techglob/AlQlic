@@ -248,3 +248,42 @@ if (cancelSendMoneyBtn && sendMoneyPanel) {
     });
 
 }
+
+
+// =====================================
+// WITHDRAW MONEY PANEL
+// =====================================
+
+const withdrawMoneyBtn =
+    document.getElementById("withdrawMoneyBtn");
+
+const withdrawMoneyPanel =
+    document.getElementById("withdrawMoneyPanel");
+
+const cancelWithdrawalBtn =
+    document.getElementById("cancelWithdrawalBtn");
+
+if (withdrawMoneyBtn && withdrawMoneyPanel) {
+
+    withdrawMoneyBtn.addEventListener("click", () => {
+
+        withdrawMoneyPanel.hidden = false;
+
+        withdrawMoneyPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+}
+
+if (cancelWithdrawalBtn && withdrawMoneyPanel) {
+
+    cancelWithdrawalBtn.addEventListener("click", () => {
+
+        withdrawMoneyPanel.hidden = true;
+
+    });
+
+}
