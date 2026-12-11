@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlQlic - Manage General Managers</title>
+
+    <link rel="stylesheet" href="admin-general-managers.css">
+    <link rel="stylesheet" href="theme/theme.css">
+</head>
+
+<body>
+
+    <header class="gm-header">
+        <div>
+            <h1>General Manager Management</h1>
+            <p>AlQlic CEO Administration</p>
+        </div>
+
+        <button id="backToCEO">
+            Back to CEO Dashboard
+        </button>
+    </header>
+
+    <main class="gm-container">
+
+        <section class="gm-welcome">
+            <h2>Manage General Managers</h2>
+
+            <p>
+                Appoint, supervise, activate and manage
+                General Managers across AlQlic.
+            </p>
+
+            <span class="gm-badge">
+                CEO ACCESS ONLY
+            </span>
+        </section>
+
+        <section class="gm-statistics">
+
+            <div class="gm-stat-card">
+                <h3>Total General Managers</h3>
+                <p id="totalGeneralManagers">0</p>
+            </div>
+
+            <div class="gm-stat-card">
+                <h3>Active</h3>
+                <p id="activeGeneralManagers">0</p>
+            </div>
+
+            <div class="gm-stat-card">
+                <h3>Inactive</h3>
+                <p id="inactiveGeneralManagers">0</p>
+            </div>
+
+        </section>
+
+        <section class="gm-section">
+
+            <h2>Appoint General Manager</h2>
+
+            <form id="appointGeneralManagerForm">
+
+                <label for="gmEmail">
+                    User's Registered Email
+                </label>
+
+                <input
+                    type="email"
+                    id="gmEmail"
+                    placeholder="Enter registered email address"
+                    required
+                >
+
+                <label for="gmName">
+                    General Manager Name
+                </label>
+
+                <input
+                    type="text"
+                    id="gmName"
+                    placeholder="Enter full name"
+                    required
+                >
+
+                <label for="gmDepartment">
+                    Department
+                </label>
+
+                <select id="gmDepartment" required>
+                    <option value="">Select Department</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Content Moderation">Content Moderation</option>
+                    <option value="User Support">User Support</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Technical">Technical</option>
+                    <option value="General Administration">General Administration</option>
+                </select>
+
+                <button type="submit" id="appointGMBtn">
+                    Appoint General Manager
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="gm-section">
+
+            <h2>General Managers List</h2>
+
+            <div id="generalManagersList">
+                <p>Loading General Managers...</p>
+            </div>
+
+        </section>
+
+        <p id="generalManagerMessage" class="gm-message"></p>
+
+    </main>
+
+    <script src="theme/theme.js"></script>
+    <script type="module" src="admin-general-managers.js"></script>
+
+</body>
+</html>
