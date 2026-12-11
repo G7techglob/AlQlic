@@ -82,3 +82,54 @@ if (walletBackBtn) {
 }
 
 console.log("AlQlic Platform Wallet JS loaded.");
+
+
+// =====================================
+// VERIFY CEO WALLET ACCESS
+// =====================================
+
+onAuthStateChanged(auth, async (user) => {
+
+    hideAllWalletViews();
+
+    if (!user) {
+        showWalletMessage("Please log in to access the platform wallet.");
+        return;
+    }
+
+    try {
+
+        const adminRef = doc(db, "admins", user.uid);
+        const adminSnap = await getDoc(adminRef);
+
+        if (
+            user.uid === CEO_UID &&
+            adminSnap.exists() &&
+            adminSnap.data().role === "superAdmin" &&
+            adminSnap.data().active === true
+        ) {
+
+            ceoWalletView.hidden = false;
+
+            console.log("CEO wallet access granted.");
+
+        } else {
+
+            walletAccessDenied.hidden = false;
+
+            console.log("Wallet access denied.");
+
+        }
+
+    } catch (error) {
+
+        console.error("Wallet access error:", error);
+
+        walletAccessDenied.hidden = false;
+
+        showWalletMessage("Unable to verify wallet access. Please try again.");
+
+    }
+
+});
+
