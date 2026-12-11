@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AlQlic Central Wallet</title>
+
+    <link rel="stylesheet" href="theme/theme.css">
+    <link rel="stylesheet" href="platform-wallet.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="wallet-header">
+
+        <button id="walletBackBtn" type="button">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <div>
+            <h2>AlQlic Central Wallet</h2>
+            <p>Platform Financial Management</p>
+        </div>
+
+    </header>
+
+
+    <main class="wallet-container">
+
+        <!-- =================================
+             CEO FINANCIAL DASHBOARD
+        ================================== -->
+
+        <section id="ceoWalletView" hidden>
+
+            <div class="wallet-welcome">
+
+                <h2>CEO Financial Dashboard</h2>
+
+                <p>
+                    Monitor and control AlQlic platform finances.
+                </p>
+
+            </div>
+
+
+            <!-- WALLET BALANCE -->
+
+            <div class="wallet-balance-card">
+
+                <span>Total Wallet Balance</span>
+
+                <h1 id="walletBalance">
+                    Loading...
+                </h1>
+
+                <p>NGN - Nigerian Naira</p>
+
+            </div>
+
+
+            <!-- FINANCIAL STATISTICS -->
+
+            <section class="wallet-statistics">
+
+                <div class="wallet-stat-card">
+                    <h3>Total Received</h3>
+                    <p id="totalReceived">Loading...</p>
+                </div>
+
+                <div class="wallet-stat-card">
+                    <h3>Total Sent Out</h3>
+                    <p id="totalSent">Loading...</p>
+                </div>
+
+                <div class="wallet-stat-card">
+                    <h3>Pending Payments</h3>
+                    <p id="pendingPayments">Loading...</p>
+                </div>
+
+                <div class="wallet-stat-card">
+                    <h3>Total Refunds</h3>
+                    <p id="totalRefunds">Loading...</p>
+                </div>
+
+            </section>
+
+
+            <!-- CEO FINANCIAL ACTIONS -->
+
+            <section class="wallet-actions">
+
+                <h2>Financial Operations</h2>
+
+                <button id="loadMoneyBtn" type="button">
+                    <i class="fas fa-plus-circle"></i>
+                    Load Money
+                </button>
+
+                <button id="sendMoneyBtn" type="button">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Money
+                </button>
+
+                <button id="refundMoneyBtn" type="button">
+                    <i class="fas fa-rotate-left"></i>
+                    Manage Refunds
+                </button>
+
+            </section>
+
+
+            <!-- REVENUE SOURCES -->
+
+            <section class="wallet-section">
+
+                <h2>Revenue Sources</h2>
+
+                <div id="revenueSources">
+
+                    Loading revenue information...
+
+                </div>
+
+            </section>
+
+
+            <!-- ALL TRANSACTIONS -->
+
+            <section class="wallet-section">
+
+                <h2>All Financial Transactions</h2>
+
+                <div id="ceoTransactions">
+
+                    Loading transactions...
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             MANAGER PAYMENT DASHBOARD
+        ================================== -->
+
+        <section id="managerWalletView" hidden>
+
+            <div class="wallet-welcome">
+
+                <h2>Payment Management</h2>
+
+                <p>
+                    Review user payments and attend to purchased
+                    AlQlic services.
+                </p>
+
+            </div>
+
+
+            <!-- RESTRICTED FINANCIAL INFORMATION -->
+
+            <div class="restricted-wallet-notice">
+
+                <i class="fas fa-lock"></i>
+
+                <div>
+
+                    <h3>Financial Information Restricted</h3>
+
+                    <p>
+                        Central wallet balances, revenue totals,
+                        withdrawals and outgoing transfers are
+                        accessible only to the CEO Admin.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT MANAGEMENT -->
+
+            <section class="wallet-section">
+
+                <h2>User Payment Transactions</h2>
+
+                <p>
+                    Review verified payments and manage
+                    service requests.
+                </p>
+
+                <div id="managerTransactions">
+
+                    Loading payment transactions...
+
+                </div>
+
+            </section>
+
+
+            <!-- SERVICE REQUESTS -->
+
+            <section class="wallet-section">
+
+                <h2>Service Requests</h2>
+
+                <div id="managerServiceRequests">
+
+                    Loading service requests...
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =================================
+             ACCESS DENIED
+        ================================== -->
+
+        <section id="walletAccessDenied" hidden>
+
+            <div class="access-denied">
+
+                <i class="fas fa-shield-alt"></i>
+
+                <h2>Access Restricted</h2>
+
+                <p>
+                    You are not authorized to access
+                    the AlQlic Central Wallet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <p id="walletMessage" class="wallet-message"></p>
+
+    </main>
+
+
+    <script src="theme/theme.js"></script>
+
+    <script type="module" src="platform-wallet.js"></script>
+
+</body>
+
+</html>
