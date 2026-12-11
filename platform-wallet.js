@@ -171,3 +171,42 @@ document.getElementById("exportWalletReportBtn")?.addEventListener("click", () =
     showComingSoon("Export Financial Report");
 });
 
+
+// =====================================
+// DEPOSIT MONEY PANEL
+// =====================================
+
+const loadMoneyBtn =
+    document.getElementById("loadMoneyBtn");
+
+const loadMoneyPanel =
+    document.getElementById("loadMoneyPanel");
+
+const cancelDepositBtn =
+    document.getElementById("cancelDepositBtn");
+
+if (loadMoneyBtn && loadMoneyPanel) {
+
+    loadMoneyBtn.addEventListener("click", () => {
+
+        loadMoneyPanel.hidden = false;
+
+        loadMoneyPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+}
+
+if (cancelDepositBtn && loadMoneyPanel) {
+
+    cancelDepositBtn.addEventListener("click", () => {
+
+        loadMoneyPanel.hidden = true;
+
+    });
+
+}
+
