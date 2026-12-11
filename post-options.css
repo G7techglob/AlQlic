@@ -164,3 +164,83 @@ body {
   }
 
 }
+
+
+/* =========================================
+   ALQLIC POST OPTIONS - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+/* MAIN PAGE */
+
+body.dark-mode .options-page {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+/* HEADER */
+
+body.dark-mode .options-header {
+    background: #1e1e1e;
+    border-bottom-color: #333;
+}
+
+body.dark-mode .options-header h2 {
+    color: #ffffff;
+}
+
+/* CLOSE BUTTON */
+
+body.dark-mode #closeBtn {
+    color: #ffffff;
+}
+
+body.dark-mode #closeBtn:hover {
+    background: #333;
+}
+
+/* POST INFORMATION */
+
+body.dark-mode #postInfo {
+    background: #1e1e1e;
+    border-bottom-color: #333;
+}
+
+body.dark-mode #postInfo p {
+    color: #bdbdbd;
+}
+
+/* OPTIONS LIST */
+
+body.dark-mode .options-list {
+    background: #1e1e1e;
+}
+
+body.dark-mode .option-btn {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .option-btn:hover {
+    background: #2c2c2c;
+}
+
+body.dark-mode .option-btn:active {
+    background: #383838;
+}
+
+/* OPTION ICONS */
+
+body.dark-mode .option-icon {
+    color: #ffffff;
+}
+
+/* DANGEROUS ACTIONS */
+
+body.dark-mode .option-danger {
+    color: #ff6b6b;
+}
