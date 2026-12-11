@@ -327,3 +327,245 @@ if (cancelRefundBtn && refundMoneyPanel) {
     });
 
 }
+
+
+// =====================================
+// REFUND MANAGEMENT PANEL
+// =====================================
+
+const refundMoneyBtn =
+    document.getElementById("refundMoneyBtn");
+
+const refundMoneyPanel =
+    document.getElementById("refundMoneyPanel");
+
+const cancelRefundBtn =
+    document.getElementById("cancelRefundBtn");
+
+if (refundMoneyBtn && refundMoneyPanel) {
+
+    refundMoneyBtn.addEventListener("click", () => {
+
+        refundMoneyPanel.hidden = false;
+
+        refundMoneyPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+}
+
+if (cancelRefundBtn && refundMoneyPanel) {
+
+    cancelRefundBtn.addEventListener("click", () => {
+
+        refundMoneyPanel.hidden = true;
+
+    });
+
+}
+
+
+// =====================================
+// TRANSACTION HISTORY
+// =====================================
+
+const viewTransactionsBtn =
+    document.getElementById("viewTransactionsBtn");
+
+const ceoTransactions =
+    document.getElementById("ceoTransactions");
+
+if (viewTransactionsBtn && ceoTransactions) {
+
+    viewTransactionsBtn.addEventListener("click", () => {
+
+        ceoTransactions.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        showWalletMessage(
+            "Transaction history section opened."
+        );
+
+    });
+
+}
+
+
+// =====================================
+// EXPORT FINANCIAL REPORT
+// =====================================
+
+const exportWalletReportBtn =
+    document.getElementById("exportWalletReportBtn");
+
+if (exportWalletReportBtn) {
+
+    exportWalletReportBtn.addEventListener("click", () => {
+
+        const reportData = [
+            ["AlQlic Central Wallet Financial Report"],
+            ["Generated", new Date().toLocaleString()],
+            [],
+            ["Financial Item", "Displayed Value"],
+            ["Wallet Balance", document.getElementById("walletBalance")?.textContent || "Not loaded"],
+            ["Total Received", document.getElementById("totalReceived")?.textContent || "Not loaded"],
+            ["Total Sent", document.getElementById("totalSent")?.textContent || "Not loaded"],
+            ["Pending Payments", document.getElementById("pendingPayments")?.textContent || "Not loaded"],
+            ["Total Refunds", document.getElementById("totalRefunds")?.textContent || "Not loaded"]
+        ];
+
+        const csv = reportData.map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "AlQlic-Wallet-Report.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showWalletMessage(
+            "Financial report downloaded. Check your Downloads folder."
+        );
+
+    });
+
+}
+
+
+
+// =====================================
+// EXPORT FINANCIAL REPORT
+// =====================================
+
+const exportWalletReportBtn =
+    document.getElementById("exportWalletReportBtn");
+
+if (exportWalletReportBtn) {
+
+    exportWalletReportBtn.addEventListener("click", () => {
+
+        const reportData = [
+            ["AlQlic Central Wallet Financial Report"],
+            ["Generated", new Date().toLocaleString()],
+            [],
+            ["Financial Item", "Displayed Value"],
+            ["Wallet Balance", document.getElementById("walletBalance")?.textContent || "Not loaded"],
+            ["Total Received", document.getElementById("totalReceived")?.textContent || "Not loaded"],
+            ["Total Sent", document.getElementById("totalSent")?.textContent || "Not loaded"],
+            ["Pending Payments", document.getElementById("pendingPayments")?.textContent || "Not loaded"],
+            ["Total Refunds", document.getElementById("totalRefunds")?.textContent || "Not loaded"]
+        ];
+
+        const csv = reportData.map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "AlQlic-Wallet-Report.csv";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showWalletMessage(
+            "Financial report downloaded. Check your Downloads folder."
+        );
+
+    });
+
+}
+
+
+// =====================================
+// MANAGER PAYMENT RECORDS
+// =====================================
+
+const viewPaymentRecordsBtn =
+    document.getElementById("viewPaymentRecordsBtn");
+
+const managerTransactions =
+    document.getElementById("managerTransactions");
+
+if (viewPaymentRecordsBtn && managerTransactions) {
+
+    viewPaymentRecordsBtn.addEventListener("click", () => {
+
+        managerTransactions.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        showWalletMessage(
+            "Manager payment records section opened."
+        );
+
+    });
+
+}
+
+
+
+// =====================================
+// MANAGER SERVICE REQUESTS
+// =====================================
+
+const viewServiceRequestsBtn =
+    document.getElementById("viewServiceRequestsBtn");
+
+const managerServiceRequests =
+    document.getElementById("managerServiceRequests");
+
+if (viewServiceRequestsBtn && managerServiceRequests) {
+
+    viewServiceRequestsBtn.addEventListener("click", () => {
+
+        managerServiceRequests.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        showWalletMessage(
+            "Manager service requests section opened."
+        );
+
+    });
+
+}
+
+
+
