@@ -210,3 +210,41 @@ if (cancelDepositBtn && loadMoneyPanel) {
 
 }
 
+
+// =====================================
+// SEND MONEY PANEL
+// =====================================
+
+const sendMoneyBtn =
+    document.getElementById("sendMoneyBtn");
+
+const sendMoneyPanel =
+    document.getElementById("sendMoneyPanel");
+
+const cancelSendMoneyBtn =
+    document.getElementById("cancelSendMoneyBtn");
+
+if (sendMoneyBtn && sendMoneyPanel) {
+
+    sendMoneyBtn.addEventListener("click", () => {
+
+        sendMoneyPanel.hidden = false;
+
+        sendMoneyPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+}
+
+if (cancelSendMoneyBtn && sendMoneyPanel) {
+
+    cancelSendMoneyBtn.addEventListener("click", () => {
+
+        sendMoneyPanel.hidden = true;
+
+    });
+
+}
