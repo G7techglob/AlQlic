@@ -1,0 +1,271 @@
+
+/* ================================
+   GENERAL MANAGERS ADMIN PAGE
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #262626;
+}
+
+/* HEADER */
+
+.gm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #ff4d6d;
+    color: #fff;
+}
+
+.gm-header h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+}
+
+.gm-header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.gm-header button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #fff;
+    color: #ff4d6d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MAIN CONTAINER */
+
+.gm-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 18px 35px;
+}
+
+/* WELCOME */
+
+.gm-welcome {
+    padding: 23px;
+    margin-bottom: 22px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.gm-welcome h2 {
+    margin-top: 0;
+}
+
+.gm-welcome p {
+    line-height: 1.6;
+    color: #666;
+}
+
+.gm-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #ffe5eb;
+    color: #d92f53;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* STATISTICS */
+
+.gm-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.gm-stat-card {
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.gm-stat-card h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #666;
+}
+
+.gm-stat-card p {
+    margin: 0;
+    font-size: 27px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* SECTIONS */
+
+.gm-section {
+    padding: 23px;
+    margin-bottom: 22px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.gm-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* FORM */
+
+#appointGeneralManagerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#appointGeneralManagerForm label {
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#appointGeneralManagerForm input,
+#appointGeneralManagerForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    color: #262626;
+    font-size: 15px;
+    outline: none;
+}
+
+#appointGeneralManagerForm input:focus,
+#appointGeneralManagerForm select:focus {
+    border-color: #ff4d6d;
+}
+
+#appointGMBtn {
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#appointGMBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* GENERAL MANAGER LIST */
+
+#generalManagersList {
+    overflow-x: auto;
+}
+
+.gm-manager-card {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+}
+
+.gm-manager-card h3 {
+    margin: 0 0 8px;
+}
+
+.gm-manager-card p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.gm-message {
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #121212;
+    color: #fff;
+}
+
+body.dark-mode .gm-welcome,
+body.dark-mode .gm-stat-card,
+body.dark-mode .gm-section {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+body.dark-mode .gm-welcome p,
+body.dark-mode .gm-stat-card h3,
+body.dark-mode .gm-manager-card p {
+    color: #bbb;
+}
+
+body.dark-mode .gm-manager-card {
+    border-color: #444;
+}
+
+body.dark-mode #appointGeneralManagerForm input,
+body.dark-mode #appointGeneralManagerForm select {
+    background: #292929;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode .gm-badge {
+    background: #512432;
+    color: #ff9bad;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .gm-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gm-header h1 {
+        font-size: 20px;
+    }
+
+    .gm-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .gm-container {
+        margin-top: 15px;
+        padding: 0 12px 25px;
+    }
+
+    .gm-section,
+    .gm-welcome {
+        padding: 17px;
+    }
+}
