@@ -133,3 +133,41 @@ onAuthStateChanged(auth, async (user) => {
 
 });
 
+
+
+// =====================================
+// CEO WALLET BUTTON CONTROLS
+// =====================================
+
+function showComingSoon(feature) {
+
+    showWalletMessage(
+        feature + " is not connected yet. We will implement it next."
+    );
+
+}
+
+document.getElementById("loadMoneyBtn")?.addEventListener("click", () => {
+    showComingSoon("Load Money");
+});
+
+document.getElementById("sendMoneyBtn")?.addEventListener("click", () => {
+    showComingSoon("Send Money");
+});
+
+document.getElementById("withdrawMoneyBtn")?.addEventListener("click", () => {
+    showComingSoon("Withdraw Money");
+});
+
+document.getElementById("refundMoneyBtn")?.addEventListener("click", () => {
+    showComingSoon("Manage Refunds");
+});
+
+document.getElementById("viewTransactionsBtn")?.addEventListener("click", () => {
+    showComingSoon("Transaction History");
+});
+
+document.getElementById("exportWalletReportBtn")?.addEventListener("click", () => {
+    showComingSoon("Export Financial Report");
+});
+
