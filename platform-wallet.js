@@ -287,3 +287,43 @@ if (cancelWithdrawalBtn && withdrawMoneyPanel) {
     });
 
 }
+
+
+
+// =====================================
+// REFUND MANAGEMENT PANEL
+// =====================================
+
+const refundMoneyBtn =
+    document.getElementById("refundMoneyBtn");
+
+const refundMoneyPanel =
+    document.getElementById("refundMoneyPanel");
+
+const cancelRefundBtn =
+    document.getElementById("cancelRefundBtn");
+
+if (refundMoneyBtn && refundMoneyPanel) {
+
+    refundMoneyBtn.addEventListener("click", () => {
+
+        refundMoneyPanel.hidden = false;
+
+        refundMoneyPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    });
+
+}
+
+if (cancelRefundBtn && refundMoneyPanel) {
+
+    cancelRefundBtn.addEventListener("click", () => {
+
+        refundMoneyPanel.hidden = true;
+
+    });
+
+}
