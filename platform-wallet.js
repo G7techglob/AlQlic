@@ -1,0 +1,84 @@
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// =====================================
+// ALQLIC PLATFORM WALLET
+// =====================================
+
+// Page elements
+const ceoWalletView =
+    document.getElementById("ceoWalletView");
+
+const managerWalletView =
+    document.getElementById("managerWalletView");
+
+const walletAccessDenied =
+    document.getElementById("walletAccessDenied");
+
+const walletMessage =
+    document.getElementById("walletMessage");
+
+const walletBackBtn =
+    document.getElementById("walletBackBtn");
+
+// CEO UID
+const CEO_UID =
+    "6YUXXXZSHLdZ1JCiYxvEmf2btg83";
+
+// =====================================
+// DISPLAY MESSAGE
+// =====================================
+
+function showWalletMessage(message) {
+
+    if (!walletMessage) return;
+
+    walletMessage.textContent = message;
+    walletMessage.hidden = false;
+
+}
+
+// =====================================
+// HIDE ALL WALLET VIEWS
+// =====================================
+
+function hideAllWalletViews() {
+
+    if (ceoWalletView) {
+        ceoWalletView.hidden = true;
+    }
+
+    if (managerWalletView) {
+        managerWalletView.hidden = true;
+    }
+
+    if (walletAccessDenied) {
+        walletAccessDenied.hidden = true;
+    }
+
+}
+
+// =====================================
+// BACK BUTTON
+// =====================================
+
+if (walletBackBtn) {
+
+    walletBackBtn.addEventListener("click", () => {
+
+        window.history.back();
+
+    });
+
+}
+
+console.log("AlQlic Platform Wallet JS loaded.");
