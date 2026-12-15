@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlQlic Verification Centre</title>
+
+    <link rel="stylesheet" href="admin-verifications.css">
+</head>
+
+<body>
+
+    <header class="verification-header">
+
+        <div>
+            <h1>AlQlic Verification Centre</h1>
+            <p>Verified Pages Administration</p>
+        </div>
+
+        <button id="backBtn">Back to Dashboard</button>
+
+    </header>
+
+
+    <main class="verification-container">
+
+        <section class="verification-welcome">
+
+            <h2>Verification Management</h2>
+
+            <p>
+                Review applications, manage subscriptions,
+                approve verified pages and monitor renewals.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="statistics-grid">
+
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <p id="totalApplications">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Applications</h3>
+                <p id="pendingApplications">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Verified Pages</h3>
+                <p id="verifiedPages">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Expired Subscriptions</h3>
+                <p id="expiredSubscriptions">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION MANAGEMENT -->
+
+        <section class="verification-section">
+
+            <h2>Verification Applications</h2>
+
+            <div class="verification-filters">
+
+                <select id="applicationFilter">
+                    <option value="all">All Applications</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="searchApplication"
+                    placeholder="Search username or email"
+                >
+
+            </div>
+
+            <div id="applicationsContainer">
+
+                <p>Loading verification applications...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBSCRIPTION MANAGEMENT -->
+
+        <section class="verification-section">
+
+            <h2>Subscription Management</h2>
+
+            <div class="subscription-grid">
+
+                <div class="subscription-card">
+                    <h3>Monthly Verification</h3>
+                    <p>Manage monthly verification subscriptions.</p>
+                    <button id="monthlySettingsBtn">
+                        Monthly Settings
+                    </button>
+                </div>
+
+                <div class="subscription-card">
+                    <h3>Annual Verification</h3>
+                    <p>Manage annual verification subscriptions.</p>
+                    <button id="annualSettingsBtn">
+                        Annual Settings
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VERIFICATION SETTINGS -->
+
+        <section class="verification-section">
+
+            <h2>Verification Settings</h2>
+
+            <div class="settings-card">
+
+                <label for="monthlyPrice">
+                    Monthly Subscription Price
+                </label>
+
+                <input
+                    type="number"
+                    id="monthlyPrice"
+                    min="0"
+                    placeholder="Enter monthly price"
+                >
+
+                <label for="annualPrice">
+                    Annual Subscription Price
+                </label>
+
+                <input
+                    type="number"
+                    id="annualPrice"
+                    min="0"
+                    placeholder="Enter annual price"
+                >
+
+                <button id="savePricesBtn">
+                    Save Subscription Prices
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <p id="verificationMessage"></p>
+
+    </main>
+
+
+    <script type="module" src="admin-verifications.js"></script>
+
+</body>
+</html>
