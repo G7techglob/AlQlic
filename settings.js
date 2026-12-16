@@ -439,3 +439,14 @@ if (creatorMonetization) {
         window.location.href = "creators.html";
     });
 }
+
+
+// GET ALQLIC VERIFIED
+const getAlQlicVerified =
+    document.getElementById("getAlQlicVerified");
+
+if (getAlQlicVerified) {
+    getAlQlicVerified.addEventListener("click", () => {
+        window.location.href = "get-verified.html";
+    });
+}
