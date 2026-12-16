@@ -134,3 +134,44 @@ body {
         font-size: 19px;
     }
 }
+
+
+/* ================================
+   ALQLIC VERIFICATION DARK MODE
+================================ */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .verification-header,
+body.dark-mode .verification-intro,
+body.dark-mode .verification-requirements,
+body.dark-mode .plan-card {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-color: #333333;
+}
+
+body.dark-mode .verification-header {
+    border-bottom: 1px solid #333333;
+}
+
+body.dark-mode #backBtn {
+    color: #ffffff;
+}
+
+body.dark-mode .verification-intro p,
+body.dark-mode .verification-requirements ul {
+    color: #cccccc;
+}
+
+body.dark-mode .plan-card p {
+    color: #5bd58a;
+}
+
+body.dark-mode #verificationMessage {
+    color: #ffffff;
+}
+
