@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Get Verified - AlQlic</title>
+
+    <link rel="stylesheet" href="get-verified.css">
+</head>
+
+<body>
+
+    <header class="verification-header">
+        <button id="backBtn" type="button">← Back</button>
+        <h1>Get Verified</h1>
+    </header>
+
+    <main class="verification-container">
+
+        <section class="verification-intro">
+            <div class="verification-badge">
+                <span>✓</span>
+            </div>
+
+            <h2>Get your AlQlic verification badge</h2>
+
+            <p>
+                Build trust and let other users know that your
+                account has been officially verified by AlQlic.
+            </p>
+        </section>
+
+        <section class="verification-requirements">
+            <h3>Before you apply</h3>
+
+            <ul>
+                <li>Your account must be genuine.</li>
+                <li>Your profile information must be complete.</li>
+                <li>You must follow AlQlic community guidelines.</li>
+                <li>Your application must pass AlQlic review.</li>
+            </ul>
+        </section>
+
+        <section class="verification-plans">
+            <h3>Choose your verification plan</h3>
+
+            <div class="plan-card">
+                <h4>Monthly</h4>
+                <p id="monthlyPrice">Loading price...</p>
+                <button id="monthlyPlanBtn" type="button">
+                    Choose Monthly
+                </button>
+            </div>
+
+            <div class="plan-card">
+                <h4>Annual</h4>
+                <p id="annualPrice">Loading price...</p>
+                <button id="annualPlanBtn" type="button">
+                    Choose Annual
+                </button>
+            </div>
+        </section>
+
+        <p id="verificationMessage" role="status"></p>
+
+    </main>
+
+    <script type="module" src="get-verified.js"></script>
+
+</body>
+</html>
