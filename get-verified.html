@@ -7,86 +7,232 @@
 
     <title>Get Verified - AlQlic</title>
 
-   <link rel="stylesheet" href="theme/theme.css">
-<link rel="stylesheet" href="get-verified.css">
+    <link rel="stylesheet" href="theme/theme.css">
+    <link rel="stylesheet" href="get-verified.css">
 </head>
 
 <body>
 
-    <header class="verification-header">
-        <button id="backBtn" type="button">← Back</button>
-        <h1>Get Verified</h1>
-    </header>
+<header class="verification-header">
+    <button id="backBtn" type="button">← Back</button>
+    <h1>Get Verified</h1>
+</header>
 
-    <main class="verification-container">
+<main class="verification-container">
 
-        <section class="verification-intro">
-            
-   <div class="verification-badge">
-    <svg
-        viewBox="0 0 48 48"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label="AlQlic verified badge"
-    >
-        <path
-            d="M24 1 L27.94 4.19 L32.8 2.75 L35.22 7.2 L40.26 7.74 L40.8 12.78 L45.25 15.2 L43.81 20.06 L47 24 L43.81 27.94 L45.25 32.8 L40.8 35.22 L40.26 40.26 L35.22 40.8 L32.8 45.25 L27.94 43.81 L24 47 L20.06 43.81 L15.2 45.25 L12.78 40.8 L7.74 40.26 L7.2 35.22 L2.75 32.8 L4.19 27.94 L1 24 L4.19 20.06 L2.75 15.2 L7.2 12.78 L7.74 7.74 L12.78 7.2 L15.2 2.75 L20.06 4.19 Z"
-            fill="#25A653"
-        />
+    <section class="verification-intro">
 
-        <path
-            d="M14 24 L21 31 L35 16"
-            fill="none"
-            stroke="#ffffff"
-            stroke-width="4.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-        />
-    </svg>
-</div>
-       
+        <div class="verification-badge">
+            <svg viewBox="0 0 48 48"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-label="AlQlic verified badge">
 
-            <h2>Get your AlQlic verification badge</h2>
+                <path
+                    d="M24 1 L27.94 4.19 L32.8 2.75 L35.22 7.2 L40.26 7.74 L40.8 12.78 L45.25 15.2 L43.81 20.06 L47 24 L43.81 27.94 L45.25 32.8 L40.8 35.22 L40.26 40.26 L35.22 40.8 L32.8 45.25 L27.94 43.81 L24 47 L20.06 43.81 L15.2 45.25 L12.78 40.8 L7.74 40.26 L7.2 35.22 L2.75 32.8 L4.19 27.94 L1 24 L4.19 20.06 L2.75 15.2 L7.2 12.78 L7.74 7.74 L12.78 7.2 L15.2 2.75 L20.06 4.19 Z"
+                    fill="#25A653"/>
 
-            <p>
-                Build trust and let other users know that your
-                account has been officially verified by AlQlic.
-            </p>
-        </section>
+                <path
+                    d="M14 24 L21 31 L35 16"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+        </div>
 
-        <section class="verification-requirements">
-            <h3>Before you apply</h3>
+        <h2>Get your AlQlic verification badge</h2>
 
-            <ul>
-                <li>Your account must be genuine.</li>
-                <li>Your profile information must be complete.</li>
-                <li>You must follow AlQlic community guidelines.</li>
-                <li>Your application must pass AlQlic review.</li>
-            </ul>
-        </section>
+        <p>
+            Verify your identity and build trust with the
+            AlQlic community.
+        </p>
 
-        <section class="verification-plans">
-            <h3>Choose your verification plan</h3>
+    </section>
 
-            <div class="plan-card">
-                <h4>Monthly</h4>
-                <p id="monthlyPrice">Loading price...</p>
-                <button id="monthlyPlanBtn" type="button">
-                    Choose Monthly
+
+    <section class="verification-requirements">
+
+        <h3>Before you apply</h3>
+
+        <ul>
+            <li>Your account must be genuine.</li>
+            <li>Your profile information must be complete.</li>
+            <li>You must follow AlQlic community guidelines.</li>
+            <li>You must provide a valid government-issued ID.</li>
+            <li>Your application must pass AlQlic review.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- SUBSCRIPTION PLANS -->
+
+    <section class="verification-plans">
+
+        <h3>Choose your verification plan</h3>
+
+        <div class="plan-card">
+
+            <h4>Monthly</h4>
+
+            <p id="monthlyPrice">Loading price...</p>
+
+            <button id="monthlyPlanBtn" type="button">
+                Choose Monthly
+            </button>
+
+        </div>
+
+        <div class="plan-card">
+
+            <h4>Annual</h4>
+
+            <p id="annualPrice">Loading price...</p>
+
+            <button id="annualPlanBtn" type="button">
+                Choose Annual
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- IDENTITY APPLICATION -->
+
+    <section class="verification-section" id="identityApplication">
+
+        <h3>Identity Verification Application</h3>
+
+        <p>
+            Provide your legal information exactly as it appears
+            on your government-issued identity document.
+        </p>
+
+        <form id="verificationForm">
+
+            <label for="legalName">Full Legal Name</label>
+
+            <input
+                type="text"
+                id="legalName"
+                name="legalName"
+                autocomplete="name"
+                maxlength="120"
+                required
+                placeholder="Enter your full legal name">
+
+
+            <label for="dateOfBirth">Date of Birth</label>
+
+            <input
+                type="date"
+                id="dateOfBirth"
+                name="dateOfBirth"
+                required>
+
+
+            <label for="countryOfIssue">Country of Issue</label>
+
+            <select
+                id="countryOfIssue"
+                name="countryOfIssue"
+                required>
+
+                <option value="">Select your country</option>
+
+            </select>
+
+
+            <label for="documentType">Government ID Type</label>
+
+            <select
+                id="documentType"
+                name="documentType"
+                required>
+
+                <option value="">Select document type</option>
+                <option value="national_id">National Identity Card</option>
+                <option value="passport">International Passport</option>
+                <option value="drivers_license">Driver's Licence</option>
+                <option value="residence_permit">Government Residence Permit</option>
+                <option value="other">Other Government-Issued ID</option>
+
+            </select>
+
+
+            <label for="documentNumber">
+                Identity Document Number
+            </label>
+
+            <input
+                type="text"
+                id="documentNumber"
+                name="documentNumber"
+                maxlength="60"
+                autocomplete="off"
+                required
+                placeholder="Enter document number">
+
+
+            <div class="identity-upload-notice">
+
+                <h4>Identity Document Upload</h4>
+
+                <p>
+                    Secure identity document uploads will become
+                    available when AlQlic's private document storage
+                    and access controls are configured.
+                </p>
+
+                <p>
+                    Do not send identity documents through chat,
+                    email or public posts.
+                </p>
+
+                <button type="button" disabled>
+                    ID Upload Coming Soon
                 </button>
+
             </div>
 
-            <div class="plan-card">
-                <h4>Annual</h4>
-                <p id="annualPrice">Loading price...</p>
-                <button id="annualPlanBtn" type="button">
-                    Choose Annual
-                </button>
+
+            <div class="verification-consent">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        id="identityConsent"
+                        required>
+
+                    I confirm that the information I provide is
+                    accurate and that I am authorised to submit
+                    this identity document for verification.
+                </label>
+
             </div>
-        </section>
 
-        <p id="verificationMessage" role="status"></p>
 
-    </main>
+            <p id="applicationMessage" role="status"></p>
+
+            <button
+                type="submit"
+                id="submitVerificationBtn"
+                disabled>
+
+                Submit Verification Application
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <p id="verificationMessage" role="status"></p>
+
+</main>
+
 <script src="theme/theme.js"></script>
 <script type="module" src="get-verified.js"></script>
 
