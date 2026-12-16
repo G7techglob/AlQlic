@@ -52,24 +52,7 @@ body {
     text-align: center;
 }
 
-.verification-badge {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 15px;
-    background: #087a35;
-    color: #ffffff;
-    clip-path: polygon(
-        50% 2%, 61% 25%, 83% 12%, 75% 37%,
-        98% 50%, 75% 63%, 83% 88%, 61% 75%,
-        50% 98%, 39% 75%, 17% 88%, 25% 63%,
-        2% 50%, 25% 37%, 17% 12%, 39% 25%
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 25px;
-    font-weight: bold;
-}
+
 
 .verification-intro h2 {
     font-size: 22px;
