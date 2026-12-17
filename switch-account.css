@@ -177,3 +177,63 @@ button{
     color:#333;
 
 }
+
+/* =========================================
+   ALQLIC SWITCH ACCOUNT - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .container {
+    background: #121212 !important;
+}
+
+body.dark-mode .header {
+    background: #1e1e1e !important;
+    border-bottom: 1px solid #333 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .header h2 {
+    color: #fff !important;
+}
+
+body.dark-mode .icon-btn,
+body.dark-mode .material-icons {
+    color: #fff !important;
+}
+
+body.dark-mode .card {
+    background: #1e1e1e !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .card h3,
+body.dark-mode .account-box h4 {
+    color: #fff !important;
+}
+
+body.dark-mode .account-box p {
+    color: #aaa !important;
+}
+
+body.dark-mode .account-box img {
+    border: 2px solid #444;
+}
+
+body.dark-mode #addAccountBtn {
+    background: #ff4d6d !important;
+    color: #fff !important;
+}
+
+body.dark-mode #logoutBtn {
+    background: #333 !important;
+    color: #fff !important;
+}
+
+body.dark-mode #savedAccountsList {
+    color: #f1f1f1 !important;
+}
