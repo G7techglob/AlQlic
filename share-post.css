@@ -451,3 +451,94 @@ body {
     }
 
 }
+
+/* =========================================
+   ALQLIC SHARE POST - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: transparent !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .share-sheet {
+    background: #1e1e1e !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .sheet-header {
+    border-bottom-color: #383838 !important;
+}
+
+body.dark-mode .sheet-header h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .section-title {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .share-option {
+    background: transparent !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .share-option:hover {
+    background: #303030 !important;
+}
+
+body.dark-mode .share-option:active {
+    background: #383838 !important;
+}
+
+body.dark-mode .share-sheet hr {
+    border-top-color: #383838 !important;
+}
+
+body.dark-mode .cancel-btn {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .cancel-btn:hover {
+    background: #444444 !important;
+}
+
+body.dark-mode .cancel-btn:active {
+    background: #505050 !important;
+}
+
+body.dark-mode .sheet-handle {
+    background: #666666 !important;
+}
+
+body.dark-mode .share-sheet::-webkit-scrollbar-thumb {
+    background: #555555 !important;
+}
+
+/* Default icons become visible in dark mode */
+body.dark-mode #emailBtn i,
+body.dark-mode #groupBtn i,
+body.dark-mode #chatBtn i,
+body.dark-mode #repostBtn i,
+body.dark-mode #copyLinkBtn i,
+body.dark-mode #copyTextBtn i,
+body.dark-mode #saveBtn i,
+body.dark-mode #pinBtn i,
+body.dark-mode #downloadBtn i,
+body.dark-mode #hideBtn i {
+    color: #dddddd !important;
+}
+
+/* Keep report option red */
+body.dark-mode .share-option.danger {
+    color: #ff7777 !important;
+}
+
+body.dark-mode .share-option.danger i {
+    color: #ff7777 !important;
+}
+
+body.dark-mode .share-option.danger:hover {
+    background: #3a2222 !important;
+}
