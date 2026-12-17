@@ -199,3 +199,91 @@ body {
         height: 48px;
     }
 }
+
+
+/* =================================
+   ALQLIC FOLLOWERS PAGE DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .followers-page {
+    background: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .followers-header {
+    background: #1e1e1e !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .header-title h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .header-title span {
+    color: #aaa !important;
+}
+
+body.dark-mode .header-btn {
+    background: #292929 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .header-btn:hover {
+    background: #3a252b !important;
+    color: #ff8097 !important;
+}
+
+body.dark-mode .search-container {
+    background: #121212 !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode #followersSearch {
+    background: #292929 !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+body.dark-mode #followersSearch::placeholder {
+    color: #aaa !important;
+}
+
+body.dark-mode #followersSearch:focus {
+    background: #333 !important;
+    border-color: #ff6b88 !important;
+}
+
+body.dark-mode .follower-card {
+    background: #121212 !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .follower-card:hover {
+    background: #1e1e1e !important;
+}
+
+body.dark-mode .follower-info h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .follower-info p {
+    color: #aaa !important;
+}
+
+body.dark-mode .follower-info a {
+    color: #60a5fa !important;
+}
+
+body.dark-mode .follower-btn {
+    background: #ff4d6d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .empty-followers {
+    color: #aaa !important;
+}
