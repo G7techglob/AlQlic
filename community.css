@@ -1,57 +1,165 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+
+/* =========================================
+   ALQLIC COMMUNITY GUIDELINES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    font-family: Arial, sans-serif;
-    background:#f8f9fa;
-    color:#333;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: block;
+    width: fit-content;
+    margin: 15px;
+    padding: 10px 18px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #e63e5c;
 }
 
 /* HEADER */
-.header{
-    background:#ff4d6d;
-    color:white;
-    text-align:center;
-    padding:50px 20px;
+
+.header {
+    background: #ff4d6d;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
 }
 
-.header h1{
-    font-size:2rem;
+.header h1 {
+    font-size: 2rem;
 }
 
-.header p{
-    margin-top:10px;
+.header p {
+    margin-top: 10px;
+    line-height: 1.6;
 }
 
 /* CONTAINER */
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
 }
 
 /* CARDS */
-.card{
-    background:white;
-    padding:20px;
-    margin-top:15px;
-    border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.card h2{
-    color:#ff4d6d;
-    margin-bottom:8px;
+.card h2 {
+    color: #ff4d6d;
+    margin-bottom: 8px;
+}
+
+.card p {
+    line-height: 1.7;
 }
 
 /* FOOTER */
-.footer{
-    text-align:center;
-    padding:20px;
-    background:#222;
-    color:white;
-    margin-top:30px;
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #222;
+    color: white;
+    margin-top: 30px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+    color-scheme: dark;
+}
+
+body.dark-mode .header {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #383838;
+}
+
+body.dark-mode .header h1,
+body.dark-mode .header p {
+    color: #ffffff !important;
+}
+
+body.dark-mode .card {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .card h2 {
+    color: #ff6b88 !important;
+}
+
+body.dark-mode .card p {
+    color: #cccccc !important;
+}
+
+body.dark-mode .footer {
+    background: #181818 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .back-btn {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #555 !important;
+}
+
+body.dark-mode .back-btn:hover {
+    background: #383838 !important;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 35px 15px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 18px;
+    }
 }
