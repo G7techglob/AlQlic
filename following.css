@@ -207,3 +207,97 @@ body {
         height: 48px;
     }
 }
+
+
+/* =================================
+   ALQLIC FOLLOWING PAGE DARK MODE
+================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .following-page {
+    background: #121212 !important;
+    color: #f1f1f1 !important;
+}
+
+body.dark-mode .following-header {
+    background: #1e1e1e !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .header-title h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .header-title span {
+    color: #aaa !important;
+}
+
+body.dark-mode .header-btn {
+    background: #292929 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .header-btn:hover {
+    background: #3a252b !important;
+    color: #ff8097 !important;
+}
+
+body.dark-mode .search-container {
+    background: #121212 !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode #followingSearch {
+    background: #292929 !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+body.dark-mode #followingSearch::placeholder {
+    color: #aaa !important;
+}
+
+body.dark-mode #followingSearch:focus {
+    background: #333 !important;
+    border-color: #ff6b88 !important;
+}
+
+body.dark-mode .following-card {
+    background: #121212 !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+body.dark-mode .following-card:hover {
+    background: #1e1e1e !important;
+}
+
+body.dark-mode .following-info h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .following-info p {
+    color: #aaa !important;
+}
+
+body.dark-mode .following-info a {
+    color: #60a5fa !important;
+}
+
+body.dark-mode .following-btn {
+    background: #292929 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .following-btn:hover {
+    background: #3a252b !important;
+    color: #ff8097 !important;
+}
+
+body.dark-mode .empty-following {
+    color: #aaa !important;
+}
+
