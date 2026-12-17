@@ -1,6 +1,14 @@
 
+/* =========================================
+   ALQLIC BLOCK USER
+   COMPLETE CSS
+========================================= */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
@@ -9,13 +17,23 @@ body {
     font-family: Arial, sans-serif;
     background: #f5f5f5;
     color: #222;
+    transition: background 0.2s ease, color 0.2s ease;
 }
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
 .block-container {
     width: 100%;
     min-height: 100vh;
     padding: 20px;
+    background: #f5f5f5;
 }
+
+/* =========================================
+   BACK BUTTON
+========================================= */
 
 .back-btn {
     border: none;
@@ -25,6 +43,10 @@ body {
     color: #333;
     padding: 10px;
 }
+
+/* =========================================
+   BLOCK CARD
+========================================= */
 
 .block-card {
     width: 100%;
@@ -45,10 +67,16 @@ body {
 .block-card h1 {
     font-size: 25px;
     margin: 10px 0 20px;
+    color: #222;
 }
+
+/* =========================================
+   USER INFORMATION
+========================================= */
 
 #userInfo {
     margin: 20px 0;
+    color: #222;
 }
 
 #userInfo img {
@@ -63,12 +91,20 @@ body {
     font-size: 19px;
 }
 
+/* =========================================
+   WARNING TEXT
+========================================= */
+
 .warning-text {
     color: #666;
     font-size: 14px;
     line-height: 1.6;
     margin: 25px 0;
 }
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 #confirmBlockBtn,
 .cancel-btn {
@@ -97,10 +133,18 @@ body {
     color: #333;
 }
 
+/* =========================================
+   STATUS MESSAGE
+========================================= */
+
 #statusMessage {
     font-size: 14px;
     margin-top: 15px;
 }
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
     .block-card {
@@ -109,76 +153,65 @@ body {
     }
 }
 
-
-
 /* =========================================
    ALQLIC BLOCK USER — DARK MODE
 ========================================= */
 
 body.dark-mode {
-    background: #121212;
-    color: #f1f1f1;
+    background: #121212 !important;
+    color: #ffffff !important;
+    color-scheme: dark;
 }
 
-/* Main container */
 body.dark-mode .block-container {
-    background: #121212;
+    background: #121212 !important;
 }
 
-/* Back button */
 body.dark-mode .back-btn {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
-/* Block card */
 body.dark-mode .block-card {
-    background: #1e1e1e;
-    color: #f1f1f1;
+    background: #1e1e1e !important;
+    color: #ffffff !important;
     box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
 }
 
-/* Heading */
 body.dark-mode .block-card h1 {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
-/* User information */
 body.dark-mode #userInfo {
-    color: #f1f1f1;
+    color: #ffffff !important;
 }
 
 body.dark-mode #userInfo h3 {
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
-/* Warning text */
+body.dark-mode #userInfo p {
+    color: #cccccc !important;
+}
+
 body.dark-mode .warning-text {
-    color: #bbbbbb;
+    color: #bbbbbb !important;
 }
 
-/* Confirm button */
 body.dark-mode #confirmBlockBtn {
-    background: #e53935;
-    color: #ffffff;
+    background: #e53935 !important;
+    color: #ffffff !important;
 }
 
 body.dark-mode #confirmBlockBtn:disabled {
-    background: #555555;
-    color: #cccccc;
+    background: #555555 !important;
+    color: #cccccc !important;
 }
 
-/* Cancel button */
 body.dark-mode .cancel-btn {
-    background: #333333;
-    color: #ffffff;
+    background: #333333 !important;
+    color: #ffffff !important;
 }
 
-/* Status message */
 body.dark-mode #statusMessage {
-    color: #f1f1f1;
-}
-
-/* Browser controls */
-body.dark-mode {
-    color-scheme: dark;
+    color: #ffffff !important;
 }
