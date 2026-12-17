@@ -228,11 +228,28 @@ body.dark-mode .contact-info a {
 body.dark-mode .footer {
     background: #181818;
 }
+/* DARK MODE HEADER AND BACK BUTTON */
 
-body.dark-mode .back-btn {
-    background: #ff6b88;
+body.dark-mode .header {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #383838;
 }
 
+body.dark-mode .header h1,
+body.dark-mode .header p {
+    color: #ffffff !important;
+}
+
+body.dark-mode .back-btn {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #555 !important;
+}
+
+body.dark-mode .back-btn:hover {
+    background: #383838 !important;
+}
 /* =========================================
    MOBILE RESPONSIVE
 ========================================= */
