@@ -1,0 +1,182 @@
+
+/* =====================================
+   ALQLIC VERSION PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.version-page {
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.version-container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 25px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: #e63e5c;
+}
+
+/* VERSION HEADER */
+
+.version-icon {
+    display: inline-block;
+    font-size: 65px;
+    color: #ff4d6d;
+    margin-bottom: 12px;
+}
+
+.version-container h1 {
+    font-size: 32px;
+    color: #ff4d6d;
+}
+
+.version-container h2 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.current {
+    display: inline-block;
+    margin: 15px 0 25px;
+    padding: 8px 16px;
+    background: #ffe5eb;
+    color: #d92f50;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* VERSION CARDS */
+
+.version-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.version-card h3 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.version-card p {
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.version-card ul {
+    padding-left: 22px;
+}
+
+.version-card li {
+    line-height: 2;
+}
+
+/* COPYRIGHT */
+
+.copyright {
+    margin-top: 30px;
+    padding: 20px 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.version-page.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+    color-scheme: dark;
+}
+
+body.version-page.dark-mode .version-container h1 {
+    color: #ff6b88 !important;
+}
+
+body.version-page.dark-mode .version-container h2 {
+    color: #ffffff !important;
+}
+
+body.version-page.dark-mode .version-icon {
+    color: #ff6b88 !important;
+}
+
+body.version-page.dark-mode .version-card {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+body.version-page.dark-mode .version-card h3 {
+    color: #ff6b88 !important;
+}
+
+body.version-page.dark-mode .version-card p,
+body.version-page.dark-mode .version-card li {
+    color: #dddddd !important;
+}
+
+body.version-page.dark-mode .current {
+    background: #3a2028 !important;
+    color: #ff9bad !important;
+}
+
+body.version-page.dark-mode .copyright {
+    color: #aaaaaa !important;
+}
+
+body.version-page.dark-mode .back-btn {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 1px solid #555;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    body.version-page {
+        padding: 12px;
+    }
+
+    .version-container h1 {
+        font-size: 27px;
+    }
+
+    .version-card {
+        padding: 20px;
+    }
+}
