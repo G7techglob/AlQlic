@@ -836,3 +836,203 @@ body {
     }
 
   }
+
+
+/* =====================================================
+   ALQLIC MARKETPLACE - DARK MODE
+===================================================== */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* SEARCH */
+
+body.dark-mode .search-box {
+    background: #1e1e1e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .search-box input {
+    color: #ffffff;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box i,
+body.dark-mode .clear-search {
+    color: #bbbbbb;
+}
+
+/* QUICK ACTIONS */
+
+body.dark-mode .action-btn {
+    background: #1e1e1e;
+    color: #ffffff;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .action-btn i {
+    color: #ff6b88;
+}
+
+/* HEADINGS */
+
+body.dark-mode .section-heading h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .section-heading button {
+    color: #ff6b88;
+}
+
+/* CATEGORIES */
+
+body.dark-mode .category {
+    background: #1e1e1e;
+    color: #eeeeee;
+    border-color: #383838;
+}
+
+body.dark-mode .category.active {
+    background: #ff4d6d;
+    color: #ffffff;
+    border-color: #ff4d6d;
+}
+
+/* PRODUCT CARDS */
+
+body.dark-mode .product-card {
+    background: #1e1e1e;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.35);
+}
+
+body.dark-mode .product-name {
+    color: #ffffff;
+}
+
+body.dark-mode .product-price {
+    color: #ff6b88;
+}
+
+body.dark-mode .product-seller {
+    color: #bbbbbb;
+}
+
+body.dark-mode .product-location {
+    color: #999999;
+}
+
+body.dark-mode .product-image-wrapper {
+    background: #292929;
+}
+
+/* FAVORITE BUTTON */
+
+body.dark-mode .favorite-btn {
+    background: rgba(35,35,35,0.95);
+    color: #ffffff;
+}
+
+/* EMPTY STATE */
+
+body.dark-mode .empty-state {
+    color: #bbbbbb;
+}
+
+body.dark-mode .empty-state h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .empty-state i {
+    color: #777777;
+}
+
+/* PRODUCT MODAL */
+
+body.dark-mode .modal-content {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .modal-body h2,
+body.dark-mode .seller-info strong {
+    color: #ffffff;
+}
+
+body.dark-mode .modal-description {
+    color: #cccccc;
+}
+
+body.dark-mode .modal-price {
+    color: #ff6b88;
+}
+
+body.dark-mode .product-category {
+    background: #38232a;
+    color: #ff8da2;
+}
+
+body.dark-mode .seller-info {
+    border-color: #383838;
+}
+
+body.dark-mode .seller-info span {
+    color: #aaaaaa;
+}
+
+/* SORT MENU */
+
+body.dark-mode .sort-menu {
+    background: #1e1e1e;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .sort-menu button {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #303030;
+}
+
+/* HEADER */
+
+body.dark-mode .marketplace-header {
+    background: linear-gradient(135deg, #c92f50, #a91f40);
+}
+
+/* BUTTONS */
+
+body.dark-mode .primary-btn,
+body.dark-mode .empty-state button {
+    background: #ff4d6d;
+    color: #ffffff;
+}
+
+body.dark-mode .primary-btn:hover {
+    background: #e83d5d;
+}
+
+/* GENERAL TEXT AND BORDERS */
+
+body.dark-mode .marketplace-container {
+    color: #ffffff;
+}
+
+body.dark-mode button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* RESPONSIVE DARK MODE */
+
+@media (prefers-reduced-motion: reduce) {
+    body.dark-mode .product-card,
+    body.dark-mode .action-btn {
+        transition: none;
+    }
+}
