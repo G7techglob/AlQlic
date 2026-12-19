@@ -60,12 +60,15 @@ body {
     line-height: 1.35;
     opacity: 0.95;
 }
-
 /* =========================================
-   ALQLIC ADVERTISEMENT BILLBOARD
+   ALQLIC STICKY ADVERTISEMENT BILLBOARD
 ========================================= */
 
 .alqlic-billboard {
+    position: sticky;
+    top: 65px;
+    z-index: 900;
+
     width: calc(100% - 30px);
     max-width: 900px;
     margin: 15px auto;
