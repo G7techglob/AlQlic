@@ -764,3 +764,134 @@ body {
             repeat(2, minmax(0, 1fr));
     }
                        }
+
+
+
+/* =====================================
+   ALQLIC JOBS - BRANDING
+===================================== */
+
+.jobs-header {
+    background: linear-gradient(135deg, #ff4d6d, #e83258);
+}
+
+.job-action i,
+.sort-button,
+.job-salary,
+.apply-text,
+.details-row i {
+    color: #ff4d6d;
+}
+
+.category.active,
+.filter-btn.active,
+.empty-state button,
+.apply-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .job-action,
+body.dark-mode .category,
+body.dark-mode .filter-btn,
+body.dark-mode .job-card,
+body.dark-mode .modal-content,
+body.dark-mode .sort-menu,
+body.dark-mode .sort-menu button {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-color: #383838;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .job-title,
+body.dark-mode .section-heading h2,
+body.dark-mode .empty-state h3,
+body.dark-mode .details-header h2,
+body.dark-mode .details-row,
+body.dark-mode .sort-menu button {
+    color: #ffffff;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box > i,
+body.dark-mode .company-name,
+body.dark-mode .job-location,
+body.dark-mode .empty-state,
+body.dark-mode .details-company,
+body.dark-mode .details-description,
+body.dark-mode .posted-time {
+    color: #aaaaaa;
+}
+
+body.dark-mode .company-logo {
+    background: #29212a;
+    color: #ff6b88;
+}
+
+body.dark-mode .job-tag {
+    background: #303030;
+    color: #dddddd;
+}
+
+body.dark-mode .job-bottom,
+body.dark-mode .details-row {
+    border-color: #383838;
+}
+
+body.dark-mode .modal-close {
+    background: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #383838;
+}
+
+body.dark-mode .empty-state i {
+    color: #777777;
+}
+
+body.dark-mode .clear-search {
+    color: #cccccc;
+}
+
+/* Keep active selections pink */
+
+body.dark-mode .category.active,
+body.dark-mode .filter-btn.active {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+    .job-actions {
+        gap: 5px;
+    }
+
+    .job-action span {
+        font-size: 9px;
+    }
+
+    .category {
+        width: 75px;
+    }
+}
