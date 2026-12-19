@@ -847,3 +847,136 @@ body {
             repeat(2, minmax(0, 1fr));
     }
   }
+
+
+/* =========================================
+   ALQLIC BRANDING
+========================================= */
+
+.header {
+    background: linear-gradient(135deg, #ff4d6d, #e93659) !important;
+}
+
+.quick-card i,
+.sort-btn,
+.vehicle-price,
+.view-vehicle,
+.details-price,
+.details-row i {
+    color: #ff4d6d;
+}
+
+.category.active,
+.filter-btn.active,
+.empty-state button,
+.contact-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+.vehicle-purpose {
+    background: #ffe8ed;
+    color: #e93659;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .quick-card,
+body.dark-mode .category:not(.active),
+body.dark-mode .filter-btn:not(.active),
+body.dark-mode .vehicle-card,
+body.dark-mode .modal-content,
+body.dark-mode .sort-menu,
+body.dark-mode .sort-menu button {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .header {
+    background: linear-gradient(135deg, #252525, #1e1e1e) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .header-title h1,
+body.dark-mode .header-title p {
+    color: #ffffff !important;
+}
+
+body.dark-mode .search-box input {
+    color: #ffffff !important;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box > i,
+body.dark-mode .clear-btn,
+body.dark-mode .category:not(.active),
+body.dark-mode .filter-btn:not(.active),
+body.dark-mode .vehicle-location,
+body.dark-mode .vehicle-owner,
+body.dark-mode .empty-state,
+body.dark-mode .empty-state p,
+body.dark-mode .details-description {
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .section-title h2,
+body.dark-mode .vehicle-title,
+body.dark-mode .empty-state h3,
+body.dark-mode .details-title {
+    color: #ffffff !important;
+}
+
+body.dark-mode .meta {
+    background: #303030 !important;
+    color: #dddddd !important;
+}
+
+body.dark-mode .vehicle-purpose {
+    background: #49232e !important;
+    color: #ff8299 !important;
+}
+
+body.dark-mode .vehicle-image,
+body.dark-mode .details-image {
+    background: #292929 !important;
+}
+
+body.dark-mode .vehicle-footer,
+body.dark-mode .details-row {
+    border-color: #383838 !important;
+}
+
+body.dark-mode .modal-close {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .save-button {
+    background: #38232a !important;
+    color: #ff8299 !important;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #333333 !important;
+}
+
+body.dark-mode .category.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .empty-state button,
+body.dark-mode .contact-button {
+    background: #ff4d6d !important;
+    color: #ffffff !important;
+}
