@@ -115,7 +115,7 @@ body {
 ========================================= */
 
 .container {
-    padding: 180px 18px 18px;
+    padding: 130px 18px 18px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 16px;
