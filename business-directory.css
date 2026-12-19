@@ -782,3 +782,138 @@ body {
         margin-right: auto;
     }
   }
+
+
+/* =========================================
+   ALQLIC BRANDING
+========================================= */
+
+.header {
+    background: linear-gradient(135deg, #ff4d6d, #e93659) !important;
+}
+
+.quick-card i,
+.sort-btn,
+.details-row i {
+    color: #ff4d6d;
+}
+
+.category.active,
+.filter-btn.active,
+.empty-state button,
+.contact-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+.business-logo,
+.details-logo {
+    background: #ffe8ed;
+    color: #ff4d6d;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .header {
+    background: linear-gradient(135deg, #252525, #1e1e1e) !important;
+}
+
+body.dark-mode .header-title h1,
+body.dark-mode .header-title p {
+    color: #ffffff !important;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .quick-card,
+body.dark-mode .category:not(.active),
+body.dark-mode .filter-btn:not(.active),
+body.dark-mode .business-card,
+body.dark-mode .modal-content,
+body.dark-mode .sort-menu,
+body.dark-mode .sort-menu button {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .search-box input {
+    color: #ffffff !important;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box > i,
+body.dark-mode .clear-btn,
+body.dark-mode .category:not(.active),
+body.dark-mode .filter-btn:not(.active),
+body.dark-mode .business-category,
+body.dark-mode .business-location,
+body.dark-mode .details-category,
+body.dark-mode .details-description,
+body.dark-mode .empty-state,
+body.dark-mode .empty-state p {
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .section-title h2,
+body.dark-mode .business-name,
+body.dark-mode .details-name,
+body.dark-mode .empty-state h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .business-logo,
+body.dark-mode .details-logo {
+    background: #38232a !important;
+    color: #ff8299 !important;
+}
+
+body.dark-mode .verified {
+    color: #ff8299 !important;
+}
+
+body.dark-mode .open-status {
+    background: #193b2b !important;
+    color: #75d99b !important;
+}
+
+body.dark-mode .closed-status {
+    background: #482326 !important;
+    color: #ff9292 !important;
+}
+
+body.dark-mode .details-row {
+    border-color: #383838 !important;
+}
+
+body.dark-mode .modal-close {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .save-button {
+    background: #38232a !important;
+    color: #ff8299 !important;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #333333 !important;
+}
+
+body.dark-mode .category.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .empty-state button,
+body.dark-mode .contact-button {
+    background: #ff4d6d !important;
+    color: #ffffff !important;
+}
