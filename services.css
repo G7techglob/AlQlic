@@ -752,3 +752,117 @@ body {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
+    }
+
+/* =====================================
+   ALQLIC SERVICES BRANDING
+===================================== */
+
+.services-header {
+    background: linear-gradient(135deg, #ff4d6d, #e83258);
+}
+
+.quick-card i,
+.sort-btn,
+.service-price,
+.view-service,
+.details-row i {
+    color: #ff4d6d;
+}
+
+.category.active,
+.filter-btn.active,
+.empty-state button,
+.book-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .quick-card,
+body.dark-mode .category,
+body.dark-mode .filter-btn,
+body.dark-mode .service-card,
+body.dark-mode .modal-content,
+body.dark-mode .sort-menu,
+body.dark-mode .sort-menu button {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-color: #383838;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .section-heading h2,
+body.dark-mode .service-name,
+body.dark-mode .details-header h2,
+body.dark-mode .details-row,
+body.dark-mode .sort-menu button {
+    color: #ffffff;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box > i,
+body.dark-mode .provider-name,
+body.dark-mode .service-location,
+body.dark-mode .empty-state,
+body.dark-mode .details-provider,
+body.dark-mode .details-description {
+    color: #aaaaaa;
+}
+
+body.dark-mode .service-icon {
+    background: #29212a;
+    color: #ff6b88;
+}
+
+body.dark-mode .service-tag {
+    background: #303030;
+    color: #dddddd;
+}
+
+body.dark-mode .service-bottom,
+body.dark-mode .details-row {
+    border-color: #383838;
+}
+
+body.dark-mode .rating span {
+    color: #aaaaaa;
+}
+
+body.dark-mode .modal-close {
+    background: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #383838;
+}
+
+body.dark-mode .empty-state i {
+    color: #777777;
+}
+
+body.dark-mode .clear-search {
+    color: #cccccc;
+}
+
+body.dark-mode .category.active,
+body.dark-mode .filter-btn.active {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+
