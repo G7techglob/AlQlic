@@ -794,3 +794,131 @@ body {
 
     
 }
+
+
+
+/* =====================================
+   ALQLIC REAL ESTATE BRANDING
+===================================== */
+
+.header {
+    background: linear-gradient(135deg, #ff4d6d, #e83258);
+}
+
+.quick-card i,
+.sort-btn,
+.property-price,
+.view-property,
+.details-price,
+.details-row i {
+    color: #ff4d6d;
+}
+
+.category.active,
+.filter-btn.active,
+.empty-state button,
+.contact-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+}
+
+.save-button {
+    background: #fff0f3;
+    color: #ff4d6d;
+}
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .search-box,
+body.dark-mode .quick-card,
+body.dark-mode .category,
+body.dark-mode .filter-btn,
+body.dark-mode .property-card,
+body.dark-mode .modal-content,
+body.dark-mode .sort-menu,
+body.dark-mode .sort-menu button {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-color: #383838;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .section-title h2,
+body.dark-mode .property-title,
+body.dark-mode .details-title,
+body.dark-mode .details-row,
+body.dark-mode .sort-menu button {
+    color: #ffffff;
+}
+
+body.dark-mode .search-box input::placeholder {
+    color: #aaaaaa;
+}
+
+body.dark-mode .search-box > i,
+body.dark-mode .property-location,
+body.dark-mode .property-owner,
+body.dark-mode .empty-state,
+body.dark-mode .details-description {
+    color: #aaaaaa;
+}
+
+body.dark-mode .property-image,
+body.dark-mode .details-image {
+    background: #292929;
+    color: #aaaaaa;
+}
+
+body.dark-mode .meta {
+    background: #303030;
+    color: #dddddd;
+}
+
+body.dark-mode .property-purpose {
+    background: #39232b;
+    color: #ff8097;
+}
+
+body.dark-mode .property-footer,
+body.dark-mode .details-row {
+    border-color: #383838;
+}
+
+body.dark-mode .modal-close {
+    background: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .save-button {
+    background: #39232b;
+    color: #ff8097;
+}
+
+body.dark-mode .sort-menu button:hover {
+    background: #383838;
+}
+
+body.dark-mode .empty-state i {
+    color: #777777;
+}
+
+body.dark-mode .clear-btn {
+    color: #cccccc;
+}
+
+/* Keep active selections pink */
+
+body.dark-mode .category.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .contact-button {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
