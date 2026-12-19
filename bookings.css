@@ -677,3 +677,140 @@ body {
     }
 
       }
+
+
+
+/* =========================================
+   ALQLIC BRANDING
+========================================= */
+
+.header {
+    background: linear-gradient(135deg, #ff4d6d, #e93659);
+}
+
+.create-booking-btn,
+.booking-bottom button:not(.cancel-btn),
+.submit-btn,
+.primary-btn,
+.empty-state button {
+    background: #ff4d6d;
+    color: #ffffff;
+}
+
+.filter-btn.active {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    color: #ffffff;
+}
+
+.info-item i,
+.empty-icon {
+    background: #ffe8ed;
+    color: #ff4d6d;
+}
+
+.info-row i {
+    color: #ff4d6d;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff4d6d;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .header {
+    background: linear-gradient(135deg, #252525, #1e1e1e) !important;
+}
+
+body.dark-mode .booking-card,
+body.dark-mode .filter-btn:not(.active),
+body.dark-mode .empty-state,
+body.dark-mode .modal-content {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .booking-title,
+body.dark-mode .booking-info strong,
+body.dark-mode .modal-content h2,
+body.dark-mode .empty-state h2,
+body.dark-mode .form-group label {
+    color: #ffffff !important;
+}
+
+body.dark-mode .booking-id,
+body.dark-mode .info-item small,
+body.dark-mode .empty-state p,
+body.dark-mode .info-text,
+body.dark-mode .details-row span {
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .info-item i,
+body.dark-mode .empty-icon {
+    background: #38232a !important;
+    color: #ff8299 !important;
+}
+
+body.dark-mode .booking-top,
+body.dark-mode .booking-bottom,
+body.dark-mode .details-row,
+body.dark-mode .info-row {
+    border-color: #383838 !important;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: #292929 !important;
+    color: #ffffff !important;
+    border-color: #444444 !important;
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .modal-close {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .secondary-btn {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .filter-btn.active,
+body.dark-mode .create-booking-btn,
+body.dark-mode .booking-bottom button:not(.cancel-btn),
+body.dark-mode .submit-btn,
+body.dark-mode .primary-btn,
+body.dark-mode .empty-state button {
+    background: #ff4d6d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .info-row i {
+    color: #ff8299 !important;
+}
+
+body.dark-mode .status.confirmed {
+    background: #263b55 !important;
+    color: #9bc5ff !important;
+}
+
+body.dark-mode .status.cancelled {
+    background: #482326 !important;
+    color: #ff9292 !important;
+}
