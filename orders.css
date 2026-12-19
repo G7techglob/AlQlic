@@ -465,3 +465,93 @@ body {
 .hidden {
     display: none !important;
   }
+
+
+
+/* =========================================
+   ALQLIC BRANDING
+========================================= */
+
+.orders-header {
+    background: linear-gradient(135deg, #ff4d6d, #e93659);
+}
+
+.order-tab.active,
+.empty-orders button {
+    background: #ff4d6d;
+    color: #ffffff;
+}
+
+.order-price,
+.view-order {
+    color: #ff4d6d;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .orders-header {
+    background: linear-gradient(135deg, #252525, #1e1e1e) !important;
+}
+
+body.dark-mode .order-tab:not(.active),
+body.dark-mode .order-card,
+body.dark-mode .modal-content {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .order-number,
+body.dark-mode .order-name,
+body.dark-mode .modal-content h2,
+body.dark-mode .detail-value {
+    color: #ffffff !important;
+}
+
+body.dark-mode .order-date,
+body.dark-mode .order-seller,
+body.dark-mode .detail-label,
+body.dark-mode .empty-orders {
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .order-price,
+body.dark-mode .view-order {
+    color: #ff8299 !important;
+}
+
+body.dark-mode .order-bottom,
+body.dark-mode .detail-row {
+    border-color: #383838 !important;
+}
+
+body.dark-mode .modal-close {
+    background: #333333 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .order-tab.active,
+body.dark-mode .empty-orders button {
+    background: #ff4d6d !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .empty-orders h2 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .order-image {
+    background: #292929 !important;
+}
+
+body.dark-mode .status.processing {
+    background: #263b55 !important;
+    color: #9bc5ff !important;
+}
