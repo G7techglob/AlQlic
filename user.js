@@ -1,5 +1,7 @@
 import { auth, db } from "./firebase.js";
 
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
 import { 
   doc,
   getDoc,
@@ -53,6 +55,14 @@ if (!uid) {
 
   try {
 
+    // Wait for Firebase authentication
+    const currentUser = await new Promise((resolve) => {
+      const unsubscribe = onAuthStateChanged(auth, (user) => {
+        unsubscribe();
+        resolve(user);
+      });
+    });
+
     const userDoc = await getDoc(
       doc(db, "users", uid)
     );
@@ -64,6 +74,31 @@ if (!uid) {
     } else {
 
       const data = userDoc.data();
+
+      // ===============================
+// PROFILE VISIBILITY PRIVACY CHECK
+// ===============================
+
+const isProfileOwner = currentUser && currentUser.uid === uid;
+
+if (
+  !isProfileOwner &&
+  data.privacy?.profileVisibility === false
+) {
+
+  const profileInfo = document.querySelector(".profile-info");
+
+  if (profileInfo) {
+    profileInfo.innerHTML = `
+      <div class="private-profile-message">
+        <h2><i class="fas fa-lock"></i> Private Profile</h2>
+        <p>This user has made their profile private.</p>
+      </div>
+    `;
+  }
+
+  throw new Error("__PRIVATE_PROFILE__");
+}
 
       // ===============================
       // BASIC PROFILE INFORMATION
@@ -113,12 +148,7 @@ if (!uid) {
           date.toLocaleDateString();
       }
 
-      // ===============================
-      // CURRENT USER
-      // ===============================
-
-      const currentUser = auth.currentUser;
-
+      
       // ===============================
       // FOLLOW SYSTEM
       // ===============================
@@ -494,19 +524,20 @@ if (postsContainer) {
 }
     }
 
-  } catch (error) {
+ } catch (error) {
 
-    console.error(
-      "Error loading user profile:",
-      error
-    );
+    if (error.message !== "__PRIVATE_PROFILE__") {
 
-    showError(
-      "Error loading user profile"
-    );
-  }
+        console.error(
+            "Error loading user profile:",
+            error
+        );
+
+        showError(
+            "Error loading user profile"
+        );
+    }
 }
-
 // ===============================
 // POST OPTIONS
 // ===============================
