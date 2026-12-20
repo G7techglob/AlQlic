@@ -770,6 +770,11 @@ function showUserProfileTab(type) {
 
   if (!postsContainer) return;
 
+    // Do not modify the private posts message
+  if (
+    postsContainer.querySelector(".private-profile-message")
+  ) return;
+
   userProfileTabs.forEach(({ button, type: tabType }) => {
     if (!button) return;
 
