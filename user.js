@@ -158,7 +158,7 @@ const userUsername =
 
 if (userUsername) {
   userUsername.textContent =
-    data.username ? "" + data.username : "";
+    data.username || "";
 }
 
 // COUNTRY AND CITY
