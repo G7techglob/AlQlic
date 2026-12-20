@@ -148,7 +148,7 @@ if (isPrivate) {
 // BIO
 if (userBio) {
   userBio.textContent =
-    "bio; " + (data.bio || "No bio yet");
+    "bio: " + (data.bio || "No bio yet");
 }
 
 // EMAIL
