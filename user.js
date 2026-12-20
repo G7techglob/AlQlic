@@ -139,11 +139,43 @@ if (isPrivate) {
         userName.textContent =
           data.name || "No Name";
       }
+// ===============================
+// BASIC PROFILE BIO
+// ===============================
 
-      if (userBio) {
-        userBio.textContent =
-          data.bio || "No bio yet";
-      }
+if (userBio) {
+  userBio.textContent =
+    data.bio || "No bio yet";
+}
+
+// ===============================
+// PUBLIC PROFILE DETAILS
+// ===============================
+
+// USERNAME
+const userUsername =
+  document.getElementById("userUsername");
+
+if (userUsername) {
+  userUsername.textContent =
+    data.username ? "@" + data.username : "";
+}
+
+// COUNTRY AND CITY
+const userLocation =
+  document.getElementById("userLocation");
+
+if (userLocation) {
+  const locationParts = [
+    data.city,
+    data.country
+  ].filter(Boolean);
+
+  userLocation.textContent =
+    locationParts.length
+      ? "📍 " + locationParts.join(", ")
+      : "";
+}
 
       // ===============================
       // JOIN DATE
