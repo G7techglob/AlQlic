@@ -167,9 +167,11 @@ body {
         font-size: 26px;
     }
 
-    .header-text p {
-        font-size: 14px;
-    }
+   .header-text p {
+    font-size: 14px;
+    margin-top: -5px;
+    line-height: 1.2;
+}
 
     .alqlic-billboard img {
         height: 180px;
