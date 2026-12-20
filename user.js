@@ -92,12 +92,11 @@ if (isPrivate) {
     document.getElementById("userPosts");
 
   if (postsContainer) {
-    postsContainer.innerHTML = `
-      <div class="private-profile-message">
-        <h2><i class="fas fa-lock"></i> Private Posts</h2>
-        <p>This user's posts are private.</p>
-      </div>
-    `;
+   postsContainer.innerHTML = `
+  <div class="private-profile-message">
+    <h2><i class="fas fa-lock"></i> This user's Account Is Private</h2>
+  </div>
+`;
   }
 
   const postCount =
