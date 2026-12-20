@@ -75,29 +75,46 @@ if (!uid) {
 
       const data = userDoc.data();
 
-      // ===============================
-// PROFILE VISIBILITY PRIVACY CHECK
+// ===============================
+// PRIVATE POSTS CHECK
 // ===============================
 
-const isProfileOwner = currentUser && currentUser.uid === uid;
+const isProfileOwner =
+  currentUser && currentUser.uid === uid;
 
-if (
+const isPrivate =
   !isProfileOwner &&
-  data.privacy?.profileVisibility === false
-) {
+  data.privacy?.profileVisibility === false;
 
-  const profileInfo = document.querySelector(".profile-info");
+if (isPrivate) {
 
-  if (profileInfo) {
-    profileInfo.innerHTML = `
+  const postsContainer =
+    document.getElementById("userPosts");
+
+  if (postsContainer) {
+    postsContainer.innerHTML = `
       <div class="private-profile-message">
-        <h2><i class="fas fa-lock"></i> Private Profile</h2>
-        <p>This user has made their profile private.</p>
+        <h2><i class="fas fa-lock"></i> Private Posts</h2>
+        <p>This user's posts are private.</p>
       </div>
     `;
   }
 
-  throw new Error("__PRIVATE_PROFILE__");
+  const postCount =
+    document.getElementById("postCount");
+
+  if (postCount) {
+    postCount.textContent = "Private";
+  }
+
+  [
+    "userPostsTab",
+    "userPhotosTab",
+    "userReelsTab"
+  ].forEach(id => {
+    const tab = document.getElementById(id);
+    if (tab) tab.style.display = "none";
+  });
 }
 
       // ===============================
@@ -352,17 +369,19 @@ if (
           `following.html?uid=${uid}`;
       }
 
-      // ===============================
-      // LOAD USER POSTS
-      // ===============================
+// ===============================
+// LOAD USER POSTS
+// ===============================
 
-      const postsQuery = query(
-        collection(db, "posts"),
-        where("userId", "==", uid)
-      );
+if (!isPrivate) {
 
-      const postsSnapshot =
-        await getDocs(postsQuery);
+  const postsQuery = query(
+    collection(db, "posts"),
+    where("userId", "==", uid)
+  );
+
+  const postsSnapshot =
+    await getDocs(postsQuery);
 
       // ===============================
       // POST COUNT
@@ -517,15 +536,15 @@ if (postsContainer) {
         </div>
 
       `;
-
-      postsContainer.appendChild(div);
+postsContainer.appendChild(div);
     }
   }
 }
     }
+  } // CLOSES if (!isPrivate)
 
  } catch (error) {
-
+    
     if (error.message !== "__PRIVATE_PROFILE__") {
 
         console.error(
