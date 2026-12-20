@@ -139,42 +139,52 @@ if (isPrivate) {
         userName.textContent =
           data.name || "No Name";
       }
-// ===============================
-// BASIC PROFILE BIO
-// ===============================
 
-if (userBio) {
-  userBio.textContent =
-    data.bio || "No bio yet";
-}
 
 // ===============================
 // PUBLIC PROFILE DETAILS
 // ===============================
 
-// USERNAME
-const userUsername =
-  document.getElementById("userUsername");
-
-if (userUsername) {
-  userUsername.textContent =
-    data.username || "";
+// BIO
+if (userBio) {
+  userBio.textContent =
+    "bio; " + (data.bio || "No bio yet");
 }
 
-// COUNTRY AND CITY
-const userLocation =
-  document.getElementById("userLocation");
+// EMAIL
+const userEmail =
+  document.getElementById("userEmail");
 
-if (userLocation) {
-  const locationParts = [
-    data.city,
-    data.country
-  ].filter(Boolean);
+if (userEmail) {
+  userEmail.textContent =
+    "Email: " + (data.email || "");
+}
 
-  userLocation.textContent =
-    locationParts.length
-      ? " " + locationParts.join(", ")
-      : "";
+// PHONE
+const userPhone =
+  document.getElementById("userPhone");
+
+if (userPhone) {
+  userPhone.textContent =
+    "Phone: " + (data.phone || "");
+}
+
+// COUNTRY
+const userCountry =
+  document.getElementById("userCountry");
+
+if (userCountry) {
+  userCountry.textContent =
+    "Country: " + (data.country || "");
+}
+
+// CITY
+const userCity =
+  document.getElementById("userCity");
+
+if (userCity) {
+  userCity.textContent =
+    "City: " + (data.city || "");
 }
 
       // ===============================
