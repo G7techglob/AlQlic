@@ -173,7 +173,7 @@ if (userLocation) {
 
   userLocation.textContent =
     locationParts.length
-      ? "📍 " + locationParts.join(", ")
+      ? " " + locationParts.join(", ")
       : "";
 }
 
