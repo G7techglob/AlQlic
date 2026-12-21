@@ -132,30 +132,28 @@ button:disabled {
 }
 
 .post-actions {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin:10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+    margin: 10px 0;
+    padding: 0 5px;
 }
 
 .post-actions button {
-  flex:1;
-  padding:6px 4px;
-  font-size:13px;
-  background:transparent;
-  color:#555;
-  border:none;
-  border-radius:0;
-  margin:0;
+    flex: 0 0 auto;
+    width: auto;
+    padding: 6px 0;
+    font-size: 13px;
+    background: transparent;
+    color: #555;
+    border: none;
+    border-radius: 0;
+    margin: 0;
 }
 
-.post-actions{
-    display:flex;
-    gap:15px;
-    margin:10px 0;
-    border:none;
-}
+
 
 .post-actions button:hover{
     background:transparent;
