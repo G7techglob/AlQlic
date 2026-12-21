@@ -153,7 +153,9 @@ button:disabled {
     margin: 0;
 }
 
-
+.post-actions button:last-child {
+    margin-right: 12px;
+}
 
 .post-actions button:hover{
     background:transparent;
