@@ -122,15 +122,21 @@ body {
 
   .post-actions {
     display: flex;
-    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
     margin: 10px 0;
-  }
+    padding: 0 5px;
+    gap: 0;
+}
 
-  .post-actions button {
-    flex: 1;
-    padding: 8px;
+.post-actions button {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 8px 0;
+    margin: 0;
     font-size: 12px;
-  }
+}
 
   .comment-section{
     padding:12px 0 0;
