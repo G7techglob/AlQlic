@@ -169,6 +169,11 @@ button:disabled {
     transform: translateX(-5px);
 }
 
+.post-actions button:first-child {
+    margin-left: 10px !important;
+    padding-left: 5px !important;
+}
+
 .comment-section{
     background:#fff;
     padding:10px 0;
