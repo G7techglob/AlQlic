@@ -442,12 +442,15 @@ hr {
 
 .my-posts,
 #myPosts,
-.post-container{
-    width:100%;
-    margin-left:0;
-    margin-right:0;
+.post-container {
+    box-sizing: border-box;
 }
 
+.post-container {
+    width: calc(100% - 12px);
+    margin-left: 6px;
+    margin-right: 6px;
+}
 
 .post-container {
     padding-left: 0;
