@@ -479,10 +479,14 @@ hr {
 
 /* Space and separation between profile posts */
 .post-container {
+    border-top: 0;
     border-bottom: 1px solid #dbdbdb;
+    padding-top: 0;
     padding-bottom: 20px;
+    margin-top: 0;
     margin-bottom: 20px;
 }
+
 /* Clean post action buttons */
 .post-actions button{
     background:transparent !important;
