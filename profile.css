@@ -162,6 +162,13 @@ button:disabled {
     color:#0095f6;
 }
 
+/* Keep Share button fully visible */
+.post-actions button:last-child {
+    margin-right: 12px !important;
+    padding-right: 8px !important;
+    transform: translateX(-5px);
+}
+
 .comment-section{
     background:#fff;
     padding:10px 0;
