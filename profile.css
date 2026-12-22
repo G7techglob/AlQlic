@@ -481,9 +481,9 @@ hr {
     border-top: 0;
     border-bottom: 1px solid #dbdbdb;
     padding-top: 0;
-    padding-bottom: 20px;
+    padding-bottom: 0;
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
 /* Clean post action buttons */
