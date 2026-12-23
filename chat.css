@@ -905,3 +905,23 @@ body.dark-mode .message-box {
 body.dark-mode .message-box input {
     color: #ffffff;
 }
+
+
+/* Hide scrollbar but keep scrolling */
+#messages {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#messages::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
