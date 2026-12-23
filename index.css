@@ -816,3 +816,14 @@ body.dark-mode #settingsBtn i {
     filter: none !important;
     font-size: 22px !important;
 }
+
+/* HIDE DASHBOARD VERTICAL SCROLLBAR */
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
