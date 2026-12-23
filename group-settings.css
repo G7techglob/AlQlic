@@ -1,82 +1,126 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-
-body{
-
-    font-family:Arial,sans-serif;
-    background:#f5f5f5;
-
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #262626;
 }
 
-
-.settings-header{
-
-    display:flex;
-    align-items:center;
-    gap:15px;
-    padding:15px;
-    background:white;
+.settings-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: white;
 }
 
-
-.settings-header button{
-
-    border:none;
-    background:none;
-    font-size:25px;
+.settings-header button {
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #262626;
+    cursor: pointer;
 }
 
-
-
-.group-profile{
-
-    text-align:center;
-    background:white;
-    padding:25px;
-    margin-top:10px;
-
+.settings-header h2 {
+    color: #262626;
 }
 
-
-.group-profile img{
-
-    width:100px;
-    height:100px;
-    border-radius:50%;
-    object-fit:cover;
-
+.group-profile {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    margin-top: 10px;
 }
 
-
-
-.settings-menu{
-
-    padding:15px;
-
+.group-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-
-
-.settings-menu button{
-
-    width:100%;
-    padding:15px;
-    margin-bottom:10px;
-    border:none;
-    background:white;
-    border-radius:12px;
-    text-align:left;
-    font-size:16px;
+.group-profile h2 {
+    color: #262626;
+    margin-top: 10px;
 }
 
+.settings-menu {
+    padding: 15px;
+}
 
+.settings-menu button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: none;
+    background: white;
+    color: #262626;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-#membersList{
+.settings-menu button i {
+    margin-right: 10px;
+}
 
-    padding:15px;
+.settings-menu button.danger {
+    color: #e53935;
+}
 
+#membersList {
+    padding: 15px;
+    color: #262626;
+}
+
+/* =========================
+   ALQLIC DARK MODE
+========================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .settings-header {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .settings-header button {
+    color: #ffffff;
+}
+
+body.dark-mode .settings-header h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .group-profile {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .group-profile h2 {
+    color: #ffffff;
+}
+
+body.dark-mode .settings-menu button {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .settings-menu button.danger {
+    color: #ff6b6b;
+}
+
+body.dark-mode #membersList {
+    background: #121212;
+    color: #ffffff;
 }
