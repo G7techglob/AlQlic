@@ -111,3 +111,43 @@ header h2{
     font-size:14px;
 
 }
+
+/* =========================
+   ALQLIC DARK MODE
+========================= */
+
+body.dark-mode {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode header {
+    background: #1e1e1e;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode header h2 {
+    color: #ffffff;
+}
+
+body.dark-mode header button {
+    color: #ff6b88;
+}
+
+body.dark-mode .member-item {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .member-item h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .member-item p {
+    color: #aaaaaa;
+}
+
+body.dark-mode #membersList {
+    color: #ffffff;
+}
