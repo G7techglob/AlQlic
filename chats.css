@@ -96,14 +96,16 @@ body {
     background: #f0f2f5;
 }
 
-.chat-page::-webkit-scrollbar {
-    width: 6px;
+/* HIDE SCROLLBAR BUT KEEP SCROLLING */
+.chat-page {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-.chat-page::-webkit-scrollbar-thumb {
-    background: #c5c8ce;
-    border-radius: 10px;
+.chat-page::-webkit-scrollbar {
+    display: none;
 }
+
 /* CHAT LIST */
 
 .chat-list {
