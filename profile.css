@@ -995,3 +995,14 @@ body.dark-mode #create-post-container p,
 body.dark-mode #create-post-container label {
     color: #ffffff !important;
 }
+
+/* HIDE PROFILE PAGE SCROLLBAR */
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
