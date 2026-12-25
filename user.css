@@ -109,6 +109,11 @@ body {
     margin-bottom: 4px;
 }
 
+.post-header .post-avatar,
+.post-header .post-user-info {
+    transform: translateX(-6px);
+}
+
 .post-avatar {
     border-radius: 50%;
     object-fit: cover;
