@@ -37,7 +37,10 @@ let postElements = new Map();
 let pendingPostIds = new Set();
 let eligiblePostIds = new Set();
 let feedGeneration = 0;
-
+// Keep the feed order stable until the available posts change
+let feedOrderSignature = "";
+let orderedFeedPosts = [];
+let feedRenderQueue = Promise.resolve();
 // =====================================================
 // FEED TIME SETTINGS
 // =====================================================
@@ -96,24 +99,28 @@ function startPersonalizedFeed() {
     auth,
     (user) => {
 
-            // Start a new feed session
-      feedGeneration++;
+         // Start a new feed session
+feedGeneration++;
 
-      postElements.clear();
-      pendingPostIds.clear();
-      eligiblePostIds.clear();
+feedOrderSignature = "";
+orderedFeedPosts = [];
 
-            if (postsContainer) {
-        postsContainer.innerHTML = "";
-      }
-      // Stop previous listeners when
-      // authentication changes.
-      if (unsubscribePosts) {
+postElements.clear();
+pendingPostIds.clear();
+eligiblePostIds.clear();
 
-        unsubscribePosts();
-        unsubscribePosts = null;
+if (postsContainer) {
+    postsContainer.innerHTML = "";
+}
 
-      }
+// Stop previous listeners when
+// authentication changes.
+if (unsubscribePosts) {
+
+    unsubscribePosts();
+    unsubscribePosts = null;
+
+}
 
       if (unsubscribeFollowing) {
 
@@ -290,6 +297,7 @@ function listenToPosts() {
  // BUILD PERSONALIZED FEED
  // =====================================================
 
+
 function renderPersonalizedFeed() {
 
   const currentUser = auth.currentUser;
@@ -301,12 +309,10 @@ function renderPersonalizedFeed() {
   const now = Date.now();
 
   const ownPostLimit = OWN_POST_DAYS * DAY_IN_MS;
+  const followingPostLimit = FOLLOWING_POST_DAYS * DAY_IN_MS;
 
-  const followingPostLimit =
-    FOLLOWING_POST_DAYS * DAY_IN_MS;
-
-  // FILTER POSTS
-  const eligiblePosts = allPosts.filter((post) => {
+  // FILTER ELIGIBLE POSTS
+  const eligiblePosts = allPosts.filter(post => {
 
     if (!post.createdAt || !post.createdAt.seconds) {
       return false;
@@ -330,36 +336,44 @@ function renderPersonalizedFeed() {
     return false;
   });
 
-  // KEEP YOUR EXISTING RANDOM SHUFFLE
-  const shuffledPosts = shufflePosts([...eligiblePosts]);
+  // CHECK WHETHER AVAILABLE POSTS HAVE CHANGED
+  const newSignature = JSON.stringify(
+    eligiblePosts.map(post => post.id).sort()
+  );
+
+  // Only create a new mixed order when posts change
+  if (newSignature !== feedOrderSignature) {
+
+    feedOrderSignature = newSignature;
+
+    orderedFeedPosts = shufflePosts([...eligiblePosts]);
+
+  }
 
   // Track eligible post IDs
   eligiblePostIds = new Set(
-    shuffledPosts.map(post => post.id)
+    orderedFeedPosts.map(post => post.id)
   );
 
-  // Remove only posts that are no longer eligible
+  // REMOVE POSTS THAT ARE NO LONGER ELIGIBLE
   for (const [postId, element] of postElements) {
 
     if (!eligiblePostIds.has(postId)) {
+
       element.remove();
       postElements.delete(postId);
-    }
 
+    }
   }
 
-  // Remove empty message when posts exist
+  // HANDLE EMPTY FEED
   const emptyMessage =
     postsContainer.querySelector(".empty-feed");
 
-  if (shuffledPosts.length > 0 && emptyMessage) {
-    emptyMessage.remove();
-  }
-
-  // Show empty message
-  if (shuffledPosts.length === 0) {
+  if (orderedFeedPosts.length === 0) {
 
     if (!emptyMessage) {
+
       postsContainer.innerHTML = `
         <div class="empty-feed">
           <p>
@@ -369,65 +383,122 @@ function renderPersonalizedFeed() {
           </p>
         </div>
       `;
+
     }
 
     return;
   }
 
-  // Render only posts that are not already displayed
-  shuffledPosts.forEach((post) => {
+  if (emptyMessage) {
+    emptyMessage.remove();
+  }
+
+  // SAVE CURRENT ORDER
+  const postsToRender = [...orderedFeedPosts];
+  const currentGeneration = feedGeneration;
+  const currentSignature = feedOrderSignature;
+
+  // RENDER POSTS IN THE CORRECT ORDER
+  feedRenderQueue = feedRenderQueue.then(async () => {
 
     if (
-      !postElements.has(post.id) &&
-      !pendingPostIds.has(post.id)
+      currentGeneration !== feedGeneration ||
+      currentSignature !== feedOrderSignature
     ) {
-      renderPost(post);
+      return;
     }
+
+    for (const post of postsToRender) {
+
+      if (
+        currentGeneration !== feedGeneration ||
+        currentSignature !== feedOrderSignature
+      ) {
+        break;
+      }
+
+      if (!postElements.has(post.id)) {
+        await renderPost(post);
+      }
+
+      const element = postElements.get(post.id);
+
+      if (
+        element &&
+        eligiblePostIds.has(post.id)
+      ) {
+
+        postsContainer.appendChild(element);
+
+      }
+
+    }
+
+  }).catch(error => {
+
+    console.error("Feed rendering error:", error);
 
   });
 
   console.log(
     "✅ Personalized feed updated:",
-    shuffledPosts.length
+    orderedFeedPosts.length
   );
 
 }
 
 
-
 // =====================================================
 // SHUFFLE POSTS
 // =====================================================
-
 function shufflePosts(posts) {
 
-  for (
-    let i =
-      posts.length - 1;
-    i > 0;
-    i--
-  ) {
+  const userGroups = new Map();
 
-    const j =
-      Math.floor(
-        Math.random() *
-        (i + 1)
-      );
+  posts.forEach(post => {
 
+    const userId = post.userId || `unknown-${post.id}`;
 
-    [
-      posts[i],
-      posts[j]
-    ] =
-    [
-      posts[j],
-      posts[i]
-    ];
+    if (!userGroups.has(userId)) {
+      userGroups.set(userId, []);
+    }
+
+    userGroups.get(userId).push(post);
+
+  });
+
+  const userQueues = [...userGroups.values()];
+
+  // Randomize the starting user
+  for (let i = userQueues.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [userQueues[i], userQueues[j]] =
+    [userQueues[j], userQueues[i]];
 
   }
 
+  const mixedPosts = [];
 
-  return posts;
+  let hasPosts = true;
+
+  while (hasPosts) {
+
+    hasPosts = false;
+
+    for (const queue of userQueues) {
+
+      if (queue.length > 0) {
+        mixedPosts.push(queue.shift());
+        hasPosts = true;
+      }
+
+    }
+
+  }
+
+  return mixedPosts;
 
 }
 
