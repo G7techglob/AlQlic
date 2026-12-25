@@ -436,11 +436,10 @@ hr {
 .post-content p {
     font-size: 14px;
     line-height: 1.4;
-    padding: 0 15px;
+    padding: 0 25px;
     margin: 5px 0 10px;
     text-align: left;
 }
-
 .post-content img {
     width: 100%;
     max-width: 100%;
