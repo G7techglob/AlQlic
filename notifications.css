@@ -349,3 +349,81 @@ body {
         font-size: 19px;
     }
 }
+
+/* =====================================
+   NOTIFICATIONS DARK MODE
+===================================== */
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .notifications-container {
+    background: #121212;
+    color: #ffffff;
+}
+
+body.dark-mode .notifications-header {
+    background: #1e1e1e;
+    border-bottom: 1px solid #333333;
+}
+
+body.dark-mode .notifications-header h2 {
+    color: #ffffff;
+}
+
+body.dark-mode #notificationsContainer {
+    background: #1e1e1e;
+}
+
+body.dark-mode .notification-card {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .notification-card:hover {
+    background: #292929;
+}
+
+body.dark-mode .notification-card.unread {
+    background: #172b40;
+}
+
+body.dark-mode .notification-card.unread:hover {
+    background: #203b55;
+}
+
+body.dark-mode .notification-content h4,
+body.dark-mode .notification-content p {
+    color: #ffffff;
+}
+
+body.dark-mode .notification-time {
+    color: #b5b5b5;
+}
+
+body.dark-mode .notification-search-box input {
+    background: #242424;
+    color: #ffffff;
+    border-color: #333333;
+}
+
+body.dark-mode .notification-search-box input::placeholder {
+    color: #b5b5b5;
+}
+
+body.dark-mode .notification-back-btn,
+body.dark-mode .notification-settings-btn {
+    background: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .notification-back-btn:hover,
+body.dark-mode .notification-settings-btn:hover {
+    background: #444444;
+}
+
+body.dark-mode .empty-notifications {
+    color: #b5b5b5;
+}
