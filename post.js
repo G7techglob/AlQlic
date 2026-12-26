@@ -30,7 +30,17 @@ console.log("Post ID from URL:", postId);
 const container =
   document.getElementById("postContainer");
 
+// ==================================
+// APPLY SAVED DARK MODE
+// ==================================
 
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+} else {
+    document.body.classList.remove("dark-mode");
+}
 // =====================================================
 // CHECK POST ID
 // =====================================================
