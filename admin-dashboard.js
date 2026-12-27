@@ -22,6 +22,77 @@ const adminRole =
 const logoutBtn =
     document.getElementById("logoutBtn");
 
+const themeToggleBtn =
+    document.getElementById("themeToggleBtn");
+
+
+// =====================================
+// DARK MODE / LIGHT MODE
+// =====================================
+
+function updateThemeButton() {
+
+    if (!themeToggleBtn) return;
+
+    const isDark =
+        document.body.classList.contains("dark-mode");
+
+    if (isDark) {
+
+        themeToggleBtn.innerHTML =
+            '<i class="fas fa-sun"></i><span>Light Mode</span>';
+
+    } else {
+
+        themeToggleBtn.innerHTML =
+            '<i class="fas fa-moon"></i><span>Dark Mode</span>';
+
+    }
+
+}
+
+
+// Load saved theme
+const savedTheme =
+    localStorage.getItem("darkMode");
+
+document.body.classList.toggle(
+    "dark-mode",
+    savedTheme === "enabled"
+);
+
+updateThemeButton();
+
+
+// Handle theme button click
+if (themeToggleBtn) {
+
+    themeToggleBtn.addEventListener("click", () => {
+
+        const enableDark =
+            !document.body.classList.contains("dark-mode");
+
+        document.body.classList.toggle(
+            "dark-mode",
+            enableDark
+        );
+
+        localStorage.setItem(
+            "darkMode",
+            enableDark ? "enabled" : "disabled"
+        );
+
+        updateThemeButton();
+
+    });
+
+}
+
+
+// =====================================
+// ADMINISTRATOR ROLE MANAGEMENT
+// =====================================
+
 const roleLabels = {
     superAdmin: "CEO / Super Admin",
     generalManager: "General Manager",
@@ -29,15 +100,19 @@ const roleLabels = {
     admin: "Administrator"
 };
 
+
 function hideAllManagementTools() {
 
     document.querySelectorAll(
         ".manager-tools, .general-manager-tools, .super-admin-tools"
     ).forEach((element) => {
+
         element.style.display = "none";
+
     });
 
 }
+
 
 function showToolsForRole(role) {
 
@@ -48,7 +123,9 @@ function showToolsForRole(role) {
         document.querySelectorAll(
             ".manager-tools"
         ).forEach(element => {
+
             element.style.display = "block";
+
         });
 
     }
@@ -58,7 +135,9 @@ function showToolsForRole(role) {
         document.querySelectorAll(
             ".manager-tools, .general-manager-tools"
         ).forEach(element => {
+
             element.style.display = "block";
+
         });
 
     }
@@ -68,12 +147,19 @@ function showToolsForRole(role) {
         document.querySelectorAll(
             ".manager-tools, .general-manager-tools, .super-admin-tools"
         ).forEach(element => {
+
             element.style.display = "block";
+
         });
 
     }
 
 }
+
+
+// =====================================
+// FIREBASE ADMIN AUTHENTICATION
+// =====================================
 
 onAuthStateChanged(auth, async (user) => {
 
@@ -152,6 +238,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
 });
+
 
 // =====================================
 // SIGN OUT
