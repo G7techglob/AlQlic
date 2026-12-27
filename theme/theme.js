@@ -1,5 +1,5 @@
 /* ==================================
-   MATCHCONNECT GLOBAL THEME SYSTEM
+   ALQLIC GLOBAL THEME SYSTEM
    theme.js
 ================================== */
 
