@@ -222,3 +222,57 @@ body.dark-mode .dashboard-card h3 {
 body.dark-mode .dashboard-card p {
     color: var(--secondary-text);
 }
+
+
+/* =====================================
+   HEADER ACTION BUTTONS
+===================================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#themeToggleBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 7px;
+    background: transparent;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#themeToggleBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-mode #themeToggleBtn {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+body.dark-mode #themeToggleBtn:hover {
+    background: #333333;
+}
+
+/* MOBILE BUTTONS */
+
+@media (max-width: 650px) {
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    #themeToggleBtn {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+}
