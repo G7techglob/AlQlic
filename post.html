@@ -1,33 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Post</title>
 
+<!-- GLOBAL THEME -->
 <link rel="stylesheet" href="theme/theme.css">
 
-<link rel="stylesheet" href="post.css">  
+<!-- POST PAGE CSS -->
+<link rel="stylesheet" href="post.css">
 
-  <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<!-- APPLY SAVED THEME BEFORE PAGE RENDERS -->
+<script>
+(function () {
+    const savedTheme = localStorage.getItem("darkMode");
+
+    if (savedTheme === "enabled") {
+        document.documentElement.classList.add("dark-mode");
+    }
+})();
+</script>
 
 </head>
 <body>
 
 <div id="postContainer">
-
-  <h2>Loading post...</h2>
-
+    <h2>Loading post...</h2>
 </div>
 
 <script src="theme/theme.js"></script>
 
-<script type="module"
-src="post.js?v=20260811"></script>
-  
+<script type="module" src="post.js?v=20260811"></script>
+
 </body>
 </html>
