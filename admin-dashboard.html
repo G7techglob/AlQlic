@@ -7,7 +7,25 @@
 
     <title>AlQlic Admin Dashboard</title>
 
-    <link rel="stylesheet" href="admin-dashboard.css">
+   <!-- GLOBAL THEME -->
+<link rel="stylesheet" href="theme/theme.css">
+
+<!-- ADMIN DASHBOARD STYLES -->
+<link rel="stylesheet" href="admin-dashboard.css">
+
+<!-- APPLY SAVED THEME -->
+<script>
+(function () {
+    const savedTheme = localStorage.getItem("darkMode");
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.body.classList.toggle(
+            "dark-mode",
+            savedTheme === "enabled"
+        );
+    });
+})();
+</script>
 </head>
 
 <body>
