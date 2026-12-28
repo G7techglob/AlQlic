@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,30 @@
 
     <title>Creator Applications - AlQlic Admin</title>
 
+    <!-- GLOBAL THEME -->
+    <link rel="stylesheet" href="theme/theme.css">
+
+    <!-- CREATOR ADMIN STYLES -->
     <link rel="stylesheet" href="admin-creators.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- APPLY SAVED THEME -->
+    <script>
+    (function () {
+        const savedTheme = localStorage.getItem("darkMode");
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.classList.toggle(
+                "dark-mode",
+                savedTheme === "enabled"
+            );
+        });
+    })();
+    </script>
+
 </head>
 
 <body>
@@ -14,12 +38,23 @@
     <main class="admin-container">
 
         <div class="admin-header">
+
             <div>
                 <h1>Creator Applications</h1>
                 <p>Review and manage AlQlic creator applications.</p>
             </div>
 
-            <a href="settings.html" class="back-button">← Back</a>
+            <div class="header-actions">
+
+                <button id="themeToggleBtn" type="button">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+
+                <a href="settings.html" class="back-button">← Back</a>
+
+            </div>
+
         </div>
 
         <!-- Loading message -->
