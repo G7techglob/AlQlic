@@ -1,4 +1,8 @@
 
+/* =====================================
+   ALQLIC ADMIN - USER REPORTS
+===================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -6,8 +10,9 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f5f5f5;
-    color: #222;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 /* =====================================
@@ -15,23 +20,56 @@ body {
 ===================================== */
 
 .reports-header {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     padding: 20px 30px;
-    border-bottom: 1px solid #ddd;
-
+    border-bottom: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
 }
 
 .reports-header h1 {
     margin: 0;
     font-size: 24px;
+    color: var(--text-color);
 }
 
 .reports-header p {
     margin: 5px 0 0;
-    color: #666;
+    color: var(--secondary-text);
+}
+
+/* =====================================
+   HEADER ACTIONS
+===================================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* THEME BUTTON */
+
+#themeToggleBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#themeToggleBtn:hover {
+    opacity: 0.85;
 }
 
 /* =====================================
@@ -42,14 +80,14 @@ body {
     padding: 10px 16px;
     border: none;
     border-radius: 6px;
-    background: #ff4d6d;
+    background: var(--primary-color);
     color: white;
     cursor: pointer;
     font-size: 14px;
 }
 
 .back-btn:hover {
-    background: #e63e5c;
+    opacity: 0.9;
 }
 
 /* =====================================
@@ -74,23 +112,25 @@ body {
 }
 
 .summary-card {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     padding: 20px;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
 }
 
 .summary-card span {
     display: block;
     font-size: 28px;
     font-weight: bold;
-    color: #ff4d6d;
+    color: var(--primary-color);
 }
 
 .summary-card p {
     margin: 8px 0 0;
-    color: #666;
+    color: var(--secondary-text);
 }
 
 /* =====================================
@@ -98,10 +138,12 @@ body {
 ===================================== */
 
 .reports-section {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
 }
 
 .section-header {
@@ -114,13 +156,15 @@ body {
 
 .section-header h2 {
     margin: 0;
+    color: var(--text-color);
 }
 
 #statusFilter {
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
-    background: white;
+    background: var(--input-bg);
+    color: var(--text-color);
 }
 
 /* =====================================
@@ -134,7 +178,9 @@ body {
 }
 
 .user-report {
-    border: 1px solid #e0e0e0;
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 18px;
 }
@@ -142,12 +188,14 @@ body {
 .report-heading {
     margin: 0 0 15px;
     font-size: 18px;
+    color: var(--text-color);
 }
 
 .report-detail {
     margin: 8px 0;
     line-height: 1.5;
     overflow-wrap: anywhere;
+    color: var(--text-color);
 }
 
 .report-reason {
@@ -157,7 +205,9 @@ body {
 .report-description {
     margin-top: 12px;
     padding: 12px;
-    background: #f8f8f8;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     line-height: 1.6;
     white-space: pre-wrap;
@@ -166,7 +216,7 @@ body {
 
 .report-date {
     margin-top: 15px;
-    color: #777;
+    color: var(--secondary-text);
     font-size: 13px;
 }
 
@@ -179,9 +229,10 @@ body {
 
 .status-select {
     padding: 9px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
-    background: white;
+    background: var(--input-bg);
+    color: var(--text-color);
     cursor: pointer;
 }
 
@@ -193,7 +244,7 @@ body {
 .empty-message,
 .error-message {
     text-align: center;
-    color: #666;
+    color: var(--secondary-text);
     padding: 30px;
 }
 
@@ -214,6 +265,10 @@ body {
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
     }
 
     .reports-summary {
@@ -242,8 +297,12 @@ body {
         flex-direction: column;
         align-items: stretch;
     }
-}
 
+    #themeToggleBtn,
+    .back-btn {
+        flex: 1;
+    }
+}
 
 /* =====================================
    ADMIN SEND WARNING MODAL
@@ -265,22 +324,24 @@ body {
 }
 
 .warning-modal-content {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     width: 100%;
     max-width: 500px;
     padding: 25px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 25px var(--shadow-color);
 }
 
 .warning-modal-content h2 {
     margin: 0 0 15px;
-    color: #222;
+    color: var(--text-color);
 }
 
 #warningUserInfo {
     font-size: 13px;
-    color: #666;
+    color: var(--secondary-text);
     overflow-wrap: anywhere;
     margin-bottom: 20px;
 }
@@ -289,14 +350,17 @@ body {
     display: block;
     margin: 15px 0 7px;
     font-weight: bold;
+    color: var(--text-color);
 }
 
 #warningReason,
 #warningMessage {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 7px;
+    background: var(--input-bg);
+    color: var(--text-color);
     font-family: Arial, sans-serif;
     font-size: 14px;
 }
@@ -304,6 +368,10 @@ body {
 #warningMessage {
     min-height: 120px;
     resize: vertical;
+}
+
+#warningMessage::placeholder {
+    color: var(--secondary-text);
 }
 
 .warning-modal-actions {
@@ -322,12 +390,12 @@ body {
 }
 
 #cancelWarningBtn {
-    background: #eee;
-    color: #333;
+    background: var(--border-color);
+    color: var(--text-color);
 }
 
 #sendWarningBtn {
-    background: #ff4d6d;
+    background: var(--primary-color);
     color: white;
 }
 
@@ -337,6 +405,7 @@ body {
 }
 
 @media (max-width: 500px) {
+
     .warning-modal-content {
         padding: 18px;
     }
@@ -348,4 +417,5 @@ body {
     .warning-modal-actions button {
         width: 100%;
     }
+
 }
