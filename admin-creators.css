@@ -1,6 +1,7 @@
-/* ================================
-   AlQlic Admin - Creator Applications
-================================ */
+
+/* =====================================
+   ALQLIC ADMIN - CREATOR APPLICATIONS
+===================================== */
 
 * {
     box-sizing: border-box;
@@ -9,8 +10,9 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f5f6fa;
-    color: #222;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .admin-container {
@@ -19,7 +21,7 @@ body {
     padding: 30px 20px;
 }
 
-/* Header */
+/* HEADER */
 
 .admin-header {
     display: flex;
@@ -32,18 +34,48 @@ body {
 .admin-header h1 {
     margin: 0 0 8px;
     font-size: 28px;
+    color: var(--text-color);
 }
 
 .admin-header p {
     margin: 0;
-    color: #666;
+    color: var(--secondary-text);
 }
 
-/* Back button */
+/* HEADER ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* THEME BUTTON */
+
+#themeToggleBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#themeToggleBtn:hover {
+    opacity: 0.85;
+}
+
+/* BACK BUTTON */
 
 .back-button {
     text-decoration: none;
-    background: #ff4d6d;
+    background: var(--primary-color);
     color: white;
     padding: 10px 18px;
     border-radius: 8px;
@@ -55,21 +87,27 @@ body {
     opacity: 0.9;
 }
 
-/* Messages */
+/* MESSAGES */
 
 .message {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
     padding: 20px;
     border-radius: 10px;
     text-align: center;
     margin-bottom: 20px;
+    border: 1px solid var(--border-color);
 }
 
 .error-message {
     color: #c0392b;
 }
 
-/* Applications */
+body.dark-mode .error-message {
+    color: #ff7777;
+}
+
+/* APPLICATIONS */
 
 .applications-container {
     display: grid;
@@ -77,23 +115,27 @@ body {
     gap: 20px;
 }
 
-/* Creator application card */
+/* CREATOR APPLICATION CARD */
 
 .application-card {
-    background: white;
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .application-card h2 {
     margin-top: 0;
     margin-bottom: 5px;
     font-size: 20px;
+    color: var(--text-color);
 }
 
 .application-card .email {
-    color: #777;
+    color: var(--secondary-text);
     font-size: 14px;
     margin-bottom: 15px;
 }
@@ -101,13 +143,14 @@ body {
 .application-card .detail {
     margin: 10px 0;
     line-height: 1.5;
+    color: var(--text-color);
 }
 
 .application-card .label {
     font-weight: bold;
 }
 
-/* Status badge */
+/* STATUS BADGES */
 
 .status {
     display: inline-block;
@@ -117,6 +160,7 @@ body {
     font-weight: bold;
     text-transform: capitalize;
     background: #eee;
+    color: #333;
 }
 
 .status.pending {
@@ -134,7 +178,29 @@ body {
     color: #721c24;
 }
 
-/* Action buttons */
+/* DARK MODE STATUS BADGES */
+
+body.dark-mode .status {
+    background: #333333;
+    color: #eeeeee;
+}
+
+body.dark-mode .status.pending {
+    background: #55451d;
+    color: #ffe08a;
+}
+
+body.dark-mode .status.approved {
+    background: #1d4930;
+    color: #a5e6b8;
+}
+
+body.dark-mode .status.rejected {
+    background: #54252a;
+    color: #ffb3b8;
+}
+
+/* ACTION BUTTONS */
 
 .application-actions {
     display: flex;
@@ -164,20 +230,35 @@ body {
     opacity: 0.9;
 }
 
-/* Mobile */
+/* MOBILE */
 
 @media (max-width: 600px) {
+
     .admin-header {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .back-button {
+    .header-actions {
         width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .back-button {
+        flex: 1;
         text-align: center;
+    }
+
+    #themeToggleBtn {
+        flex: 1;
     }
 
     .admin-container {
         padding: 20px 15px;
     }
+
+    .applications-container {
+        grid-template-columns: 1fr;
+    }
+
 }
