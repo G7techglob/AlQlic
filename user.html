@@ -36,7 +36,8 @@ content="width=device-width, initial-scale=1.0">
     </a>
   </div>
 
- <div class="user-photo-wrapper">
+
+<div class="user-photo-wrapper">
 
   <img
     id="userPhoto"
@@ -46,6 +47,7 @@ content="width=device-width, initial-scale=1.0">
     alt="User Profile Picture"
   >
 
+  <!-- Online indicator -->
   <span
     id="userOnlineIndicator"
     class="user-online-indicator"
@@ -54,8 +56,15 @@ content="width=device-width, initial-scale=1.0">
     title="Online"
   ></span>
 
+  <!-- Last seen (occupies the same position) -->
+  <span
+    id="userLastSeen"
+    class="user-last-seen"
+    style="display: none;"
+  ></span>
+
 </div>
-  
+
   <div class="follow-side follow-right">
     <a id="followingLink" href="#" aria-label="View following list">
       <span class="follow-label">Following</span>
@@ -70,12 +79,6 @@ content="width=device-width, initial-scale=1.0">
   Loading...
 </h3>
 
-<p
-  id="userLastSeen"
-  class="user-last-seen"
->
-  Checking status...
-</p>
   
 <!-- Follow + Message -->
 <div class="user-action-buttons">
