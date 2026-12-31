@@ -1,6 +1,11 @@
-import { auth, db } from "./firebase.js";
+import { auth, db, rtdb } from "./firebase.js";
 
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  ref,
+  onValue
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 import { 
   doc,
@@ -19,6 +24,51 @@ import {
 
 const params = new URLSearchParams(window.location.search);
 const uid = params.get("uid");
+
+// ========================================
+// PROFILE OWNER ONLINE STATUS
+// ========================================
+
+const onlineIndicator = document.getElementById(
+  "userOnlineIndicator"
+);
+
+if (uid && onlineIndicator) {
+
+  const profileConnectionsRef = ref(
+    rtdb,
+    `status/${uid}/connections`
+  );
+
+  onValue(
+    profileConnectionsRef,
+    (snapshot) => {
+
+      const connections = snapshot.val();
+
+      const isOnline =
+        connections &&
+        Object.values(connections).some(
+          connection => connection?.state === "online"
+        );
+
+      onlineIndicator.style.display =
+        isOnline ? "block" : "none";
+
+    },
+    (error) => {
+
+      console.error(
+        "Could not check profile online status:",
+        error
+      );
+
+      onlineIndicator.style.display = "none";
+
+    }
+  );
+
+}
 
 // ===============================
 // SHOW ERROR
