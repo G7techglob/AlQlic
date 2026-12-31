@@ -99,104 +99,146 @@ function formatLastSeen(timestamp) {
 }
 
 
+
 if (uid && onlineIndicator) {
+
+  
+let lastSeenTimestamp = null;
+let lastSeenTimer = null;
+
+function updateLastSeenDisplay() {
+  if (!userLastSeen || !lastSeenTimestamp) return;
+
+  userLastSeen.textContent =
+    formatLastSeen(lastSeenTimestamp);
+}
+
+function startLastSeenTimer(timestamp) {
+
+  if (lastSeenTimer) {
+    clearInterval(lastSeenTimer);
+    lastSeenTimer = null;
+  }
+
+  if (!timestamp) {
+    lastSeenTimestamp = null;
+
+    if (userLastSeen) {
+      userLastSeen.textContent =
+        "Last seen unavailable";
+    }
+
+    return;
+  }
+
+  lastSeenTimestamp = timestamp;
+
+  updateLastSeenDisplay();
+
+  lastSeenTimer = setInterval(() => {
+    updateLastSeenDisplay();
+  }, 60000);
+}
 
   const profileConnectionsRef = ref(
     rtdb,
     `status/${uid}/connections`
   );
 
-  onValue(
-    profileConnectionsRef,
-    async (snapshot) => {
 
-      const checkNumber = ++statusCheckNumber;
+onValue(
+  profileConnectionsRef,
+  async (snapshot) => {
 
-      const connections = snapshot.val();
+    const checkNumber = ++statusCheckNumber;
 
-      const isOnline =
-        connections &&
-        Object.values(connections).some(
-          connection => connection?.state === "online"
-        );
+    const connections = snapshot.val();
 
-      if (isOnline) {
+    const isOnline =
+      connections &&
+      Object.values(connections).some(
+        connection => connection?.state === "online"
+      );
 
-        onlineIndicator.style.display = "block";
+    // USER IS ONLINE
+    if (isOnline) {
+
+      onlineIndicator.style.display = "block";
+
+      if (lastSeenTimer) {
+        clearInterval(lastSeenTimer);
+        lastSeenTimer = null;
+      }
+
+      lastSeenTimestamp = null;
+
+      if (userLastSeen) {
+        userLastSeen.style.display = "none";
+      }
+
+      return;
+    }
+
+    // USER IS OFFLINE
+    onlineIndicator.style.display = "none";
+
+    if (userLastSeen) {
+      userLastSeen.style.display = "block";
+      userLastSeen.textContent = "Checking last seen...";
+    }
+
+    try {
+
+      const profileDoc = await getDoc(
+        doc(db, "users", uid)
+      );
+
+      if (checkNumber !== statusCheckNumber) return;
+
+      if (!profileDoc.exists()) {
 
         if (userLastSeen) {
-          userLastSeen.textContent = "Online";
+          userLastSeen.textContent = "Last seen unavailable";
         }
 
         return;
       }
 
-      onlineIndicator.style.display = "none";
+      const profileData = profileDoc.data();
 
       if (userLastSeen) {
-        userLastSeen.textContent = "Checking last seen...";
+        startLastSeenTimer(profileData.lastActive);
       }
 
-      try {
+    } catch (error) {
 
-        const profileDoc = await getDoc(
-          doc(db, "users", uid)
-        );
+      console.error("Could not load last seen:", error);
 
-        // Ignore an older request if a newer status arrived.
-        if (checkNumber !== statusCheckNumber) return;
-
-        if (!profileDoc.exists()) {
-
-          if (userLastSeen) {
-            userLastSeen.textContent =
-              "Last seen unavailable";
-          }
-
-          return;
-        }
-
-        const profileData = profileDoc.data();
-
-        if (userLastSeen) {
-          userLastSeen.textContent =
-            formatLastSeen(profileData.lastActive);
-        }
-
-      } catch (error) {
-
-        console.error(
-          "Could not load last seen:",
-          error
-        );
-
-        if (checkNumber === statusCheckNumber && userLastSeen) {
-          userLastSeen.textContent =
-            "Last seen unavailable";
-        }
-
-      }
-
-    },
-    (error) => {
-
-      console.error(
-        "Could not check profile online status:",
-        error
-      );
-
-      onlineIndicator.style.display = "none";
-
-      if (userLastSeen) {
-        userLastSeen.textContent =
-          "Status unavailable";
+      if (checkNumber === statusCheckNumber && userLastSeen) {
+        userLastSeen.textContent = "Last seen unavailable";
       }
 
     }
-  );
 
+  },
+
+  (error) => {
+
+    console.error(
+      "Could not check profile online status:",
+      error
+    );
+
+    onlineIndicator.style.display = "none";
+
+    if (userLastSeen) {
+      userLastSeen.style.display = "block";
+      userLastSeen.textContent = "Status unavailable";
+    }
+
+  }
+);
 }
-
 // ===============================
 // SHOW ERROR
 // ===============================
