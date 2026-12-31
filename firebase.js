@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { startPresence } from "./presence.js";
 
 import {
   getAuth,
@@ -103,18 +104,34 @@ window.rtdb = rtdb;
 
 
 // ========================================
-// AUTHENTICATION STATUS
+// ALQLIC USER PRESENCE TRACKING
 // ========================================
+
+let stopCurrentPresence = null;
 
 onAuthStateChanged(auth, (user) => {
 
-  if (user) {
+  if (stopCurrentPresence) {
+    stopCurrentPresence();
+    stopCurrentPresence = null;
+  }
 
-    console.log("Logged in:", user.email);
+  if (user && user.emailVerified) {
+
+    stopCurrentPresence = startPresence(
+      user,
+      db,
+      rtdb
+    );
+
+    console.log(
+      "AlQlic presence tracking started:",
+      user.email
+    );
 
   } else {
 
-    console.log("No user logged in");
+    console.log("No verified user logged in.");
 
   }
 
