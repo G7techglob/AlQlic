@@ -26,12 +26,78 @@ const params = new URLSearchParams(window.location.search);
 const uid = params.get("uid");
 
 // ========================================
-// PROFILE OWNER ONLINE STATUS
+// PROFILE OWNER ONLINE / LAST SEEN STATUS
 // ========================================
 
 const onlineIndicator = document.getElementById(
   "userOnlineIndicator"
 );
+
+const userLastSeen = document.getElementById(
+  "userLastSeen"
+);
+
+let statusCheckNumber = 0;
+
+function formatLastSeen(timestamp) {
+
+  if (!timestamp) {
+    return "Last seen unavailable";
+  }
+
+  let lastActiveDate;
+
+  if (typeof timestamp.toDate === "function") {
+    lastActiveDate = timestamp.toDate();
+  } else if (timestamp instanceof Date) {
+    lastActiveDate = timestamp;
+  } else if (typeof timestamp === "number") {
+    lastActiveDate = new Date(timestamp);
+  } else {
+    return "Last seen unavailable";
+  }
+
+  if (isNaN(lastActiveDate.getTime())) {
+    return "Last seen unavailable";
+  }
+
+  const difference = Math.max(
+    0,
+    Date.now() - lastActiveDate.getTime()
+  );
+
+  const minutes = Math.floor(
+    difference / 60000
+  );
+
+  if (minutes < 1) {
+    return "Last seen just now";
+  }
+
+  if (minutes < 60) {
+    return `Last seen ${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `Last seen ${hours} hour${hours === 1 ? "" : "s"} ago`;
+  }
+
+  const days = Math.floor(hours / 24);
+
+  if (days === 1) {
+    return "Last seen yesterday";
+  }
+
+  if (days < 7) {
+    return `Last seen ${days} days ago`;
+  }
+
+  return "Last seen " +
+    lastActiveDate.toLocaleDateString();
+}
+
 
 if (uid && onlineIndicator) {
 
@@ -42,7 +108,9 @@ if (uid && onlineIndicator) {
 
   onValue(
     profileConnectionsRef,
-    (snapshot) => {
+    async (snapshot) => {
+
+      const checkNumber = ++statusCheckNumber;
 
       const connections = snapshot.val();
 
@@ -52,8 +120,62 @@ if (uid && onlineIndicator) {
           connection => connection?.state === "online"
         );
 
-      onlineIndicator.style.display =
-        isOnline ? "block" : "none";
+      if (isOnline) {
+
+        onlineIndicator.style.display = "block";
+
+        if (userLastSeen) {
+          userLastSeen.textContent = "Online";
+        }
+
+        return;
+      }
+
+      onlineIndicator.style.display = "none";
+
+      if (userLastSeen) {
+        userLastSeen.textContent = "Checking last seen...";
+      }
+
+      try {
+
+        const profileDoc = await getDoc(
+          doc(db, "users", uid)
+        );
+
+        // Ignore an older request if a newer status arrived.
+        if (checkNumber !== statusCheckNumber) return;
+
+        if (!profileDoc.exists()) {
+
+          if (userLastSeen) {
+            userLastSeen.textContent =
+              "Last seen unavailable";
+          }
+
+          return;
+        }
+
+        const profileData = profileDoc.data();
+
+        if (userLastSeen) {
+          userLastSeen.textContent =
+            formatLastSeen(profileData.lastActive);
+        }
+
+      } catch (error) {
+
+        console.error(
+          "Could not load last seen:",
+          error
+        );
+
+        if (checkNumber === statusCheckNumber && userLastSeen) {
+          userLastSeen.textContent =
+            "Last seen unavailable";
+        }
+
+      }
 
     },
     (error) => {
@@ -64,6 +186,11 @@ if (uid && onlineIndicator) {
       );
 
       onlineIndicator.style.display = "none";
+
+      if (userLastSeen) {
+        userLastSeen.textContent =
+          "Status unavailable";
+      }
 
     }
   );
