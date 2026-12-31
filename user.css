@@ -755,3 +755,39 @@ body.dark-mode textarea {
 body.dark-mode .private-profile-message {
     color: #f1f1f1;
 }
+
+/* =====================================
+   PROFILE PHOTO ONLINE INDICATOR
+===================================== */
+
+.user-photo-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+
+.user-photo-wrapper #userPhoto {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.user-online-indicator {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+
+    width: 18px;
+    height: 18px;
+
+    background-color: #22c55e;
+
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+
+    z-index: 10;
+}
