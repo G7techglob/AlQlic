@@ -794,7 +794,7 @@ body.dark-mode .private-profile-message {
 
 
 /* =====================================
-   LAST SEEN — RIGHT SIDE OF PROFILE HEADER
+   LAST SEEN — UNDER FOLLOWING
 ===================================== */
 
 .user-page .profile-main-row {
@@ -803,13 +803,17 @@ body.dark-mode .private-profile-message {
 
 .user-page .profile-main-row > .user-last-seen {
     position: absolute;
-    right: 0;
-    top: 50%;
+
+    right: 78px;
+    top: calc(50% + 35px);
+
     transform: translateY(-50%);
 
     display: none;
 
+    width: max-content;
     max-width: 105px;
+
     padding: 5px 7px;
 
     background: #ffffff;
