@@ -804,8 +804,8 @@ body.dark-mode .private-profile-message {
 .user-page .profile-main-row > .user-last-seen {
     position: absolute;
 
-    right: 78px;
-    top: calc(50% + 35px);
+    right: 55px;
+    top: calc(50% + 75px);
 
     transform: translateY(-50%);
 
