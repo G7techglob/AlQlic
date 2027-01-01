@@ -41,24 +41,29 @@ let statusCheckNumber = 0;
 
 function formatLastSeen(timestamp) {
 
-  if (!timestamp) {
-    return "Last seen unavailable";
-  }
+  if (!timestamp) return "Unavailable";
 
   let lastActiveDate;
 
   if (typeof timestamp.toDate === "function") {
     lastActiveDate = timestamp.toDate();
+
   } else if (timestamp instanceof Date) {
     lastActiveDate = timestamp;
+
   } else if (typeof timestamp === "number") {
-    lastActiveDate = new Date(timestamp);
+    lastActiveDate = new Date(
+      timestamp < 1000000000000
+        ? timestamp * 1000
+        : timestamp
+    );
+
   } else {
-    return "Last seen unavailable";
+    return "Unavailable";
   }
 
   if (isNaN(lastActiveDate.getTime())) {
-    return "Last seen unavailable";
+    return "Unavailable";
   }
 
   const difference = Math.max(
@@ -66,39 +71,48 @@ function formatLastSeen(timestamp) {
     Date.now() - lastActiveDate.getTime()
   );
 
-  const minutes = Math.floor(
-    difference / 60000
-  );
+  const seconds = Math.floor(difference / 1000);
 
-  if (minutes < 1) {
-    return "Last seen just now";
+  if (seconds < 60) {
+    return seconds === 0
+      ? "Just now"
+      : `${seconds} sec ago`;
   }
 
+  const minutes = Math.floor(seconds / 60);
+
   if (minutes < 60) {
-    return `Last seen ${minutes} minute${minutes === 1 ? "" : "s"} ago`;
+    return `${minutes} min${minutes === 1 ? "" : "s"} ago`;
   }
 
   const hours = Math.floor(minutes / 60);
 
   if (hours < 24) {
-    return `Last seen ${hours} hour${hours === 1 ? "" : "s"} ago`;
+    return `${hours} hr${hours === 1 ? "" : "s"} ago`;
   }
 
   const days = Math.floor(hours / 24);
 
-  if (days === 1) {
-    return "Last seen yesterday";
-  }
-
   if (days < 7) {
-    return `Last seen ${days} days ago`;
+    return `${days} day${days === 1 ? "" : "s"} ago`;
   }
 
-  return "Last seen " +
-    lastActiveDate.toLocaleDateString();
+  const weeks = Math.floor(days / 7);
+
+  if (weeks < 5) {
+    return `${weeks} week${weeks === 1 ? "" : "s"} ago`;
+  }
+
+  const months = Math.floor(days / 30);
+
+  if (months < 12) {
+    return `${months} month${months === 1 ? "" : "s"} ago`;
+  }
+
+  const years = Math.floor(days / 365);
+
+  return `${years} year${years === 1 ? "" : "s"} ago`;
 }
-
-
 
 if (uid && onlineIndicator) {
 
@@ -135,9 +149,9 @@ function startLastSeenTimer(timestamp) {
 
   updateLastSeenDisplay();
 
-  lastSeenTimer = setInterval(() => {
+lastSeenTimer = setInterval(() => {
     updateLastSeenDisplay();
-  }, 60000);
+  }, 1000);
 }
 
   const profileConnectionsRef = ref(
